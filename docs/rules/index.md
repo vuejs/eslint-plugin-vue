@@ -278,6 +278,7 @@ For example:
 | [vue/padding-line-between-tags] | require or disallow newlines between sibling tags in template | :wrench: | :lipstick: |
 | [vue/padding-lines-in-component-definition] | require or disallow padding lines in component definition | :wrench: | :lipstick: |
 | [vue/prefer-define-options] | enforce use of `defineOptions` instead of default export | :wrench: | :hammer: |
+| [vue/prefer-emits-arrow-function] | enforce using arrow functions for emits validators | :wrench::bulb: | :hammer: |
 | [vue/prefer-prop-type-boolean-first] | enforce `Boolean` comes first in component prop types | :bulb: | :warning: |
 | [vue/prefer-separate-static-class] | require static class names in template to be in a separate `class` attribute | :wrench: | :hammer: |
 | [vue/prefer-single-event-payload] | enforce passing a single argument to custom event emissions |  | :hammer: |
@@ -569,6 +570,7 @@ The following rules extend the rules provided by ESLint itself and apply them to
 [vue/padding-line-between-tags]: ./padding-line-between-tags.md
 [vue/padding-lines-in-component-definition]: ./padding-lines-in-component-definition.md
 [vue/prefer-define-options]: ./prefer-define-options.md
+[vue/prefer-emits-arrow-function]: ./prefer-emits-arrow-function.md
 [vue/prefer-import-from-vue]: ./prefer-import-from-vue.md
 [vue/prefer-prop-type-boolean-first]: ./prefer-prop-type-boolean-first.md
 [vue/prefer-separate-static-class]: ./prefer-separate-static-class.md
