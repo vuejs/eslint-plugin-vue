@@ -260,6 +260,7 @@ For example:
 | [vue/no-root-v-if] | disallow `v-if` directives on root element |  | :hammer: |
 | [vue/no-setup-props-reactivity-loss] | disallow usages that lose the reactivity of `props` passed to `setup` |  | :hammer: |
 | [vue/no-shadow-native-events] | disallow the use of event names that collide with native web event names |  | :warning: |
+| [vue/no-smart-quotes] | disallow the use of smart quotes in `<template>` | :wrench: | :lipstick: |
 | [vue/no-static-inline-styles] | disallow static inline `style` attributes |  | :hammer: |
 | [vue/no-template-target-blank] | disallow target="_blank" attribute without rel="noopener noreferrer" | :bulb: | :warning: |
 | [vue/no-this-in-before-route-enter] | disallow `this` usage in a `beforeRouteEnter` method |  | :warning: |
@@ -527,6 +528,7 @@ The following rules extend the rules provided by ESLint itself and apply them to
 [vue/no-shadow-native-events]: ./no-shadow-native-events.md
 [vue/no-shared-component-data]: ./no-shared-component-data.md
 [vue/no-side-effects-in-computed-properties]: ./no-side-effects-in-computed-properties.md
+[vue/no-smart-quotes]: ./no-smart-quotes.md
 [vue/no-spaces-around-equal-signs-in-attribute]: ./no-spaces-around-equal-signs-in-attribute.md
 [vue/no-sparse-arrays]: ./no-sparse-arrays.md
 [vue/no-static-inline-styles]: ./no-static-inline-styles.md
