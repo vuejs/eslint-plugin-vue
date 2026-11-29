@@ -3,17 +3,6 @@
  * @author Michał Sajnóg
  */
 import utils from '../utils/index.ts'
-import { camelize, capitalize } from '../utils/casing.ts'
-
-/**
- * Get the registered names that Vue tries, in order, to resolve a component used as `name`.
- * Like Vue's `resolveAsset`: the name itself, its camelized form, and its capitalized camelized form.
- * e.g. `<my-comp>` and `<MyComp>` find a `MyComp` registration, but `<MyComp>` does not find `myComp`.
- */
-function getResolvableNames(name: string): string[] {
-  const camelized = camelize(name)
-  return [name, camelized, capitalize(camelized)]
-}
 
 export default {
   meta: {
@@ -81,6 +70,8 @@ export default {
             : null
           if (name !== null) {
             usedComponents.add(name)
+          } else if (expression.type === 'Literal') {
+            // `:is="null"` renders nothing, so a non-string literal names no component
           } else if (ignoreWhenBindingPresent) {
             shouldIgnoreReporting = true
           }
@@ -106,7 +97,9 @@ export default {
             return
 
           const resolvableNames = new Set(
-            [...usedComponents].flatMap(getResolvableNames)
+            [...usedComponents].flatMap((name) =>
+              utils.getRegisteredComponentNameCandidates(name)
+            )
           )
           for (const { node, name } of registeredComponents) {
             if (resolvableNames.has(name)) {

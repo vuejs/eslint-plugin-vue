@@ -30,6 +30,7 @@ import type {
   ScriptSetupVisitor
 } from '../../typings/eslint-plugin-vue/util-types/utils.ts'
 import { getScope } from './scope.ts'
+import { capitalize } from './casing.ts'
 import {
   getComponentPropsFromTypeDefine,
   getComponentEmitsFromTypeDefine,
@@ -851,6 +852,19 @@ const utils = {
         return name ? { node, name } : null
       })
       .filter(isDef)
+  },
+
+  /**
+   * Get the registered component names that Vue looks up, in order, to resolve
+   * a component used as `name`: the name itself, then its camelized form,
+   * then its capitalized camelized form.
+   * e.g. `my-comp` gives `['my-comp', 'myComp', 'MyComp']`.
+   * Vue never lowercases the first letter, so `MyComp` does not find `myComp`.
+   * @see https://github.com/vuejs/core/blob/ae4b0783d78670b6e942ae2a4e3ec6efbbffa158/packages/runtime-core/src/helpers/resolveAssets.ts#L128-L135
+   */
+  getRegisteredComponentNameCandidates(name: string): string[] {
+    const camelName = camelize(name)
+    return [name, camelName, capitalize(camelName)]
   },
 
   /**
@@ -2184,12 +2198,22 @@ export const {
   executeOnVueComponent,
   getComputedProperties,
   getMemberChaining,
+  getRegisteredComponentNameCandidates,
   getRegisteredComponents
 } = utils
 
 // ------------------------------------------------------------------------------
 // Standard Helpers
 // ------------------------------------------------------------------------------
+
+/**
+ * Camelize the given string the way Vue does: only `-x` becomes `X`.
+ * Unlike `casing.camelCase()`, the first letter keeps its case and `_` is kept.
+ * @see https://github.com/vuejs/core/blob/ae4b0783d78670b6e942ae2a4e3ec6efbbffa158/packages/shared/src/index.ts#L105
+ */
+function camelize(str: string): string {
+  return str.replaceAll(/-(\w)/gu, (_, c: string) => c.toUpperCase())
+}
 
 /**
  * Checks whether the given value is defined.
