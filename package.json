@@ -12,7 +12,11 @@
     "./types": {
       "types": "./dist/eslint-typegen.d.ts"
     },
+    "./dist": "./dist/index.js",
+    "./dist/configs": "./dist/configs/index.js",
     "./dist/utils": "./dist/utils/index.js",
+    "./dist/utils/style-variables": "./dist/utils/style-variables/index.js",
+    "./dist/utils/ts-utils": "./dist/utils/ts-utils/index.js",
     "./dist/*.d.ts": "./dist/*.d.ts",
     "./dist/*.js": "./dist/*.js",
     "./dist/*": "./dist/*.js",

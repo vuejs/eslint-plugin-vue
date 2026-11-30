@@ -3,6 +3,7 @@
  * https://github.com/vuejs/eslint-plugin-vue/issues/3010
  */
 import { strict as assert } from 'node:assert'
+import fs from 'node:fs'
 import { createRequire } from 'node:module'
 import path from 'node:path'
 import ts from 'typescript'
@@ -25,6 +26,23 @@ describe('package.json exports', () => {
     ['eslint-plugin-vue/dist/eslint-typegen.d.ts', 'dist/eslint-typegen.d.ts']
   ])('should resolve %s', (specifier, expected) => {
     assert.strictEqual(require.resolve(specifier), path.join(ROOT, expected))
+  })
+
+  it('should resolve every `dist` directory to its `index.js`', () => {
+    const indexFiles = fs
+      .readdirSync(path.join(ROOT, 'dist'), { recursive: true })
+      .map((file) => `dist/${String(file).replaceAll('\\', '/')}`)
+      .filter((file) => path.posix.basename(file) === 'index.js')
+    assert.ok(indexFiles.includes('dist/configs/index.js'))
+
+    for (const indexFile of indexFiles) {
+      const specifier = `eslint-plugin-vue/${path.posix.dirname(indexFile)}`
+      assert.strictEqual(
+        require.resolve(specifier),
+        path.join(ROOT, indexFile),
+        specifier
+      )
+    }
   })
 
   it('should not expose `eslint-plugin-vue/types` at runtime', () => {
