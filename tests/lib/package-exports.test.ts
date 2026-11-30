@@ -30,16 +30,20 @@ describe('package.json exports', () => {
 
   it('should resolve every `dist` directory to its `index.js`', () => {
     const indexFiles = fs
-      .readdirSync(path.join(ROOT, 'dist'), { recursive: true })
-      .map((file) => `dist/${String(file).replaceAll('\\', '/')}`)
-      .filter((file) => path.posix.basename(file) === 'index.js')
-    assert.ok(indexFiles.includes('dist/configs/index.js'))
+      .readdirSync(path.join(ROOT, 'dist'), {
+        encoding: 'utf8',
+        recursive: true
+      })
+      .filter((file) => path.basename(file) === 'index.js')
+    assert.ok(indexFiles.includes(path.join('configs', 'index.js')))
 
     for (const indexFile of indexFiles) {
-      const specifier = `eslint-plugin-vue/${path.posix.dirname(indexFile)}`
+      // Package specifiers use `/`, while `readdirSync()` returns `\` on Windows
+      const directory = path.dirname(indexFile).split(path.sep).join('/')
+      const specifier = path.posix.join('eslint-plugin-vue/dist', directory)
       assert.strictEqual(
         require.resolve(specifier),
-        path.join(ROOT, indexFile),
+        path.join(ROOT, 'dist', indexFile),
         specifier
       )
     }
