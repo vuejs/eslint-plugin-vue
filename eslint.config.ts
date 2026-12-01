@@ -18,7 +18,6 @@ import rules from './tools/lib/rules.ts'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-// @ts-check
 /// <reference path="./eslint-typegen.d.ts" />
 import typegen from 'eslint-typegen'
 
