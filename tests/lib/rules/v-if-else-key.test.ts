@@ -257,7 +257,7 @@ tester.run('v-if-else-key', rule, {
           </div>
         </template>
       `
-    }
+    },
     {
       filename: 'test.vue',
       code: `
