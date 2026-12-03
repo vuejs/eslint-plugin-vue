@@ -112,6 +112,72 @@ const hasConditionalDirective = (node: VElement): boolean =>
   utils.hasDirective(node, 'else-if') ||
   utils.hasDirective(node, 'else')
 
+
+/** Gets an explicit key used by a conditional branch. */
+const getExplicitKey = (
+  node: VElement,
+  context: RuleContext
+): { value: string; node: VAttribute | VDirective } | null => {
+  const attribute = utils.getAttribute(node, 'key')
+  if (attribute?.value) {
+    return { value: 'literal:' + attribute.value.value, node: attribute }
+  }
+
+  const directive = utils.getDirective(node, 'bind', 'key')
+  const expression = directive?.value?.expression
+  if (directive && expression) {
+    return {
+      value: 'expression:' + context.sourceCode.getText(expression),
+      node: directive
+    }
+  }
+  return null
+}
+
+/** Reports a key repeated in the same adjacent conditional branch chain. */
+const checkDuplicateConditionalKey = (
+  node: VElement,
+  context: RuleContext
+) => {
+  if (
+    !node.parent ||
+    node.parent.type !== 'VElement' ||
+    (!utils.hasDirective(node, 'else-if') && !utils.hasDirective(node, 'else'))
+  ) {
+    return
+  }
+
+  const currentKey = getExplicitKey(node, context)
+  if (!currentKey) return
+
+  const siblings = node.parent.children
+  const index = siblings.indexOf(node)
+  const previousKeys = new Set<string>()
+
+  for (let i = index - 1; i >= 0; i--) {
+    const sibling = siblings[i]
+    if (sibling.type === 'VText' && !sibling.value.trim()) continue
+    if (sibling.type === 'VComment') continue
+    if (
+      sibling.type !== 'VElement' ||
+      (!utils.hasDirective(sibling, 'if') &&
+        !utils.hasDirective(sibling, 'else-if'))
+    ) {
+      break
+    }
+    const previousKey = getExplicitKey(sibling, context)
+    if (previousKey) previousKeys.add(previousKey.value)
+  }
+
+  if (previousKeys.has(currentKey.value)) {
+    context.report({
+      node: currentKey.node,
+      messageId: 'duplicateKey',
+      data: { key: currentKey.value.slice(currentKey.value.indexOf(':') + 1) }
+    })
+  }
+}
+
 export default {
   meta: {
     type: 'problem',
@@ -126,7 +192,8 @@ export default {
     schema: [],
     messages: {
       requireKey:
-        "Conditionally rendered repeated component '{{componentName}}' expected to have a 'key' attribute."
+        "Conditionally rendered repeated component '{{componentName}}' expected to have a 'key' attribute.",
+      duplicateKey: "Duplicate key '{{key}}' in conditional branches."
     }
   },
   /**
@@ -188,6 +255,8 @@ export default {
        * @param {VElement} node - The traversed Vue element.
        */
       VElement(node) {
+        checkDuplicateConditionalKey(node, context)
+
         if (exemptTags.has(node.rawName)) {
           return
         }
