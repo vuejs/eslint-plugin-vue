@@ -258,6 +258,18 @@ tester.run('v-if-else-key', rule, {
         </template>
       `
     }
+    {
+      filename: 'test.vue',
+      code: `
+        <template>
+          <div>
+            <SummaryCard v-if="first" key="shared" />
+            <DetailsCard v-if="second" key="other" />
+            <FallbackCard v-else key="shared" />
+          </div>
+        </template>
+      `
+    },
   ],
   invalid: [
     {
