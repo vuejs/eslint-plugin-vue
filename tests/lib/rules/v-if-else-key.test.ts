@@ -239,6 +239,8 @@ tester.run('v-if-else-key', rule, {
             <DetailsCard v-else key="second" />
             <SummaryCard v-if="other" key="shared" />
             <DetailsCard v-else key="shared" />
+          </div>
+          <div>
             <SummaryCard v-if="missing" />
             <DetailsCard v-else />
           </div>
