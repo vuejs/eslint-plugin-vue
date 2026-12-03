@@ -763,6 +763,18 @@ tester.run('v-if-else-key', rule, {
         { message: "Duplicate key 'card' in conditional branches." },
         { message: "Duplicate key 'card' in conditional branches." }
       ]
+    },
+    {
+      filename: 'test.vue',
+      code: `
+        <template>
+          <div>
+            <SummaryCard v-if="summary" v-bind:key="String(id)" />
+            <DetailsCard v-else v-bind:key="String(id)" />
+          </div>
+        </template>
+      `,
+      errors: [{ message: "Duplicate key 'String(id)' in conditional branches." }]
     }
   ]
 })
