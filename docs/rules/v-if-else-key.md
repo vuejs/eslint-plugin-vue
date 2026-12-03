@@ -16,6 +16,8 @@ since: v9.19.0
 
 This rule checks for components that are both repeated and conditionally rendered within the same scope. If such a component is found, the rule then checks for the presence of a 'key' directive. If the 'key' directive is missing, the rule issues a warning and offers a fix.
 
+Within a single `v-if` / `v-else-if` / `v-else` chain, this rule also reports an explicit key that duplicates a key in an earlier branch. This check applies even when the branches render different components. It compares identical literal values and identical bound expressions. Different keys, independent conditional chains, and branches without explicit keys are not reported.
+
 This rule is not required in Vue 3, as the key is automatically assigned to the elements.
 
 <eslint-code-block fix :rules="{'vue/v-if-else-key': ['error']}">
