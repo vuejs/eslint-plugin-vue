@@ -229,8 +229,7 @@ tester.run('v-if-else-key', rule, {
         }
         </script>
         `
-    }
-
+    },
     {
       filename: 'test.vue',
       code: `
@@ -721,8 +720,7 @@ tester.run('v-if-else-key', rule, {
           endColumn: 34
         }
       ]
-    }
-
+    },
     {
       filename: 'test.vue',
       code: `
