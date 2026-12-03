@@ -112,7 +112,6 @@ const hasConditionalDirective = (node: VElement): boolean =>
   utils.hasDirective(node, 'else-if') ||
   utils.hasDirective(node, 'else')
 
-
 /** Gets an explicit key used by a conditional branch. */
 const getExplicitKey = (
   node: VElement,
