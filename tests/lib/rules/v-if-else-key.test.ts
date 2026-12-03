@@ -230,6 +230,33 @@ tester.run('v-if-else-key', rule, {
         </script>
         `
     }
+
+    {
+      filename: 'test.vue',
+      code: `
+        <template>
+          <div>
+            <SummaryCard v-if="summary" key="first" />
+            <DetailsCard v-else key="second" />
+            <SummaryCard v-if="other" key="shared" />
+            <DetailsCard v-else key="shared" />
+            <SummaryCard v-if="missing" />
+            <DetailsCard v-else />
+          </div>
+        </template>
+      `
+    },
+    {
+      filename: 'test.vue',
+      code: `
+        <template>
+          <div>
+            <SummaryCard v-if="summary" :key="String(id)" />
+            <DetailsCard v-else :key="String(otherId)" />
+          </div>
+        </template>
+      `
+    }
   ],
   invalid: [
     {
@@ -694,6 +721,31 @@ tester.run('v-if-else-key', rule, {
           endColumn: 34
         }
       ]
+    }
+
+    {
+      filename: 'test.vue',
+      code: `
+        <template>
+          <div>
+            <SummaryCard v-if="summary" key="card" />
+            <DetailsCard v-else key="card" />
+          </div>
+        </template>
+      `,
+      errors: [{ message: "Duplicate key 'card' in conditional branches." }]
+    },
+    {
+      filename: 'test.vue',
+      code: `
+        <template>
+          <div>
+            <SummaryCard v-if="summary" :key="String(id)" />
+            <DetailsCard v-else :key="String(id)" />
+          </div>
+        </template>
+      `,
+      errors: [{ message: "Duplicate key 'String(id)' in conditional branches." }]
     }
   ]
 })
