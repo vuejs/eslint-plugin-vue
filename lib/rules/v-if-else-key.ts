@@ -166,6 +166,7 @@ const checkDuplicateConditionalKey = (
     }
     const previousKey = getExplicitKey(sibling, context)
     if (previousKey) previousKeys.add(previousKey.value)
+    if (utils.hasDirective(sibling, 'if')) break
   }
 
   if (previousKeys.has(currentKey.value)) {
