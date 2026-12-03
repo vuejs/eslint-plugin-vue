@@ -33,6 +33,10 @@ This rule is not required in Vue 3, as the key is automatically assigned to the 
   <my-component v-if="condition1" />
   <my-component v-else-if="condition2" />
   <my-component v-else />
+
+  <!-- ✗ BAD: duplicate explicit keys across different components -->
+  <SummaryCard v-if="summary" key="card" />
+  <DetailsCard v-else key="card" />
 </template>
 ```
 
