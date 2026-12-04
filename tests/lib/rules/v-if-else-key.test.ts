@@ -952,9 +952,9 @@ tester.run('v-if-else-key', rule, {
         {
           message: "Duplicate key '' in conditional branches.",
           line: 5,
-          column: 34,
+          column: 33,
           endLine: 5,
-          endColumn: 40
+          endColumn: 39
         }
       ]
     }
