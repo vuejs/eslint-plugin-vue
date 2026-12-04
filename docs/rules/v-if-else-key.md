@@ -18,7 +18,7 @@ This rule checks for components that are both repeated and conditionally rendere
 
 Within a single `v-if` / `v-else-if` / `v-else` chain, this rule also reports an explicit key that duplicates a key in an earlier branch. This check applies even when the branches render different components. It compares identical literal values and identical bound expressions. Different keys, independent conditional chains, and branches without explicit keys are not reported.
 
-This rule is not required in Vue 3, as the key is automatically assigned to the elements.
+In Vue 3, keys are automatically assigned to conditional branches when no explicit key is provided, so the missing-key check is mainly relevant to Vue 2. The duplicate-explicit-key check remains useful in Vue 3: keys used by branches in the same conditional chain must be unique.
 
 <eslint-code-block fix :rules="{'vue/v-if-else-key': ['error']}">
 
