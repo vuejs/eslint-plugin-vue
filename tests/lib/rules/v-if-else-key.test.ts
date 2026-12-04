@@ -799,7 +799,7 @@ tester.run('v-if-else-key', rule, {
         <template>
           <div>
             <my-component v-if="a" />
-            <my-component v-else :key="`my-component-1`" />
+            <my-component v-else :key="\`my-component-1\`" />
           </div>
         </template>
       `,
@@ -807,7 +807,7 @@ tester.run('v-if-else-key', rule, {
         <template>
           <div>
             <my-component key="my-component-2" v-if="a" />
-            <my-component v-else :key="`my-component-1`" />
+            <my-component v-else :key="\`my-component-1\`" />
           </div>
         </template>
       `,
