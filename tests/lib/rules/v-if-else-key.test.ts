@@ -769,6 +769,35 @@ tester.run('v-if-else-key', rule, {
       code: `
         <template>
           <div>
+            <my-component v-if="a" />
+            <my-component v-else :key="'my-component-1'" />
+          </div>
+        </template>
+      `,
+      output: `
+        <template>
+          <div>
+            <my-component key="my-component-2" v-if="a" />
+            <my-component v-else :key="'my-component-1'" />
+          </div>
+        </template>
+      `,
+      errors: [
+        {
+          message:
+            "Conditionally rendered repeated component 'my-component' expected to have a 'key' attribute.",
+          line: 4,
+          column: 13,
+          endLine: 4,
+          endColumn: 38
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: `
+        <template>
+          <div>
             <SummaryCard v-if="summary" key="card" />
             <DetailsCard v-else key="card" />
           </div>
