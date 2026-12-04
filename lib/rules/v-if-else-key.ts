@@ -166,7 +166,7 @@ const getConditionalBranchChain = (node: VElement): VElement[] => {
  */
 const getStaticKeyValue = (node: VElement): string | null => {
   const attribute = utils.getAttribute(node, 'key')
-  if (attribute?.value) return attribute.value.value
+  if (attribute) return attribute.value?.value ?? ''
 
   const expression = utils.getDirective(node, 'bind', 'key')?.value?.expression
   if (expression?.type === 'Literal' && typeof expression.value === 'string') {
@@ -212,8 +212,11 @@ const getExplicitKey = (
   context: RuleContext
 ): { value: string; node: VAttribute | VDirective } | null => {
   const attribute = utils.getAttribute(node, 'key')
-  if (attribute?.value) {
-    return { value: `static:${attribute.value.value}`, node: attribute }
+  if (attribute) {
+    return {
+      value: `static:${attribute.value?.value ?? ''}`,
+      node: attribute
+    }
   }
 
   const directive = utils.getDirective(node, 'bind', 'key')
