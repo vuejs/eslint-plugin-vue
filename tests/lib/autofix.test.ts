@@ -8,11 +8,9 @@ import parser from 'vue-eslint-parser'
 import assert from 'node:assert'
 import plugin from '../..'
 
-const { rules } = plugin
-
 const baseConfig: ESLintLinter.Config = {
   files: ['*.vue'],
-  plugins: { vue: { rules } },
+  plugins: { vue: plugin },
   languageOptions: {
     parser,
     ecmaVersion: 2018,

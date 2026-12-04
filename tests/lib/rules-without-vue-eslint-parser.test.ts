@@ -7,12 +7,10 @@ import { Linter } from '../eslint-compat'
 import plugin from '../..'
 import assert from 'node:assert'
 
-const { rules } = plugin
-
 describe("Don't crash even if without vue-eslint-parser.", () => {
   const code = '<template><div>TEST</div></template>'
 
-  for (const key of Object.keys(rules)) {
+  for (const [key, rule] of Object.entries(plugin.rules)) {
     const ruleId = `vue/${key}`
 
     it(ruleId, () => {
@@ -26,7 +24,7 @@ describe("Don't crash even if without vue-eslint-parser.", () => {
         plugins: {
           vue: {
             rules: {
-              [key]: rules[key]
+              [key]: rule
             }
           }
         },
