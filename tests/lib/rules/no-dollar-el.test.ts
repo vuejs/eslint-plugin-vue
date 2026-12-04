@@ -98,7 +98,7 @@ tester.run('no-dollar-el', rule, {
       `,
       errors: [
         {
-          message: 'Unexpected use of `$el`.',
+          message: 'Unexpected use of `$el`. Use a template ref instead.',
           line: 3,
           column: 27,
           endLine: 3,
@@ -117,14 +117,14 @@ tester.run('no-dollar-el', rule, {
       `,
       errors: [
         {
-          message: 'Unexpected use of `$el`.',
+          message: 'Unexpected use of `$el`. Use a template ref instead.',
           line: 4,
           column: 39,
           endLine: 4,
           endColumn: 42
         },
         {
-          message: 'Unexpected use of `$el`.',
+          message: 'Unexpected use of `$el`. Use a template ref instead.',
           line: 5,
           column: 29,
           endLine: 5,
@@ -147,21 +147,21 @@ tester.run('no-dollar-el', rule, {
       `,
       errors: [
         {
-          message: 'Unexpected use of `$el`.',
+          message: 'Unexpected use of `$el`. Use a template ref instead.',
           line: 5,
           column: 18,
           endLine: 5,
           endColumn: 21
         },
         {
-          message: 'Unexpected use of `$el`.',
+          message: 'Unexpected use of `$el`. Use a template ref instead.',
           line: 6,
           column: 30,
           endLine: 6,
           endColumn: 33
         },
         {
-          message: 'Unexpected use of `$el`.',
+          message: 'Unexpected use of `$el`. Use a template ref instead.',
           line: 7,
           column: 18,
           endLine: 7,
@@ -184,7 +184,7 @@ tester.run('no-dollar-el', rule, {
       `,
       errors: [
         {
-          message: 'Unexpected use of `$el`.',
+          message: 'Unexpected use of `$el`. Use a template ref instead.',
           line: 7,
           column: 41,
           endLine: 7,
@@ -205,7 +205,7 @@ tester.run('no-dollar-el', rule, {
       languageOptions: { parserOptions: { parser: tsParser } },
       errors: [
         {
-          message: 'Unexpected use of `$el`.',
+          message: 'Unexpected use of `$el`. Use a template ref instead.',
           line: 6,
           column: 38,
           endLine: 6,
@@ -229,14 +229,14 @@ tester.run('no-dollar-el', rule, {
       `,
       errors: [
         {
-          message: 'Unexpected use of `$el`.',
+          message: 'Unexpected use of `$el`. Use a template ref instead.',
           line: 5,
           column: 18,
           endLine: 5,
           endColumn: 21
         },
         {
-          message: 'Unexpected use of `$el`.',
+          message: 'Unexpected use of `$el`. Use a template ref instead.',
           line: 10,
           column: 48,
           endLine: 10,
@@ -256,7 +256,7 @@ tester.run('no-dollar-el', rule, {
       `,
       errors: [
         {
-          message: 'Unexpected use of `$el`.',
+          message: 'Unexpected use of `$el`. Use a template ref instead.',
           line: 5,
           column: 18,
           endLine: 5,
@@ -279,21 +279,21 @@ tester.run('no-dollar-el', rule, {
       `,
       errors: [
         {
-          message: 'Unexpected use of `$el`.',
+          message: 'Unexpected use of `$el`. Use a template ref instead.',
           line: 5,
           column: 21,
           endLine: 5,
           endColumn: 24
         },
         {
-          message: 'Unexpected use of `$el`.',
+          message: 'Unexpected use of `$el`. Use a template ref instead.',
           line: 6,
           column: 21,
           endLine: 6,
           endColumn: 24
         },
         {
-          message: 'Unexpected use of `$el`.',
+          message: 'Unexpected use of `$el`. Use a template ref instead.',
           line: 7,
           column: 18,
           endLine: 7,

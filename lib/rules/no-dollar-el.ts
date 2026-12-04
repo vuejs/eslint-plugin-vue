@@ -15,7 +15,7 @@ export default {
     fixable: null,
     schema: [],
     messages: {
-      unexpected: 'Unexpected use of `$el`.'
+      unexpected: 'Unexpected use of `$el`. Use a template ref instead.'
     }
   },
   create(context: RuleContext) {
