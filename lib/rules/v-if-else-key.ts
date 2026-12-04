@@ -213,14 +213,18 @@ const getExplicitKey = (
 ): { value: string; node: VAttribute | VDirective } | null => {
   const attribute = utils.getAttribute(node, 'key')
   if (attribute?.value) {
-    return { value: `literal:${attribute.value.value}`, node: attribute }
+    return { value: `static:${attribute.value.value}`, node: attribute }
   }
 
   const directive = utils.getDirective(node, 'bind', 'key')
   const expression = directive?.value?.expression
   if (directive && expression) {
+    const staticValue = getStaticKeyValue(node)
     return {
-      value: `expression:${context.sourceCode.getText(expression)}`,
+      value:
+        staticValue !== null
+          ? `static:${staticValue}`
+          : `expression:${context.sourceCode.getText(expression)}`,
       node: directive
     }
   }
