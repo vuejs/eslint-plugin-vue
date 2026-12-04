@@ -146,6 +146,7 @@ import noSetupPropsReactivityLoss from './rules/no-setup-props-reactivity-loss.t
 import noShadowNativeEvents from './rules/no-shadow-native-events.ts'
 import noSharedComponentData from './rules/no-shared-component-data.ts'
 import noSideEffectsInComputedProperties from './rules/no-side-effects-in-computed-properties.ts'
+import noSmartQuotes from './rules/no-smart-quotes.ts'
 import noSpacesAroundEqualSignsInAttribute from './rules/no-spaces-around-equal-signs-in-attribute.ts'
 import noSparseArrays from './rules/no-sparse-arrays.ts'
 import noStaticInlineStyles from './rules/no-static-inline-styles.ts'
@@ -409,6 +410,7 @@ export default {
     'no-shadow-native-events': noShadowNativeEvents,
     'no-shared-component-data': noSharedComponentData,
     'no-side-effects-in-computed-properties': noSideEffectsInComputedProperties,
+    'no-smart-quotes': noSmartQuotes,
     'no-spaces-around-equal-signs-in-attribute':
       noSpacesAroundEqualSignsInAttribute,
     'no-sparse-arrays': noSparseArrays,
