@@ -164,11 +164,32 @@ const getConditionalBranchChain = (node: VElement): VElement[] => {
  * Avoid generating a key that is already explicitly used by another branch
  * in the same conditional chain.
  */
+const getStaticKeyValue = (node: VElement): string | null => {
+  const attribute = utils.getAttribute(node, 'key')
+  if (attribute?.value) return attribute.value.value
+
+  const expression = utils.getDirective(node, 'bind', 'key')?.value?.expression
+  if (expression?.type === 'Literal' && typeof expression.value === 'string') {
+    return expression.value
+  }
+
+  if (
+    expression?.type === 'TemplateLiteral' &&
+    expression.expressions.length === 0
+  ) {
+    const value = expression.quasis[0]?.value.cooked
+    return value ?? expression.quasis[0]?.value.raw ?? null
+  }
+
+  return null
+}
+
+/** Returns a generated key that is not already used by this conditional chain. */
 const getAvailableKey = (node: VElement, uniqueKey: string): string => {
   const usedKeys = new Set(
     getConditionalBranchChain(node).flatMap((branch) => {
-      const attribute = utils.getAttribute(branch, 'key')
-      return attribute?.value ? [attribute.value.value] : []
+      const value = getStaticKeyValue(branch)
+      return value === null ? [] : [value]
     })
   )
   const match = uniqueKey.match(/^(.*-)(\d+)$/)
