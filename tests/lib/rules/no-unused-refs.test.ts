@@ -4,6 +4,7 @@
  */
 import { RuleTester } from '../../eslint-compat'
 import rule from '../../../lib/rules/no-unused-refs'
+import tsParser from '@typescript-eslint/parser'
 import vueEslintParser from 'vue-eslint-parser'
 
 const tester = new RuleTester({
@@ -328,6 +329,84 @@ tester.run('no-unused-refs', rule, {
       const inputY = useTemplateRef(\`y\`)
       </script>
       `
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <template>
+        <input ref="x" />
+        <input ref="y" />
+      </template>
+      <script setup>
+      import { useTemplateRef as tr } from 'vue'
+      const inputX = tr('x')
+      const inputY = tr(\`y\`)
+      </script>
+      `
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <template>
+        <input ref="x" />
+      </template>
+      <script setup>
+      import * as Vue from 'vue'
+      const input = Vue.useTemplateRef('x')
+      </script>
+      `
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <template>
+        <input ref="x" />
+      </template>
+      <script setup>
+      import { useTemplateRef } from 'vue'
+      const tr = useTemplateRef
+      const input = tr('x')
+      </script>
+      `
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <template>
+        <input ref="x" />
+      </template>
+      <script setup>
+      const input = useTemplateRef('x')
+      </script>
+      `
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <template>
+        <input ref="x" />
+      </template>
+      <script setup>
+      import { useTemplateRef as tr } from 'vue'
+      function useInput() {
+        return tr('x')
+      }
+      const input = useInput()
+      </script>
+      `
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <template>
+        <input ref="x" />
+      </template>
+      <script setup lang="ts">
+      import { useTemplateRef as tr } from 'vue'
+      const input = tr<HTMLInputElement>('x')
+      </script>
+      `,
+      languageOptions: { parserOptions: { parser: tsParser } }
     }
   ],
 
@@ -437,6 +516,96 @@ tester.run('no-unused-refs', rule, {
       errors: [
         {
           message: "'x' is defined as ref, but never used.",
+          line: 3,
+          column: 20,
+          endLine: 3,
+          endColumn: 23
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <template>
+        <input ref="x" />
+      </template>
+      <script setup>
+      import * as Other from 'other'
+      const input = Other.useTemplateRef('x')
+      </script>
+      `,
+      errors: [
+        {
+          messageId: 'unused',
+          line: 3,
+          column: 20,
+          endLine: 3,
+          endColumn: 23
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <template>
+        <input ref="x" />
+      </template>
+      <script setup>
+      import { useTemplateRef as tr } from 'other'
+      const input = tr('x')
+      </script>
+      `,
+      errors: [
+        {
+          messageId: 'unused',
+          line: 3,
+          column: 20,
+          endLine: 3,
+          endColumn: 23
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <template>
+        <input ref="x" />
+      </template>
+      <script setup>
+      function tr(name) {
+        return name
+      }
+      const input = tr('x')
+      </script>
+      `,
+      errors: [
+        {
+          messageId: 'unused',
+          line: 3,
+          column: 20,
+          endLine: 3,
+          endColumn: 23
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <template>
+        <input ref="x" />
+      </template>
+      <script setup>
+      import { useTemplateRef as tr } from 'vue'
+      function useInput() {
+        const tr = (name) => name
+        return tr('x')
+      }
+      const input = useInput()
+      </script>
+      `,
+      errors: [
+        {
+          messageId: 'unused',
           line: 3,
           column: 20,
           endLine: 3,
