@@ -93,7 +93,7 @@ const checkForKey = (
           node.startTag.range[0] + componentName.length + 1
         return fixer.insertTextBeforeRange(
           [afterComponentNamePosition, afterComponentNamePosition],
-          ` key="${uniqueKey}"`
+          ` key="${getAvailableKey(node, uniqueKey)}"`
         )
       }
     })
@@ -112,6 +112,79 @@ const hasConditionalDirective = (node: VElement): boolean =>
   utils.hasDirective(node, 'else-if') ||
   utils.hasDirective(node, 'else')
 
+/**
+ * Gets the branches that belong to the same adjacent conditional chain.
+ * Vue comments are not included in the parser's children collection.
+ */
+const getConditionalBranchChain = (node: VElement): VElement[] => {
+  if (!node.parent || node.parent.type !== 'VElement') return [node]
+
+  const siblings = node.parent.children
+  const index = siblings.indexOf(node)
+  const chain = [node]
+
+  if (utils.hasDirective(node, 'else-if') || utils.hasDirective(node, 'else')) {
+    for (let i = index - 1; i >= 0; i--) {
+      const sibling = siblings[i]
+      if (sibling.type === 'VText' && !sibling.value.trim()) continue
+      if (
+        sibling.type !== 'VElement' ||
+        (!utils.hasDirective(sibling, 'if') &&
+          !utils.hasDirective(sibling, 'else-if'))
+      ) {
+        break
+      }
+
+      chain.unshift(sibling)
+      if (utils.hasDirective(sibling, 'if')) break
+    }
+  }
+
+  if (utils.hasDirective(node, 'if') || utils.hasDirective(node, 'else-if')) {
+    for (let i = index + 1; i < siblings.length; i++) {
+      const sibling = siblings[i]
+      if (sibling.type === 'VText' && !sibling.value.trim()) continue
+      if (
+        sibling.type !== 'VElement' ||
+        (!utils.hasDirective(sibling, 'else-if') &&
+          !utils.hasDirective(sibling, 'else'))
+      ) {
+        break
+      }
+
+      chain.push(sibling)
+      if (utils.hasDirective(sibling, 'else')) break
+    }
+  }
+
+  return chain
+}
+
+/**
+ * Avoid generating a key that is already explicitly used by another branch
+ * in the same conditional chain.
+ */
+const getAvailableKey = (node: VElement, uniqueKey: string): string => {
+  const usedKeys = new Set(
+    getConditionalBranchChain(node).flatMap((branch) => {
+      const attribute = utils.getAttribute(branch, 'key')
+      return attribute?.value ? [attribute.value.value] : []
+    })
+  )
+  const match = uniqueKey.match(/^(.*-)(\d+)$/)
+  if (!match) return uniqueKey
+
+  let suffix = Number(match[2])
+  let candidate = uniqueKey
+
+  while (usedKeys.has(candidate)) {
+    suffix += 1
+    candidate = `${match[1]}${suffix}`
+  }
+
+  return candidate
+}
+
 /** Gets an explicit key used by a conditional branch. */
 const getExplicitKey = (
   node: VElement,
@@ -119,14 +192,14 @@ const getExplicitKey = (
 ): { value: string; node: VAttribute | VDirective } | null => {
   const attribute = utils.getAttribute(node, 'key')
   if (attribute?.value) {
-    return { value: 'literal:' + attribute.value.value, node: attribute }
+    return { value: `literal:${attribute.value.value}`, node: attribute }
   }
 
   const directive = utils.getDirective(node, 'bind', 'key')
   const expression = directive?.value?.expression
   if (directive && expression) {
     return {
-      value: 'expression:' + context.sourceCode.getText(expression),
+      value: `expression:${context.sourceCode.getText(expression)}`,
       node: directive
     }
   }
@@ -156,7 +229,6 @@ const checkDuplicateConditionalKey = (
   for (let i = index - 1; i >= 0; i--) {
     const sibling = siblings[i]
     if (sibling.type === 'VText' && !sibling.value.trim()) continue
-    if (sibling.type === 'VComment') continue
     if (
       sibling.type !== 'VElement' ||
       (!utils.hasDirective(sibling, 'if') &&
