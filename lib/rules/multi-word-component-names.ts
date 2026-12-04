@@ -4,7 +4,7 @@
  */
 import path from 'node:path'
 import { isPascalCase, kebabCase } from '../utils/casing.ts'
-import utils from '../utils/index.js'
+import utils from '../utils/index.ts'
 
 export default {
   meta: {
@@ -57,17 +57,18 @@ export default {
     }
 
     function validateName(nameNode: Expression | SpreadElement) {
-      if (nameNode.type !== 'Literal') return
-      const componentName = String(nameNode.value)
-      if (!isValidComponentName(componentName)) {
-        context.report({
-          node: nameNode,
-          messageId: 'unexpected',
-          data: {
-            value: componentName
-          }
-        })
-      }
+      if (!utils.isStringLiteral(nameNode)) return
+
+      const componentName = utils.getStringLiteralValue(nameNode)
+      if (componentName === null || isValidComponentName(componentName)) return
+
+      context.report({
+        node: nameNode,
+        messageId: 'unexpected',
+        data: {
+          value: componentName
+        }
+      })
     }
 
     return utils.compositingVisitors(

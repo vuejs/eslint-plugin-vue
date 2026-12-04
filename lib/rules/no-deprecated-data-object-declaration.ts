@@ -2,7 +2,7 @@
  * @fileoverview disallow using deprecated object declaration on data
  * @author yoyo930021
  */
-import utils from '../utils/index.js'
+import utils from '../utils/index.ts'
 
 function isOpenParen(token: Token) {
   return token.type === 'Punctuator' && token.value === '('
@@ -42,20 +42,22 @@ export default {
     schema: [],
     messages: {
       objectDeclarationIsDeprecated:
-        "Object declaration on 'data' property is deprecated. Using function declaration instead."
+        "Object declaration on 'data' property is deprecated. Use a function declaration instead."
     }
   },
   create(context: RuleContext) {
     const sourceCode = context.sourceCode
+    const validPropertyTypes = new Set([
+      'FunctionExpression',
+      'ArrowFunctionExpression',
+      'Identifier'
+    ])
 
-    return utils.executeOnVue(context, (obj) => {
+    return utils.executeOnVue(context, (objectExpression) => {
       const invalidData = utils.findProperty(
-        obj,
+        objectExpression,
         'data',
-        (p) =>
-          p.value.type !== 'FunctionExpression' &&
-          p.value.type !== 'ArrowFunctionExpression' &&
-          p.value.type !== 'Identifier'
+        (property) => !validPropertyTypes.has(property.value.type)
       )
 
       if (invalidData) {

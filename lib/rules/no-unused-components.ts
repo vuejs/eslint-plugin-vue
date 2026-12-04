@@ -2,13 +2,7 @@
  * @fileoverview Report used components
  * @author Michał Sajnóg
  */
-import utils from '../utils/index.js'
-import {
-  isPascalCase,
-  isCamelCase,
-  pascalCase,
-  camelCase
-} from '../utils/casing.ts'
+import utils from '../utils/index.ts'
 
 export default {
   meta: {
@@ -70,8 +64,14 @@ export default {
           )
             return
 
-          if (node.value.expression.type === 'Literal') {
-            usedComponents.add(node.value.expression.value as string)
+          const expression = node.value.expression
+          const name = utils.isStringLiteral(expression)
+            ? utils.getStringLiteralValue(expression)
+            : null
+          if (name !== null) {
+            usedComponents.add(name)
+          } else if (expression.type === 'Literal') {
+            // `:is="null"` renders nothing, so a non-string literal names no component
           } else if (ignoreWhenBindingPresent) {
             shouldIgnoreReporting = true
           }
@@ -96,27 +96,14 @@ export default {
           )
             return
 
+          const resolvableNames = new Set(
+            [...usedComponents].flatMap((name) =>
+              utils.getRegisteredComponentNameCandidates(name)
+            )
+          )
           for (const { node, name } of registeredComponents) {
-            // If the component name is PascalCase or camelCase
-            // it can be used in various of ways inside template,
-            // like "theComponent", "The-component" etc.
-            // but except snake_case
-            if (isPascalCase(name) || isCamelCase(name)) {
-              if (
-                [...usedComponents].some(
-                  (n) =>
-                    !n.includes('_') &&
-                    (name === pascalCase(n) || name === camelCase(n))
-                )
-              ) {
-                continue
-              }
-            } else {
-              // In any other case the used component name must exactly match
-              // the registered name
-              if (usedComponents.has(name)) {
-                continue
-              }
+            if (resolvableNames.has(name)) {
+              continue
             }
 
             context.report({

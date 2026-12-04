@@ -2,7 +2,7 @@
  * @author Yosuke Ota
  * See LICENSE file in root directory for full license.
  */
-import utils from '../utils/index.js'
+import utils from '../utils/index.ts'
 import { isRegExp, toRegExp, escape } from '../utils/regexp.ts'
 import { isKebabCase, pascalCase } from '../utils/casing.ts'
 
@@ -82,8 +82,8 @@ function parseTargetAttrs(options: Record<string, string[]>): TargetAttrs {
  */
 function getStringValue(value: VExpressionContainer): string | null {
   const expression = value.expression
-  return expression?.type === 'Literal' && typeof expression.value === 'string'
-    ? expression.value
+  return expression && utils.isStringLiteral(expression)
+    ? utils.getStringLiteralValue(expression)
     : null
 }
 

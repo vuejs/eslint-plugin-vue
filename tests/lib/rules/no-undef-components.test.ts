@@ -149,6 +149,25 @@ tester.run('no-undef-components', rule, {
       </template>
       `
     },
+    {
+      filename: 'Subtree.vue',
+      code: `
+      <template>
+        <ul>
+          <AdminToolbarSubtree v-for="item in items" :key="item.id" :items="item.children" />
+          <admin-toolbar-subtree />
+          <component is="AdminToolbarSubtree" />
+        </ul>
+      </template>
+
+      <script setup>
+      defineOptions({
+        name: 'AdminToolbarSubtree'
+      })
+      defineProps({ items: Array })
+      </script>
+      `
+    },
 
     // options API
     {
@@ -860,6 +879,71 @@ tester.run('no-undef-components', rule, {
         }
       ]
     },
+    {
+      filename: 'test.vue',
+      code: `
+      <script setup>
+      defineOptions({ name: 'tree-node' })
+      </script>
+
+      <template>
+        <tree-node />
+        <TreeNode />
+      </template>
+      `,
+      errors: [
+        {
+          message: "The '<TreeNode>' component has been used, but not defined.",
+          line: 8,
+          column: 9,
+          endLine: 8,
+          endColumn: 21
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <script setup>
+      defineOptions()
+      </script>
+
+      <template>
+        <TreeNode />
+      </template>
+      `,
+      errors: [
+        {
+          message: "The '<TreeNode>' component has been used, but not defined.",
+          line: 7,
+          column: 9,
+          endLine: 7,
+          endColumn: 21
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <script setup>
+      import options from './options'
+      defineOptions(options)
+      </script>
+
+      <template>
+        <TreeNode />
+      </template>
+      `,
+      errors: [
+        {
+          message: "The '<TreeNode>' component has been used, but not defined.",
+          line: 8,
+          column: 9,
+          endLine: 8,
+          endColumn: 21
+        }
+      ]
+    },
 
     // options API
     {
@@ -1005,6 +1089,7 @@ tester.run('no-undef-components', rule, {
       code: `
         <template>
           <component :is="'CustomComponent'" />
+          <component :is="\`UnknownComponent\`" />
         </template>
         <script>
         export default {
@@ -1022,6 +1107,14 @@ tester.run('no-undef-components', rule, {
           column: 22,
           endLine: 3,
           endColumn: 45
+        },
+        {
+          message:
+            "The '<UnknownComponent>' component has been used, but not defined.",
+          line: 4,
+          column: 22,
+          endLine: 4,
+          endColumn: 46
         }
       ]
     },
