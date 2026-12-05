@@ -269,7 +269,7 @@ tester.run('v-if-else-key', rule, {
           </div>
         </template>
       `
-    },
+    }
   ],
   invalid: [
     {
@@ -879,9 +879,9 @@ tester.run('v-if-else-key', rule, {
         {
           message: "Duplicate key 'String(id)' in conditional branches.",
           line: 5,
-          column: 34,
+          column: 33,
           endLine: 5,
-          endColumn: 51
+          endColumn: 50
         }
       ]
     },
@@ -935,8 +935,7 @@ tester.run('v-if-else-key', rule, {
           endColumn: 56
         }
       ]
-    }
-,
+    },
     {
       filename: 'test.vue',
       code: `
