@@ -10,7 +10,7 @@ since: v7.0.0
 
 > disallow boolean defaults
 
-The rule prevents Boolean props from having a default value, except `undefined`.
+The rule prevents Boolean props from having a default value.
 
 ## :book: Rule Details
 
@@ -36,11 +36,30 @@ export default {
 
 </eslint-code-block>
 
-The rule always allows `default: undefined` for both `"no-default"` and `"default-false"`.
+## :wrench: Options
 
-If the parent does not pass a Boolean prop, Vue casts the prop to `false`. Vue does not cast the prop when the prop has a `default` key. With `default: undefined`, the prop stays `undefined`. As a result, the component can tell "not passed" from "passed `false`". For example, the component is controlled when the parent passes the prop, and uncontrolled when the parent does not.
+```json
+{
+  "vue/no-boolean-default": ["error",
+    "no-default", // "no-default" | "default-false"
+    {
+      "allowUndefined": false
+    }
+  ]
+}
+```
 
-<eslint-code-block :rules="{'vue/no-boolean-default': ['error', 'default-false']}">
+- First option
+  - `"no-default"` (default) allows a prop definition object, but enforces that the `default` property not be defined.
+  - `"default-false"` enforces that the default can be set but must be set to `false`.
+- Second option
+  - `allowUndefined` (`boolean`) ... If `true`, allow `undefined` as the default. Default is `false`. Props with multiple types (e.g. `[Boolean, String]`) can always use `default: undefined`, because the rule only checks boolean defaults for them.
+
+### `"default-false", { "allowUndefined": true }`
+
+If the parent does not pass a Boolean prop, Vue casts the prop to `false`. Vue does this only when the prop has no `default` key. With `default: undefined`, the prop stays `undefined`. As a result, the component can tell "not passed" from "passed `false`". For example, a component can be controlled when the parent passes the prop, and uncontrolled when it does not.
+
+<eslint-code-block :rules="{'vue/no-boolean-default': ['error', 'default-false', { allowUndefined: true }]}">
 
 ```vue
 <script>
@@ -66,15 +85,6 @@ export default {
 ```
 
 </eslint-code-block>
-
-## :wrench: Options
-
-- `'no-default'` (default) allows a prop definition object, but enforces that the `default` property not be defined.
-- `'default-false'` enforces that the default can be set but must be set to `false`.
-
-```json
-  "vue/no-boolean-default": ["error", "no-default|default-false"]
-```
 
 ## :couple: Related Rules
 
