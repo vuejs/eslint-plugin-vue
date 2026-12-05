@@ -187,10 +187,9 @@ const getStaticKeyValue = (node: VElement): string | null => {
 /** Returns a generated key that is not already used by this conditional chain. */
 const getAvailableKey = (node: VElement, uniqueKey: string): string => {
   const usedKeys = new Set(
-    getConditionalBranchChain(node).flatMap((branch) => {
-      const value = getStaticKeyValue(branch)
-      return value === null ? [] : [value]
-    })
+    getConditionalBranchChain(node)
+      .map(getStaticKeyValue)
+      .filter((value): value is string => value !== null)
   )
   const match = uniqueKey.match(/^(.*-)(\d+)$/)
   if (!match) return uniqueKey
@@ -225,9 +224,9 @@ const getExplicitKey = (
     const staticValue = getStaticKeyValue(node)
     return {
       value:
-        staticValue !== null
-          ? `static:${staticValue}`
-          : `expression:${context.sourceCode.getText(expression)}`,
+        staticValue === null
+          ? `expression:${context.sourceCode.getText(expression)}`
+          : `static:${staticValue}`,
       node: directive
     }
   }
@@ -235,10 +234,7 @@ const getExplicitKey = (
 }
 
 /** Reports a key repeated in the same adjacent conditional branch chain. */
-const checkDuplicateConditionalKey = (
-  node: VElement,
-  context: RuleContext
-) => {
+const checkDuplicateConditionalKey = (node: VElement, context: RuleContext) => {
   if (
     !node.parent ||
     node.parent.type !== 'VElement' ||
