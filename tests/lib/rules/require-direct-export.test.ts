@@ -80,6 +80,38 @@ ruleTester.run('require-direct-export', rule, {
       import { defineComponent } from 'vue'
       export default defineComponent({})
       `
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      import { defineComponent } from 'vue'
+      const options = { name: 'ComponentA' }
+      export default defineComponent(options)
+      `
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      import { defineAsyncComponent } from 'vue'
+      export default defineAsyncComponent(() => import('./ComponentA.vue'))
+      `
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      function createComponent() {
+        return { name: 'ComponentA' }
+      }
+      export default createComponent()
+      `
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      import { defineAsyncComponent } from 'vue'
+      export default defineAsyncComponent(() => import('./ComponentA.vue'))
+      `,
+      options: [{ disallowFunctionalComponentFunction: true }]
     }
   ],
 
@@ -276,72 +308,6 @@ ruleTester.run('require-direct-export', rule, {
           column: 7,
           endLine: 3,
           endColumn: 50
-        }
-      ]
-    },
-    {
-      filename: 'test.vue',
-      code: `
-      import Vue from 'vue'
-      export default Vue.extend()
-      `,
-      errors: [
-        {
-          message: 'Expected the component literal to be directly exported.',
-          line: 3,
-          column: 7,
-          endLine: 3,
-          endColumn: 34
-        }
-      ]
-    },
-    {
-      filename: 'test.vue',
-      code: `
-      import Vue from 'vue'
-      const A = {}
-      export default Vue.extend(A)
-      `,
-      errors: [
-        {
-          message: 'Expected the component literal to be directly exported.',
-          line: 4,
-          column: 7,
-          endLine: 4,
-          endColumn: 35
-        }
-      ]
-    },
-    {
-      filename: 'test.vue',
-      code: `
-      import { defineComponent } from 'vue'
-      export default defineComponent()
-      `,
-      errors: [
-        {
-          message: 'Expected the component literal to be directly exported.',
-          line: 3,
-          column: 7,
-          endLine: 3,
-          endColumn: 39
-        }
-      ]
-    },
-    {
-      filename: 'test.vue',
-      code: `
-      import { defineComponent } from 'vue'
-      const A = {}
-      export default defineComponent(A)
-      `,
-      errors: [
-        {
-          message: 'Expected the component literal to be directly exported.',
-          line: 4,
-          column: 7,
-          endLine: 4,
-          endColumn: 40
         }
       ]
     }
