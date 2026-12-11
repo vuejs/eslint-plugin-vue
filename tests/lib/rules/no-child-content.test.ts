@@ -183,6 +183,61 @@ ruleTester.run('no-child-content', rule, {
       ]
     },
     {
+      // v-html directive and child element containing a comment
+      filename: 'test.vue',
+      code: `
+        <template>
+          <div v-html="foo">
+            <a @click="close">
+              <!-- <i class="icon-close"></i> -->
+              <span>x</span>
+            </a>
+          </div>
+        </template>
+      `,
+      errors: [
+        {
+          message:
+            'Child content is disallowed because it will be overwritten by the v-html directive.',
+          line: 3,
+          column: 29,
+          endLine: 8,
+          endColumn: 11,
+          suggestions: [
+            {
+              messageId: 'removeChildContent',
+              output: `
+        <template>
+          <div v-html="foo"></div>
+        </template>
+      `
+            }
+          ]
+        }
+      ]
+    },
+    {
+      // v-text directive and child element containing a comment
+      filename: 'test.vue',
+      code: '<template><div v-text="foo"><p><!-- bar --></p></div></template>',
+      errors: [
+        {
+          message:
+            'Child content is disallowed because it will be overwritten by the v-text directive.',
+          line: 1,
+          column: 29,
+          endLine: 1,
+          endColumn: 48,
+          suggestions: [
+            {
+              messageId: 'removeChildContent',
+              output: '<template><div v-text="foo"></div></template>'
+            }
+          ]
+        }
+      ]
+    },
+    {
       // v-text directive and text content
       filename: 'test.vue',
       code: '<template><div v-text="foo">bar</div></template>',
