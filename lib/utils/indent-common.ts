@@ -559,9 +559,11 @@ export function defineVisitor(
   /**
    * Ignore all tokens of the given node.
    */
-  function ignore(node: ASTNode): void {
+  function ignore(node: ASTNode, shouldKeepOffsets = false): void {
     for (const token of tokenStore.getTokens(node)) {
-      offsets.delete(token)
+      if (!shouldKeepOffsets) {
+        offsets.delete(token)
+      }
       ignoreTokens.add(token)
     }
   }
@@ -570,6 +572,9 @@ export function defineVisitor(
    * Define functions to ignore nodes into the given visitor.
    */
   function processIgnores(visitor: NodeListener): NodeListener {
+    // A configured ignore skips validation, but other nodes can still use
+    // the ignored tokens to determine their expected indentation.
+    const ignoreConfiguredNode = (node: ASTNode) => ignore(node, true)
     for (const ignorePattern of options.ignores) {
       const key = `${ignorePattern}:exit`
 
@@ -577,11 +582,11 @@ export function defineVisitor(
         const handler = visitor[key]
         visitor[key] = function (node, ...args) {
           const ret = handler!.call(this, node, ...args)
-          ignore(node)
+          ignoreConfiguredNode(node)
           return ret
         }
       } else {
-        visitor[key] = ignore
+        visitor[key] = ignoreConfiguredNode
       }
     }
 
