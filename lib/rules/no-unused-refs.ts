@@ -205,6 +205,22 @@ export default {
             if (hasUnknown || id.name !== '$refs') {
               return
             }
+            if (
+              id.parent.type === 'Property' &&
+              id.parent.key === id &&
+              !id.parent.computed &&
+              id.parent.parent.type === 'ObjectPattern'
+            ) {
+              const value = id.parent.value
+              if (value.type === 'ObjectPattern') {
+                // `const { $refs: { foo } } = this`
+                extractUsedForObjectPattern(value)
+              } else if (!id.parent.shorthand) {
+                // `const { $refs: refs } = this`
+                hasUnknown = true
+              }
+              return
+            }
             const refsNode: Identifier | MemberExpression =
               id.parent.type === 'MemberExpression' && id.parent.property === id
                 ? id.parent // `this.$refs.foo`
