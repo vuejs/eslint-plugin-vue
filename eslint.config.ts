@@ -14,6 +14,7 @@ import vueEslintParser from 'vue-eslint-parser'
 import noInvalidMeta from './eslint-internal-rules/no-invalid-meta.ts'
 import noInvalidMetaDocsCategories from './eslint-internal-rules/no-invalid-meta-docs-categories.ts'
 import requireEslintCommunity from './eslint-internal-rules/require-eslint-community.ts'
+import noMessageIdInTests from './eslint-internal-rules/no-message-id-in-tests.ts'
 import rules from './tools/lib/rules.ts'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -61,7 +62,8 @@ export default typegen([
         rules: {
           'no-invalid-meta': noInvalidMeta,
           'no-invalid-meta-docs-categories': noInvalidMetaDocsCategories,
-          'require-eslint-community': requireEslintCommunity
+          'require-eslint-community': requireEslintCommunity,
+          'no-message-id-in-tests': noMessageIdInTests
         }
       }
     }
@@ -344,6 +346,12 @@ export default typegen([
     rules: {
       // test fixtures intentionally contain `${...}` in plain strings to exercise the rules
       'unicorn/no-incorrect-template-string-interpolation': 'off'
+    }
+  },
+  {
+    files: ['tests/lib/rules/*.test.ts'],
+    rules: {
+      'internal/no-message-id-in-tests': 'error'
     }
   },
   ...defineConfig({
