@@ -197,32 +197,29 @@ ruleTester.run('require-emit-validator', rule, {
       languageOptions: { ecmaVersion: 6, sourceType: 'module' },
       errors: [
         {
-          messageId: 'missing',
-          data: { name: 'foo' },
+          message: 'Emit "foo" should define at least its validator function.',
           line: 3,
           column: 19,
           endLine: 3,
           endColumn: 24
         },
         {
-          messageId: 'missing',
-          data: { name: 'bar' },
+          message: 'Emit "bar" should define at least its validator function.',
           line: 3,
           column: 26,
           endLine: 3,
           endColumn: 29
         },
         {
-          messageId: 'missing',
-          data: { name: 'baz' },
+          message: 'Emit "baz" should define at least its validator function.',
           line: 3,
           column: 31,
           endLine: 3,
           endColumn: 36
         },
         {
-          messageId: 'missing',
-          data: { name: 'Unknown emit' },
+          message:
+            'Emit "Unknown emit" should define at least its validator function.',
           line: 3,
           column: 38,
           endLine: 3,
@@ -240,32 +237,29 @@ ruleTester.run('require-emit-validator', rule, {
       languageOptions: { ecmaVersion: 6, sourceType: 'module' },
       errors: [
         {
-          messageId: 'missing',
-          data: { name: 'foo' },
+          message: 'Emit "foo" should define at least its validator function.',
           line: 3,
           column: 19,
           endLine: 3,
           endColumn: 24
         },
         {
-          messageId: 'missing',
-          data: { name: 'bar' },
+          message: 'Emit "bar" should define at least its validator function.',
           line: 3,
           column: 26,
           endLine: 3,
           endColumn: 29
         },
         {
-          messageId: 'missing',
-          data: { name: 'baz' },
+          message: 'Emit "baz" should define at least its validator function.',
           line: 3,
           column: 31,
           endLine: 3,
           endColumn: 36
         },
         {
-          messageId: 'missing',
-          data: { name: 'Unknown emit' },
+          message:
+            'Emit "Unknown emit" should define at least its validator function.',
           line: 3,
           column: 38,
           endLine: 3,
@@ -284,8 +278,8 @@ ruleTester.run('require-emit-validator', rule, {
       languageOptions: { ecmaVersion: 6, sourceType: 'module' },
       errors: [
         {
-          messageId: 'skipped',
-          data: { name: 'foo' },
+          message:
+            'Emit "foo" should not skip validation, or you may define a validator function with no parameters.',
           line: 4,
           column: 13,
           endLine: 4,
@@ -316,8 +310,8 @@ ruleTester.run('require-emit-validator', rule, {
       languageOptions: { ecmaVersion: 6, sourceType: 'module' },
       errors: [
         {
-          messageId: 'skipped',
-          data: { name: 'foo' },
+          message:
+            'Emit "foo" should not skip validation, or you may define a validator function with no parameters.',
           line: 4,
           column: 13,
           endLine: 4,
@@ -351,8 +345,7 @@ ruleTester.run('require-emit-validator', rule, {
       languageOptions: { ecmaVersion: 6, sourceType: 'module' },
       errors: [
         {
-          messageId: 'missing',
-          data: { name: 'foo' },
+          message: 'Emit "foo" should define at least its validator function.',
           line: 4,
           column: 13,
           endLine: 6,
@@ -376,8 +369,7 @@ ruleTester.run('require-emit-validator', rule, {
       },
       errors: [
         {
-          messageId: 'missing',
-          data: { name: 'foo' },
+          message: 'Emit "foo" should define at least its validator function.',
           line: 4,
           column: 13,
           endLine: 4,
@@ -399,8 +391,7 @@ ruleTester.run('require-emit-validator', rule, {
       },
       errors: [
         {
-          messageId: 'missing',
-          data: { name: 'foo' },
+          message: 'Emit "foo" should define at least its validator function.',
           line: 3,
           column: 33,
           endLine: 3,
@@ -422,8 +413,8 @@ ruleTester.run('require-emit-validator', rule, {
       },
       errors: [
         {
-          messageId: 'skipped',
-          data: { name: 'foo' },
+          message:
+            'Emit "foo" should not skip validation, or you may define a validator function with no parameters.',
           line: 3,
           column: 33,
           endLine: 3,

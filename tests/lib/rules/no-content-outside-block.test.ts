@@ -98,7 +98,8 @@ tester.run('no-content-outside-block', rule as RuleModule, {
       `,
       errors: [
         {
-          messageId: 'unexpectedContent',
+          message:
+            'Unexpected content outside of the top-level blocks. It is dropped by the compiler.',
           line: 6,
           column: 9,
           endLine: 6,
@@ -134,7 +135,8 @@ tester.run('no-content-outside-block', rule as RuleModule, {
       `,
       errors: [
         {
-          messageId: 'unexpectedContent',
+          message:
+            'Unexpected content outside of the top-level blocks. It is dropped by the compiler.',
           line: 2,
           column: 9,
           endLine: 2,
@@ -166,7 +168,8 @@ tester.run('no-content-outside-block', rule as RuleModule, {
       `,
       errors: [
         {
-          messageId: 'unexpectedContent',
+          message:
+            'Unexpected content outside of the top-level blocks. It is dropped by the compiler.',
           line: 6,
           column: 9,
           endLine: 6,
@@ -206,7 +209,8 @@ tester.run('no-content-outside-block', rule as RuleModule, {
       `,
       errors: [
         {
-          messageId: 'unexpectedContent',
+          message:
+            'Unexpected content outside of the top-level blocks. It is dropped by the compiler.',
           line: 2,
           column: 9,
           endLine: 2,
@@ -233,7 +237,8 @@ tester.run('no-content-outside-block', rule as RuleModule, {
           ]
         },
         {
-          messageId: 'unexpectedContent',
+          message:
+            'Unexpected content outside of the top-level blocks. It is dropped by the compiler.',
           line: 8,
           column: 9,
           endLine: 8,
@@ -260,7 +265,8 @@ tester.run('no-content-outside-block', rule as RuleModule, {
           ]
         },
         {
-          messageId: 'unexpectedContent',
+          message:
+            'Unexpected content outside of the top-level blocks. It is dropped by the compiler.',
           line: 14,
           column: 9,
           endLine: 14,
@@ -305,7 +311,8 @@ tester.run('no-content-outside-block', rule as RuleModule, {
       `,
       errors: [
         {
-          messageId: 'unexpectedContent',
+          message:
+            'Unexpected content outside of the top-level blocks. It is dropped by the compiler.',
           line: 6,
           column: 9,
           endLine: 7,
@@ -335,7 +342,8 @@ tester.run('no-content-outside-block', rule as RuleModule, {
       code: 'hello',
       errors: [
         {
-          messageId: 'unexpectedContent',
+          message:
+            'Unexpected content outside of the top-level blocks. It is dropped by the compiler.',
           line: 1,
           column: 1,
           endLine: 1,
@@ -365,7 +373,8 @@ tester.run('no-content-outside-block', rule as RuleModule, {
       `,
       errors: [
         {
-          messageId: 'unexpectedContent',
+          message:
+            'Unexpected content outside of the top-level blocks. It is dropped by the compiler.',
           line: 6,
           column: 9,
           endLine: 6,
@@ -407,7 +416,8 @@ tester.run('no-content-outside-block', rule as RuleModule, {
       `,
       errors: [
         {
-          messageId: 'unexpectedContent',
+          message:
+            'Unexpected content outside of the top-level blocks. It is dropped by the compiler.',
           line: 6,
           column: 9,
           endLine: 6,
@@ -432,7 +442,8 @@ tester.run('no-content-outside-block', rule as RuleModule, {
           ]
         },
         {
-          messageId: 'unexpectedContent',
+          message:
+            'Unexpected content outside of the top-level blocks. It is dropped by the compiler.',
           line: 8,
           column: 9,
           endLine: 8,

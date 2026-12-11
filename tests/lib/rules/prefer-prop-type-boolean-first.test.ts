@@ -86,7 +86,7 @@ tester.run('prefer-prop-type-boolean-first', rule, {
       `,
       errors: [
         {
-          messageId: 'shouldBeFirst',
+          message: 'Type `Boolean` should be first in prop types.',
           line: 5,
           column: 29,
           endLine: 5,
@@ -121,7 +121,7 @@ tester.run('prefer-prop-type-boolean-first', rule, {
       `,
       errors: [
         {
-          messageId: 'shouldBeFirst',
+          message: 'Type `Boolean` should be first in prop types.',
           line: 5,
           column: 37,
           endLine: 5,
@@ -156,7 +156,7 @@ tester.run('prefer-prop-type-boolean-first', rule, {
       `,
       errors: [
         {
-          messageId: 'shouldBeFirst',
+          message: 'Type `Boolean` should be first in prop types.',
           line: 5,
           column: 29,
           endLine: 5,
@@ -191,7 +191,7 @@ tester.run('prefer-prop-type-boolean-first', rule, {
       `,
       errors: [
         {
-          messageId: 'shouldBeFirst',
+          message: 'Type `Boolean` should be first in prop types.',
           line: 5,
           column: 37,
           endLine: 5,
@@ -224,7 +224,7 @@ tester.run('prefer-prop-type-boolean-first', rule, {
       `,
       errors: [
         {
-          messageId: 'shouldBeFirst',
+          message: 'Type `Boolean` should be first in prop types.',
           line: 4,
           column: 27,
           endLine: 4,
@@ -255,7 +255,7 @@ tester.run('prefer-prop-type-boolean-first', rule, {
       `,
       errors: [
         {
-          messageId: 'shouldBeFirst',
+          message: 'Type `Boolean` should be first in prop types.',
           line: 4,
           column: 35,
           endLine: 4,
@@ -286,7 +286,7 @@ tester.run('prefer-prop-type-boolean-first', rule, {
       `,
       errors: [
         {
-          messageId: 'shouldBeFirst',
+          message: 'Type `Boolean` should be first in prop types.',
           line: 4,
           column: 35,
           endLine: 4,
@@ -317,7 +317,7 @@ tester.run('prefer-prop-type-boolean-first', rule, {
       `,
       errors: [
         {
-          messageId: 'shouldBeFirst',
+          message: 'Type `Boolean` should be first in prop types.',
           line: 4,
           column: 43,
           endLine: 4,

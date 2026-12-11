@@ -30,11 +30,7 @@ tester.run('block-spacing', rule, {
         </template>`,
       errors: [
         {
-          messageId: 'missing',
-          data: {
-            location: 'after',
-            token: '{'
-          },
+          message: "Requires a space after '{'.",
           // message: 'Requires a space after \'{\'',
           line: 3,
           column: 38,
@@ -42,11 +38,7 @@ tester.run('block-spacing', rule, {
           endColumn: 39
         },
         {
-          messageId: 'missing',
-          data: {
-            location: 'before',
-            token: '}'
-          },
+          message: "Requires a space before '}'.",
           // message: 'Requires a space before \'}\'',
           line: 3,
           column: 51,
@@ -66,11 +58,7 @@ tester.run('block-spacing', rule, {
         </template>`,
       errors: [
         {
-          messageId: 'missing',
-          data: {
-            location: 'after',
-            token: '{'
-          },
+          message: "Requires a space after '{'.",
           // message: 'Requires a space after \'{\'',
           line: 3,
           column: 33,
@@ -78,11 +66,7 @@ tester.run('block-spacing', rule, {
           endColumn: 34
         },
         {
-          messageId: 'missing',
-          data: {
-            location: 'before',
-            token: '}'
-          },
+          message: "Requires a space before '}'.",
           // message: 'Requires a space before \'}\'',
           line: 3,
           column: 46,
@@ -103,11 +87,7 @@ tester.run('block-spacing', rule, {
       options: ['never'],
       errors: [
         {
-          messageId: 'extra',
-          data: {
-            location: 'after',
-            token: '{'
-          },
+          message: "Unexpected space(s) after '{'.",
           // message: 'Unexpected space(s) after \'{\'',
           line: 3,
           column: 39,
@@ -115,11 +95,7 @@ tester.run('block-spacing', rule, {
           endColumn: 40
         },
         {
-          messageId: 'extra',
-          data: {
-            location: 'before',
-            token: '}'
-          },
+          message: "Unexpected space(s) before '}'.",
           // message: 'Unexpected space(s) before \'}\'',
           line: 3,
           column: 52,
@@ -134,11 +110,7 @@ tester.run('block-spacing', rule, {
         '<template><div :[(function(){return(1)})()]="(function(){ return(1) })()" /></template>',
       errors: [
         {
-          messageId: 'missing',
-          data: {
-            location: 'after',
-            token: '{'
-          },
+          message: "Requires a space after '{'.",
           // message: 'Requires a space after \'{\'',
           line: 1,
           column: 57,
@@ -146,11 +118,7 @@ tester.run('block-spacing', rule, {
           endColumn: 58
         },
         {
-          messageId: 'missing',
-          data: {
-            location: 'before',
-            token: '}'
-          },
+          message: "Requires a space before '}'.",
           // message: 'Requires a space before \'}\'',
           line: 1,
           column: 67,

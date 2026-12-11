@@ -177,7 +177,8 @@ tester.run('prefer-true-attribute-shorthand', rule, {
       output: null,
       errors: [
         {
-          messageId: 'expectShort',
+          message:
+            "Boolean prop with 'true' value should be written in shorthand form.",
           line: 3,
           column: 17,
           endLine: 3,
@@ -203,7 +204,8 @@ tester.run('prefer-true-attribute-shorthand', rule, {
       output: null,
       errors: [
         {
-          messageId: 'expectShort',
+          message:
+            "Boolean prop with 'true' value should be written in shorthand form.",
           line: 3,
           column: 17,
           endLine: 3,
@@ -230,7 +232,8 @@ tester.run('prefer-true-attribute-shorthand', rule, {
       options: ['always'],
       errors: [
         {
-          messageId: 'expectShort',
+          message:
+            "Boolean prop with 'true' value should be written in shorthand form.",
           line: 3,
           column: 17,
           endLine: 3,
@@ -257,7 +260,8 @@ tester.run('prefer-true-attribute-shorthand', rule, {
       options: ['always'],
       errors: [
         {
-          messageId: 'expectShort',
+          message:
+            "Boolean prop with 'true' value should be written in shorthand form.",
           line: 3,
           column: 17,
           endLine: 3,
@@ -284,7 +288,8 @@ tester.run('prefer-true-attribute-shorthand', rule, {
       options: ['never'],
       errors: [
         {
-          messageId: 'expectLong',
+          message:
+            "Boolean prop with 'true' value should be written in long form.",
           line: 3,
           column: 17,
           endLine: 3,
@@ -318,7 +323,8 @@ tester.run('prefer-true-attribute-shorthand', rule, {
       options: ['always', { except: ['value', '/^foo-/'] }],
       errors: [
         {
-          messageId: 'expectLong',
+          message:
+            "Boolean prop with 'true' value should be written in long form.",
           line: 3,
           column: 17,
           endLine: 3,
@@ -341,7 +347,8 @@ tester.run('prefer-true-attribute-shorthand', rule, {
           ]
         },
         {
-          messageId: 'expectLong',
+          message:
+            "Boolean prop with 'true' value should be written in long form.",
           line: 3,
           column: 23,
           endLine: 3,
@@ -375,7 +382,8 @@ tester.run('prefer-true-attribute-shorthand', rule, {
       options: ['never', { except: ['value', '/^foo-/'] }],
       errors: [
         {
-          messageId: 'expectShort',
+          message:
+            "Boolean prop with 'true' value should be written in shorthand form.",
           line: 3,
           column: 17,
           endLine: 3,
@@ -391,7 +399,8 @@ tester.run('prefer-true-attribute-shorthand', rule, {
           ]
         },
         {
-          messageId: 'expectShort',
+          message:
+            "Boolean prop with 'true' value should be written in shorthand form.",
           line: 3,
           column: 31,
           endLine: 3,

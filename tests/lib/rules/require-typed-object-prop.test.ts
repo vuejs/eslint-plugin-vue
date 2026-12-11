@@ -336,7 +336,7 @@ ruleTester.run('require-typed-object-prop', rule, {
       `,
       errors: [
         {
-          messageId: 'expectedTypeAnnotation',
+          message: 'Expected type annotation on object prop.',
           line: 3,
           column: 26,
           endLine: 3,
@@ -373,7 +373,7 @@ ruleTester.run('require-typed-object-prop', rule, {
       `,
       errors: [
         {
-          messageId: 'expectedTypeAnnotation',
+          message: 'Expected type annotation on object prop.',
           line: 3,
           column: 26,
           endLine: 3,
@@ -412,7 +412,7 @@ ruleTester.run('require-typed-object-prop', rule, {
       `,
       errors: [
         {
-          messageId: 'expectedTypeAnnotation',
+          message: 'Expected type annotation on object prop.',
           line: 4,
           column: 23,
           endLine: 4,
@@ -455,7 +455,7 @@ ruleTester.run('require-typed-object-prop', rule, {
       `,
       errors: [
         {
-          messageId: 'expectedTypeAnnotation',
+          message: 'Expected type annotation on object prop.',
           line: 4,
           column: 23,
           endLine: 4,
@@ -498,7 +498,7 @@ ruleTester.run('require-typed-object-prop', rule, {
       `,
       errors: [
         {
-          messageId: 'expectedTypeAnnotation',
+          message: 'Expected type annotation on object prop.',
           line: 4,
           column: 31,
           endLine: 4,
@@ -541,7 +541,7 @@ ruleTester.run('require-typed-object-prop', rule, {
       `,
       errors: [
         {
-          messageId: 'expectedTypeAnnotation',
+          message: 'Expected type annotation on object prop.',
           line: 4,
           column: 31,
           endLine: 4,
@@ -582,7 +582,7 @@ ruleTester.run('require-typed-object-prop', rule, {
       `,
       errors: [
         {
-          messageId: 'expectedTypeAnnotation',
+          message: 'Expected type annotation on object prop.',
           line: 3,
           column: 34,
           endLine: 3,
@@ -620,7 +620,7 @@ ruleTester.run('require-typed-object-prop', rule, {
       `,
       errors: [
         {
-          messageId: 'expectedTypeAnnotation',
+          message: 'Expected type annotation on object prop.',
           line: 3,
           column: 23,
           endLine: 3,
