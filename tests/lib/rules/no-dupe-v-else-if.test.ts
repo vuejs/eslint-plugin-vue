@@ -163,7 +163,8 @@ tester.run('no-dupe-v-else-if', rule, {
       `,
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 4,
           column: 25,
           endLine: 4,
@@ -183,7 +184,8 @@ tester.run('no-dupe-v-else-if', rule, {
       `,
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 6,
           column: 25,
           endLine: 6,
@@ -204,7 +206,8 @@ tester.run('no-dupe-v-else-if', rule, {
       `,
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 6,
           column: 25,
           endLine: 6,
@@ -222,7 +225,8 @@ tester.run('no-dupe-v-else-if', rule, {
       `,
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 4,
           column: 25,
           endLine: 4,
@@ -241,7 +245,8 @@ tester.run('no-dupe-v-else-if', rule, {
       `,
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 5,
           column: 25,
           endLine: 5,
@@ -259,7 +264,8 @@ tester.run('no-dupe-v-else-if', rule, {
       `,
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 4,
           column: 25,
           endLine: 4,
@@ -277,7 +283,8 @@ tester.run('no-dupe-v-else-if', rule, {
       `,
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 4,
           column: 25,
           endLine: 4,
@@ -295,7 +302,8 @@ tester.run('no-dupe-v-else-if', rule, {
       `,
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 4,
           column: 25,
           endLine: 4,
@@ -314,7 +322,8 @@ tester.run('no-dupe-v-else-if', rule, {
       `,
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 5,
           column: 31,
           endLine: 5,
@@ -333,14 +342,16 @@ tester.run('no-dupe-v-else-if', rule, {
       `,
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 4,
           column: 25,
           endLine: 4,
           endColumn: 28
         },
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 5,
           column: 32,
           endLine: 5,
@@ -359,14 +370,16 @@ tester.run('no-dupe-v-else-if', rule, {
       `,
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 4,
           column: 25,
           endLine: 4,
           endColumn: 36
         },
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 5,
           column: 25,
           endLine: 5,
@@ -385,14 +398,16 @@ tester.run('no-dupe-v-else-if', rule, {
       `,
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 4,
           column: 25,
           endLine: 4,
           endColumn: 26
         },
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 5,
           column: 25,
           endLine: 5,
@@ -411,14 +426,16 @@ tester.run('no-dupe-v-else-if', rule, {
       `,
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 4,
           column: 26,
           endLine: 4,
           endColumn: 60
         },
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 5,
           column: 26,
           endLine: 5,
@@ -433,7 +450,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a" /><div v-else-if="a" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 43,
           endLine: 1,
@@ -446,7 +464,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a" /><div v-else-if="b" /><div v-else-if="a" /><div v-else-if="c" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 64,
           endLine: 1,
@@ -459,7 +478,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a" /><div v-else-if="b" /><div v-else-if="a" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 64,
           endLine: 1,
@@ -472,7 +492,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a" /><div v-else-if="b" /><div v-else-if="c" /><div v-else-if="a" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 85,
           endLine: 1,
@@ -485,7 +506,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a" /><div v-else-if="b" /><div v-else-if="b" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 64,
           endLine: 1,
@@ -498,7 +520,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a" /><div v-else-if="b" /><div v-else-if="c" /><div v-else-if="b" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 85,
           endLine: 1,
@@ -511,7 +534,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a" /><div v-else-if="b" /><div v-else-if="c" /><div v-else-if="b" /><div v-else-if="d" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 85,
           endLine: 1,
@@ -524,7 +548,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a" /><div v-else-if="b" /><div v-else-if="c" /><div v-else-if="d" /><div v-else-if="b" /><div v-else-if="e" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 106,
           endLine: 1,
@@ -537,14 +562,16 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a" /><div v-else-if="a" /><div v-else-if="a" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 43,
           endLine: 1,
           endColumn: 44
         },
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 64,
           endLine: 1,
@@ -557,21 +584,24 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a" /><div v-else-if="b" /><div v-else-if="a" /><div v-else-if="b" /><div v-else-if="a" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 64,
           endLine: 1,
           endColumn: 65
         },
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 85,
           endLine: 1,
           endColumn: 86
         },
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 106,
           endLine: 1,
@@ -584,7 +614,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a"><div v-if="b" /></div><div v-else-if="a" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 63,
           endLine: 1,
@@ -597,7 +628,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a === 1" /><div v-else-if="a === 1" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 49,
           endLine: 1,
@@ -610,7 +642,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="1 < a" /><div v-else-if="1 < a" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 47,
           endLine: 1,
@@ -623,7 +656,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="true" /><div v-else-if="true" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 46,
           endLine: 1,
@@ -636,7 +670,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a && b" /><div v-else-if="a && b" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 48,
           endLine: 1,
@@ -649,7 +684,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a && b || c" /><div v-else-if="a && b || c" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 53,
           endLine: 1,
@@ -662,7 +698,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="f(a)" /><div v-else-if="f(a)" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 46,
           endLine: 1,
@@ -675,7 +712,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a === 1" /><div v-else-if="a===1" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 49,
           endLine: 1,
@@ -688,7 +726,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a === 1" /><div v-else-if="a === /* comment */ 1" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 49,
           endLine: 1,
@@ -701,7 +740,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a || b" /><div v-else-if="a" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 48,
           endLine: 1,
@@ -714,14 +754,16 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a || b" /><div v-else-if="a" /><div v-else-if="b" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 48,
           endLine: 1,
           endColumn: 49
         },
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 69,
           endLine: 1,
@@ -734,7 +776,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a || b" /><div v-else-if="b || a" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 48,
           endLine: 1,
@@ -747,7 +790,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a" /><div v-else-if="b" /><div v-else-if="a || b" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 64,
           endLine: 1,
@@ -760,7 +804,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a || b" /><div v-else-if="c || d" /><div v-else-if="a || d" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 74,
           endLine: 1,
@@ -773,7 +818,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="(a === b && fn(c)) || d" /><div v-else-if="fn(c) && a === b" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 65,
           endLine: 1,
@@ -786,7 +832,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a" /><div v-else-if="a && b" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 43,
           endLine: 1,
@@ -799,7 +846,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a && b" /><div v-else-if="a && b && c" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 48,
           endLine: 1,
@@ -812,7 +860,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a || c" /><div v-else-if="a && b || c" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 48,
           endLine: 1,
@@ -825,7 +874,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a" /><div v-else-if="b" /><div v-else-if="c && a || b" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 64,
           endLine: 1,
@@ -838,7 +888,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a" /><div v-else-if="b" /><div v-else-if="c && (a || b)" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 70,
           endLine: 1,
@@ -851,7 +902,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a" /><div v-else-if="b && c" /><div v-else-if="d && (a || e && c && b)" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 75,
           endLine: 1,
@@ -864,7 +916,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a || b && c" /><div v-else-if="b && c && d" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 53,
           endLine: 1,
@@ -877,7 +930,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a || b" /><div v-else-if="b && c" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 48,
           endLine: 1,
@@ -890,7 +944,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a" /><div v-else-if="b" /><div v-else-if="(a || b) && c" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 65,
           endLine: 1,
@@ -903,7 +958,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="(a && (b || c)) || d" /><div v-else-if="(c || b) && e && a" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 62,
           endLine: 1,
@@ -916,7 +972,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a && b || b && c" /><div v-else-if="a && b && c" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 58,
           endLine: 1,
@@ -929,7 +986,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a" /><div v-else-if="b && c" /><div v-else-if="d && (c && e && b || a)" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 75,
           endLine: 1,
@@ -942,7 +1000,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a || (b && (c || d))" /><div v-else-if="(d || c) && b" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 62,
           endLine: 1,
@@ -955,7 +1014,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a || b" /><div v-else-if="(b || a) && c" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 49,
           endLine: 1,
@@ -968,7 +1028,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a || b" /><div v-else-if="c" /><div v-else-if="d" /><div v-else-if="b && (a || c)" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 90,
           endLine: 1,
@@ -981,7 +1042,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a || b || c" /><div v-else-if="a || (b && d) || (c && e)" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 53,
           endLine: 1,
@@ -994,7 +1056,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a || (b || c)" /><div v-else-if="a || (b && c)" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 55,
           endLine: 1,
@@ -1007,7 +1070,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a || b" /><div v-else-if="c" /><div v-else-if="d" /><div v-else-if="(a || c) && (b || d)" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 91,
           endLine: 1,
@@ -1020,7 +1084,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a" /><div v-else-if="b" /><div v-else-if="c && (a || d && b)" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 70,
           endLine: 1,
@@ -1033,7 +1098,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a" /><div v-else-if="a || a" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 43,
           endLine: 1,
@@ -1046,7 +1112,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a || a" /><div v-else-if="a || a" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 48,
           endLine: 1,
@@ -1059,7 +1126,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a || a" /><div v-else-if="a" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 48,
           endLine: 1,
@@ -1072,7 +1140,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a" /><div v-else-if="a && a" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 43,
           endLine: 1,
@@ -1085,7 +1154,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a && a" /><div v-else-if="a && a" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 48,
           endLine: 1,
@@ -1098,7 +1168,8 @@ tester.run('no-dupe-v-else-if', rule, {
       code: '<template><div v-if="a && a" /><div v-else-if="a" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message:
+            'This branch can never execute. Its condition is a duplicate or covered by previous conditions in the `v-if` / `v-else-if` chain.',
           line: 1,
           column: 48,
           endLine: 1,

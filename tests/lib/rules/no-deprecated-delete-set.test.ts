@@ -133,14 +133,14 @@ tester.run('no-deprecated-delete-set', rule, {
       `,
       errors: [
         {
-          messageId: 'deprecated',
+          message: 'The `$delete` and `$set` methods are deprecated.',
           line: 4,
           column: 18,
           endLine: 4,
           endColumn: 22
         },
         {
-          messageId: 'deprecated',
+          message: 'The `$delete` and `$set` methods are deprecated.',
           line: 5,
           column: 18,
           endLine: 5,
@@ -161,14 +161,14 @@ tester.run('no-deprecated-delete-set', rule, {
       `,
       errors: [
         {
-          messageId: 'deprecated',
+          message: 'The `$delete` and `$set` methods are deprecated.',
           line: 5,
           column: 16,
           endLine: 5,
           endColumn: 20
         },
         {
-          messageId: 'deprecated',
+          message: 'The `$delete` and `$set` methods are deprecated.',
           line: 6,
           column: 16,
           endLine: 6,
@@ -188,14 +188,14 @@ tester.run('no-deprecated-delete-set', rule, {
       `,
       errors: [
         {
-          messageId: 'deprecated',
+          message: 'The `$delete` and `$set` methods are deprecated.',
           line: 4,
           column: 19,
           endLine: 4,
           endColumn: 23
         },
         {
-          messageId: 'deprecated',
+          message: 'The `$delete` and `$set` methods are deprecated.',
           line: 5,
           column: 19,
           endLine: 5,
@@ -217,14 +217,14 @@ tester.run('no-deprecated-delete-set', rule, {
       `,
       errors: [
         {
-          messageId: 'deprecated',
+          message: 'The `$delete` and `$set` methods are deprecated.',
           line: 5,
           column: 20,
           endLine: 5,
           endColumn: 24
         },
         {
-          messageId: 'deprecated',
+          message: 'The `$delete` and `$set` methods are deprecated.',
           line: 6,
           column: 20,
           endLine: 6,
@@ -245,14 +245,14 @@ tester.run('no-deprecated-delete-set', rule, {
       `,
       errors: [
         {
-          messageId: 'deprecated',
+          message: 'The `$delete` and `$set` methods are deprecated.',
           line: 4,
           column: 17,
           endLine: 4,
           endColumn: 20
         },
         {
-          messageId: 'deprecated',
+          message: 'The `$delete` and `$set` methods are deprecated.',
           line: 5,
           column: 17,
           endLine: 5,
@@ -275,14 +275,14 @@ tester.run('no-deprecated-delete-set', rule, {
       `,
       errors: [
         {
-          messageId: 'deprecated',
+          message: 'The `$delete` and `$set` methods are deprecated.',
           line: 6,
           column: 15,
           endLine: 6,
           endColumn: 18
         },
         {
-          messageId: 'deprecated',
+          message: 'The `$delete` and `$set` methods are deprecated.',
           line: 7,
           column: 15,
           endLine: 7,
@@ -302,14 +302,14 @@ tester.run('no-deprecated-delete-set', rule, {
       `,
       errors: [
         {
-          messageId: 'deprecated',
+          message: 'The `$delete` and `$set` methods are deprecated.',
           line: 5,
           column: 11,
           endLine: 5,
           endColumn: 14
         },
         {
-          messageId: 'deprecated',
+          message: 'The `$delete` and `$set` methods are deprecated.',
           line: 6,
           column: 11,
           endLine: 6,
@@ -329,14 +329,14 @@ tester.run('no-deprecated-delete-set', rule, {
       `,
       errors: [
         {
-          messageId: 'deprecated',
+          message: 'The `$delete` and `$set` methods are deprecated.',
           line: 5,
           column: 11,
           endLine: 5,
           endColumn: 12
         },
         {
-          messageId: 'deprecated',
+          message: 'The `$delete` and `$set` methods are deprecated.',
           line: 6,
           column: 11,
           endLine: 6,
@@ -359,14 +359,14 @@ tester.run('no-deprecated-delete-set', rule, {
       `,
       errors: [
         {
-          messageId: 'deprecated',
+          message: 'The `$delete` and `$set` methods are deprecated.',
           line: 6,
           column: 15,
           endLine: 6,
           endColumn: 18
         },
         {
-          messageId: 'deprecated',
+          message: 'The `$delete` and `$set` methods are deprecated.',
           line: 7,
           column: 15,
           endLine: 7,
@@ -389,14 +389,14 @@ tester.run('no-deprecated-delete-set', rule, {
       `,
       errors: [
         {
-          messageId: 'deprecated',
+          message: 'The `$delete` and `$set` methods are deprecated.',
           line: 6,
           column: 15,
           endLine: 6,
           endColumn: 16
         },
         {
-          messageId: 'deprecated',
+          message: 'The `$delete` and `$set` methods are deprecated.',
           line: 7,
           column: 15,
           endLine: 7,
@@ -416,14 +416,14 @@ tester.run('no-deprecated-delete-set', rule, {
       `,
       errors: [
         {
-          messageId: 'deprecated',
+          message: 'The `$delete` and `$set` methods are deprecated.',
           line: 5,
           column: 11,
           endLine: 5,
           endColumn: 14
         },
         {
-          messageId: 'deprecated',
+          message: 'The `$delete` and `$set` methods are deprecated.',
           line: 6,
           column: 11,
           endLine: 6,
@@ -443,14 +443,14 @@ tester.run('no-deprecated-delete-set', rule, {
       `,
       errors: [
         {
-          messageId: 'deprecated',
+          message: 'The `$delete` and `$set` methods are deprecated.',
           line: 5,
           column: 11,
           endLine: 5,
           endColumn: 16
         },
         {
-          messageId: 'deprecated',
+          message: 'The `$delete` and `$set` methods are deprecated.',
           line: 6,
           column: 11,
           endLine: 6,

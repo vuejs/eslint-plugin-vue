@@ -210,77 +210,77 @@ tester.run('no-lifecycle-after-await', rule, {
       `,
       errors: [
         {
-          messageId: 'forbidden',
+          message: 'Lifecycle hooks are forbidden after an `await` expression.',
           line: 8,
           column: 11,
           endLine: 8,
           endColumn: 45
         },
         {
-          messageId: 'forbidden',
+          message: 'Lifecycle hooks are forbidden after an `await` expression.',
           line: 9,
           column: 11,
           endLine: 9,
           endColumn: 47
         },
         {
-          messageId: 'forbidden',
+          message: 'Lifecycle hooks are forbidden after an `await` expression.',
           line: 10,
           column: 11,
           endLine: 10,
           endColumn: 46
         },
         {
-          messageId: 'forbidden',
+          message: 'Lifecycle hooks are forbidden after an `await` expression.',
           line: 11,
           column: 11,
           endLine: 11,
           endColumn: 47
         },
         {
-          messageId: 'forbidden',
+          message: 'Lifecycle hooks are forbidden after an `await` expression.',
           line: 12,
           column: 11,
           endLine: 12,
           endColumn: 41
         },
         {
-          messageId: 'forbidden',
+          message: 'Lifecycle hooks are forbidden after an `await` expression.',
           line: 13,
           column: 11,
           endLine: 13,
           endColumn: 47
         },
         {
-          messageId: 'forbidden',
+          message: 'Lifecycle hooks are forbidden after an `await` expression.',
           line: 14,
           column: 11,
           endLine: 14,
           endColumn: 49
         },
         {
-          messageId: 'forbidden',
+          message: 'Lifecycle hooks are forbidden after an `await` expression.',
           line: 15,
           column: 11,
           endLine: 15,
           endColumn: 43
         },
         {
-          messageId: 'forbidden',
+          message: 'Lifecycle hooks are forbidden after an `await` expression.',
           line: 16,
           column: 11,
           endLine: 16,
           endColumn: 41
         },
         {
-          messageId: 'forbidden',
+          message: 'Lifecycle hooks are forbidden after an `await` expression.',
           line: 17,
           column: 11,
           endLine: 17,
           endColumn: 43
         },
         {
-          messageId: 'forbidden',
+          message: 'Lifecycle hooks are forbidden after an `await` expression.',
           line: 18,
           column: 11,
           endLine: 18,
@@ -304,7 +304,7 @@ tester.run('no-lifecycle-after-await', rule, {
       `,
       errors: [
         {
-          messageId: 'forbidden',
+          message: 'Lifecycle hooks are forbidden after an `await` expression.',
           line: 8,
           column: 11,
           endLine: 8,

@@ -93,7 +93,8 @@ tester.run('require-toggle-inside-transition', rule, {
       code: '<template><transition><div /></transition></template>',
       errors: [
         {
-          messageId: 'expected',
+          message:
+            'The element inside `<transition>` is expected to have a `v-if` or `v-show` directive.',
           line: 1,
           column: 23,
           endLine: 1,
@@ -106,7 +107,8 @@ tester.run('require-toggle-inside-transition', rule, {
       code: '<template><Transition><div /></Transition></template>',
       errors: [
         {
-          messageId: 'expected',
+          message:
+            'The element inside `<transition>` is expected to have a `v-if` or `v-show` directive.',
           line: 1,
           column: 23,
           endLine: 1,
@@ -119,7 +121,8 @@ tester.run('require-toggle-inside-transition', rule, {
       code: '<template><transition><div /><div /></transition></template>',
       errors: [
         {
-          messageId: 'expected',
+          message:
+            'The element inside `<transition>` is expected to have a `v-if` or `v-show` directive.',
           line: 1,
           column: 23,
           endLine: 1,
@@ -132,7 +135,8 @@ tester.run('require-toggle-inside-transition', rule, {
       code: '<template><transition><div v-for="e in list" /></transition></template>',
       errors: [
         {
-          messageId: 'expected',
+          message:
+            'The element inside `<transition>` is expected to have a `v-if` or `v-show` directive.',
           line: 1,
           column: 23,
           endLine: 1,
@@ -145,7 +149,8 @@ tester.run('require-toggle-inside-transition', rule, {
       code: '<template><svg height="100" width="100"><transition><circle /></transition></svg> </template>',
       errors: [
         {
-          messageId: 'expected',
+          message:
+            'The element inside `<transition>` is expected to have a `v-if` or `v-show` directive.',
           line: 1,
           column: 53,
           endLine: 1,
@@ -158,7 +163,8 @@ tester.run('require-toggle-inside-transition', rule, {
       code: '<template><transition><template v-for="e in list"><div /></template></transition></template>',
       errors: [
         {
-          messageId: 'expected',
+          message:
+            'The element inside `<transition>` is expected to have a `v-if` or `v-show` directive.',
           line: 1,
           column: 23,
           endLine: 1,
@@ -171,7 +177,8 @@ tester.run('require-toggle-inside-transition', rule, {
       code: '<template><Transition>  <div /></Transition></template>',
       errors: [
         {
-          messageId: 'expected',
+          message:
+            'The element inside `<transition>` is expected to have a `v-if` or `v-show` directive.',
           line: 1,
           column: 25,
           endLine: 1,
@@ -184,7 +191,8 @@ tester.run('require-toggle-inside-transition', rule, {
       code: '<template><transition :appear="false"><div /></transition></template>',
       errors: [
         {
-          messageId: 'expected',
+          message:
+            'The element inside `<transition>` is expected to have a `v-if` or `v-show` directive.',
           line: 1,
           column: 39,
           endLine: 1,
@@ -197,7 +205,8 @@ tester.run('require-toggle-inside-transition', rule, {
       code: '<template><transition @appear="isLoaded"><div /></transition></template>',
       errors: [
         {
-          messageId: 'expected',
+          message:
+            'The element inside `<transition>` is expected to have a `v-if` or `v-show` directive.',
           line: 1,
           column: 42,
           endLine: 1,
@@ -215,8 +224,8 @@ tester.run('require-toggle-inside-transition', rule, {
       ],
       errors: [
         {
-          messageId: 'expected',
-          data: { allowedDirectives: '`v-if` or `v-show`' },
+          message:
+            'The element inside `<transition>` is expected to have a `v-if` or `v-show` directive.',
           line: 1,
           column: 23,
           endLine: 1,
@@ -234,8 +243,8 @@ tester.run('require-toggle-inside-transition', rule, {
       ],
       errors: [
         {
-          messageId: 'expected',
-          data: { allowedDirectives: '`v-if`, `v-show` or `v-dialog`' },
+          message:
+            'The element inside `<transition>` is expected to have a `v-if`, `v-show` or `v-dialog` directive.',
           line: 1,
           column: 23,
           endLine: 1,

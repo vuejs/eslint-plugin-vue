@@ -140,14 +140,14 @@ ruleTester.run('no-deprecated-dollar-scopedslots-api', rule, {
       `,
       errors: [
         {
-          messageId: 'deprecated',
+          message: '`$scopedSlots` is deprecated.',
           line: 3,
           column: 22,
           endLine: 3,
           endColumn: 34
         },
         {
-          messageId: 'deprecated',
+          message: '`$scopedSlots` is deprecated.',
           line: 8,
           column: 25,
           endLine: 8,
@@ -189,21 +189,21 @@ ruleTester.run('no-deprecated-dollar-scopedslots-api', rule, {
       `,
       errors: [
         {
-          messageId: 'deprecated',
+          message: '`$scopedSlots` is deprecated.',
           line: 3,
           column: 31,
           endLine: 3,
           endColumn: 43
         },
         {
-          messageId: 'deprecated',
+          message: '`$scopedSlots` is deprecated.',
           line: 4,
           column: 22,
           endLine: 4,
           endColumn: 34
         },
         {
-          messageId: 'deprecated',
+          message: '`$scopedSlots` is deprecated.',
           line: 10,
           column: 23,
           endLine: 10,
@@ -235,7 +235,7 @@ ruleTester.run('no-deprecated-dollar-scopedslots-api', rule, {
       `,
       errors: [
         {
-          messageId: 'deprecated',
+          message: '`$scopedSlots` is deprecated.',
           line: 6,
           column: 23,
           endLine: 6,
@@ -273,7 +273,7 @@ ruleTester.run('no-deprecated-dollar-scopedslots-api', rule, {
       `,
       errors: [
         {
-          messageId: 'deprecated',
+          message: '`$scopedSlots` is deprecated.',
           line: 7,
           column: 25,
           endLine: 7,
@@ -309,14 +309,14 @@ ruleTester.run('no-deprecated-dollar-scopedslots-api', rule, {
       `,
       errors: [
         {
-          messageId: 'deprecated',
+          message: '`$scopedSlots` is deprecated.',
           line: 6,
           column: 27,
           endLine: 6,
           endColumn: 39
         },
         {
-          messageId: 'deprecated',
+          message: '`$scopedSlots` is deprecated.',
           line: 7,
           column: 29,
           endLine: 7,

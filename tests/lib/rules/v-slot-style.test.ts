@@ -181,8 +181,7 @@ tester.run('v-slot-style', rule, {
       `,
       errors: [
         {
-          messageId: 'expectedVSlot',
-          data: { actual: '#default', argument: 'default' },
+          message: "Expected 'v-slot' instead of '#default'.",
           line: 3,
           column: 25,
           endLine: 3,
@@ -203,8 +202,7 @@ tester.run('v-slot-style', rule, {
       `,
       errors: [
         {
-          messageId: 'expectedVSlot',
-          data: { actual: 'v-slot:default', argument: 'default' },
+          message: "Expected 'v-slot' instead of 'v-slot:default'.",
           line: 3,
           column: 25,
           endLine: 3,
@@ -226,8 +224,7 @@ tester.run('v-slot-style', rule, {
       options: [{ atComponent: 'shorthand' }],
       errors: [
         {
-          messageId: 'expectedShorthand',
-          data: { actual: 'v-slot:default', argument: 'default' },
+          message: "Expected '#default' instead of 'v-slot:default'.",
           line: 3,
           column: 25,
           endLine: 3,
@@ -249,8 +246,7 @@ tester.run('v-slot-style', rule, {
       options: [{ atComponent: 'shorthand' }],
       errors: [
         {
-          messageId: 'expectedShorthand',
-          data: { actual: 'v-slot', argument: 'default' },
+          message: "Expected '#default' instead of 'v-slot'.",
           line: 3,
           column: 25,
           endLine: 3,
@@ -272,8 +268,7 @@ tester.run('v-slot-style', rule, {
       options: [{ atComponent: 'longform' }],
       errors: [
         {
-          messageId: 'expectedLongform',
-          data: { actual: '#default', argument: 'default' },
+          message: "Expected 'v-slot:default' instead of '#default'.",
           line: 3,
           column: 25,
           endLine: 3,
@@ -295,8 +290,7 @@ tester.run('v-slot-style', rule, {
       options: [{ atComponent: 'longform' }],
       errors: [
         {
-          messageId: 'expectedLongform',
-          data: { actual: 'v-slot', argument: 'default' },
+          message: "Expected 'v-slot:default' instead of 'v-slot'.",
           line: 3,
           column: 25,
           endLine: 3,
@@ -322,8 +316,7 @@ tester.run('v-slot-style', rule, {
       `,
       errors: [
         {
-          messageId: 'expectedShorthand',
-          data: { actual: 'v-slot', argument: 'default' },
+          message: "Expected '#default' instead of 'v-slot'.",
           line: 4,
           column: 23,
           endLine: 4,
@@ -348,8 +341,7 @@ tester.run('v-slot-style', rule, {
       `,
       errors: [
         {
-          messageId: 'expectedShorthand',
-          data: { actual: 'v-slot:default', argument: 'default' },
+          message: "Expected '#default' instead of 'v-slot:default'.",
           line: 4,
           column: 23,
           endLine: 4,
@@ -375,8 +367,7 @@ tester.run('v-slot-style', rule, {
       options: [{ default: 'longform' }],
       errors: [
         {
-          messageId: 'expectedLongform',
-          data: { actual: '#default', argument: 'default' },
+          message: "Expected 'v-slot:default' instead of '#default'.",
           line: 4,
           column: 23,
           endLine: 4,
@@ -402,8 +393,7 @@ tester.run('v-slot-style', rule, {
       options: [{ default: 'longform' }],
       errors: [
         {
-          messageId: 'expectedLongform',
-          data: { actual: 'v-slot', argument: 'default' },
+          message: "Expected 'v-slot:default' instead of 'v-slot'.",
           line: 4,
           column: 23,
           endLine: 4,
@@ -429,8 +419,7 @@ tester.run('v-slot-style', rule, {
       options: [{ default: 'v-slot' }],
       errors: [
         {
-          messageId: 'expectedVSlot',
-          data: { actual: '#default', argument: 'default' },
+          message: "Expected 'v-slot' instead of '#default'.",
           line: 4,
           column: 23,
           endLine: 4,
@@ -456,8 +445,7 @@ tester.run('v-slot-style', rule, {
       options: [{ default: 'v-slot' }],
       errors: [
         {
-          messageId: 'expectedVSlot',
-          data: { actual: 'v-slot:default', argument: 'default' },
+          message: "Expected 'v-slot' instead of 'v-slot:default'.",
           line: 4,
           column: 23,
           endLine: 4,
@@ -483,8 +471,7 @@ tester.run('v-slot-style', rule, {
       `,
       errors: [
         {
-          messageId: 'expectedShorthand',
-          data: { actual: 'v-slot:foo', argument: 'foo' },
+          message: "Expected '#foo' instead of 'v-slot:foo'.",
           line: 4,
           column: 23,
           endLine: 4,
@@ -510,8 +497,7 @@ tester.run('v-slot-style', rule, {
       options: [{ named: 'longform' }],
       errors: [
         {
-          messageId: 'expectedLongform',
-          data: { actual: '#foo', argument: 'foo' },
+          message: "Expected 'v-slot:foo' instead of '#foo'.",
           line: 4,
           column: 23,
           endLine: 4,
@@ -537,8 +523,7 @@ tester.run('v-slot-style', rule, {
       `,
       errors: [
         {
-          messageId: 'expectedShorthand',
-          data: { actual: 'v-slot:[foo]', argument: '[foo]' },
+          message: "Expected '#[foo]' instead of 'v-slot:[foo]'.",
           line: 4,
           column: 23,
           endLine: 4,
@@ -564,8 +549,7 @@ tester.run('v-slot-style', rule, {
       options: [{ named: 'longform' }],
       errors: [
         {
-          messageId: 'expectedLongform',
-          data: { actual: '#[foo]', argument: '[foo]' },
+          message: "Expected 'v-slot:[foo]' instead of '#[foo]'.",
           line: 4,
           column: 23,
           endLine: 4,

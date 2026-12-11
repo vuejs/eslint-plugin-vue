@@ -157,7 +157,7 @@ tester.run('valid-next-tick', rule, {
           endColumn: 13,
           suggestions: [
             {
-              messageId: 'addAwait',
+              desc: 'Add missing `await` statement.',
               output: `<script>import { nextTick as nt } from 'vue';
       export default {
         async mounted() {
@@ -178,7 +178,7 @@ tester.run('valid-next-tick', rule, {
           endColumn: 23,
           suggestions: [
             {
-              messageId: 'addAwait',
+              desc: 'Add missing `await` statement.',
               output: `<script>import { nextTick as nt } from 'vue';
       export default {
         async mounted() {
@@ -199,7 +199,7 @@ tester.run('valid-next-tick', rule, {
           endColumn: 25,
           suggestions: [
             {
-              messageId: 'addAwait',
+              desc: 'Add missing `await` statement.',
               output: `<script>import { nextTick as nt } from 'vue';
       export default {
         async mounted() {

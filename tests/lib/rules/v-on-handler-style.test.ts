@@ -106,7 +106,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 30,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `<template>
         <button @click="foo" />
         <button @click="foo" />
@@ -123,7 +123,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 36,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `<template>
         <button @click="foo" />
         <button @click="foo()" />
@@ -151,7 +151,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 30,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `<template>
         <button @click="foo" />
         <button @click="foo" />
@@ -168,7 +168,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 36,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `<template>
         <button @click="foo" />
         <button @click="foo()" />
@@ -254,7 +254,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 30,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `<template><div @click="foo" /></template>`
             }
           ]
@@ -359,7 +359,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 30,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `
       <template>
         <button @click="fn" />
@@ -378,7 +378,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 31,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `
       <template>
         <button @click="fn();" />
@@ -397,7 +397,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 34,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `
       <template>
         <button @click="fn();" />
@@ -416,7 +416,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 36,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `
       <template>
         <button @click="fn();" />
@@ -447,7 +447,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 36,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `
       <template>
         <div @click="beforeSpace" />
@@ -464,7 +464,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 34,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `
       <template>
         <div @click=" beforeSpace()" />
@@ -492,7 +492,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 38,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `
       <template>
         <button @click="&#x66;oo" />
@@ -584,7 +584,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 37,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `
       <template>
         <button @click="changeFunc" />
@@ -604,7 +604,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 43,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `
       <template>
         <button @click="changeFunc()" />
@@ -639,7 +639,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 33,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `
       <template>
         <button @click="toggle" />
@@ -660,7 +660,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 32,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `
       <template>
         <button @click="toggle()" />
@@ -696,7 +696,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 41,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `
       <template><button @click="toggle" /></template>
       <script>
@@ -740,7 +740,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 33,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `
       <template>
         <button @click="toggle" />
@@ -761,7 +761,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 39,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `
       <template>
         <button @click="toggle()" />
@@ -910,7 +910,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 38,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `
       <template><button @click="foo" /></template>
       <script>
@@ -953,7 +953,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 30,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `
       <template>
         <button @click="foo" />
@@ -980,7 +980,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 30,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `
       <template>
         <button @click="foo()" />
@@ -1007,7 +1007,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 30,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `
       <template>
         <button @click="foo()" />
@@ -1056,7 +1056,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 30,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `
       <template>
         <button @click="foo" />
@@ -1083,7 +1083,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 30,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `
       <template>
         <button @click="foo()" />
@@ -1110,7 +1110,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 30,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `
       <template>
         <button @click="foo()" />
@@ -1149,7 +1149,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 30,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `<template>
         <template v-for="e in list">
           <button @click="e" />
@@ -1352,7 +1352,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 36,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `<template>
         <button @click="foo" />
         <button @click="(a, b) => foo(a, b)" />
@@ -1369,7 +1369,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 44,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `<template>
         <button @click="() => foo()" />
         <button @click="foo" />
@@ -1386,7 +1386,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 40,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `<template>
         <button @click="() => foo()" />
         <button @click="(a, b) => foo(a, b)" />
@@ -1489,7 +1489,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 44,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `<template>
         <button @click="foo" />
       </template>
@@ -1551,7 +1551,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 40,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `<template>
         <MyButton @click="(a) => fn1(a)" />
         <MyButton @click="(a, b) => fn2(a, b)" />
@@ -1698,7 +1698,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 38,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `
       <template>
         <button @click="foo" />
@@ -1725,7 +1725,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 38,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `
       <template>
         <button @click="(a) => foo(a)" />
@@ -1752,7 +1752,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 44,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `
       <template>
         <button @click="(a) => foo(a)" />
@@ -1801,7 +1801,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 38,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `
       <template>
         <button @click="foo" />
@@ -1828,7 +1828,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 38,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `
       <template>
         <button @click="(a) => foo(a)" />
@@ -1855,7 +1855,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 44,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `
       <template>
         <button @click="(a) => foo(a)" />
@@ -1896,7 +1896,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 36,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `<template>
         <template v-for="e in list">
           <button @click="e" />
@@ -1915,7 +1915,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 38,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `<template>
         <template v-for="e in list">
           <button @click="() => e()" />
@@ -1934,7 +1934,7 @@ tester.run('v-on-handler-style', rule, {
           endColumn: 44,
           suggestions: [
             {
-              messageId: 'replaceWithMethodHandler',
+              desc: 'Replace with method handler. Note that the method will receive the event arguments.',
               output: `<template>
         <template v-for="e in list">
           <button @click="() => e()" />

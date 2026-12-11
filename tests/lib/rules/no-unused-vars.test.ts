@@ -273,7 +273,7 @@ tester.run('no-unused-vars', rule, {
           endColumn: 25,
           suggestions: [
             {
-              messageId: 'replaceWithUnderscore',
+              desc: 'Replace `a` with `_a` to ignore the unused variable.',
               output:
                 '<template><div v-for="(_a, _i) in foo" ></div></template>'
             }

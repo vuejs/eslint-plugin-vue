@@ -98,21 +98,21 @@ ruleTester.run('require-slots-as-functions', rule, {
       `,
       errors: [
         {
-          messageId: 'unexpected',
+          message: 'Property in `$slots` should be used as a function.',
           line: 5,
           column: 33,
           endLine: 5,
           endColumn: 36
         },
         {
-          messageId: 'unexpected',
+          message: 'Property in `$slots` should be used as a function.',
           line: 7,
           column: 35,
           endLine: 7,
           endColumn: 38
         },
         {
-          messageId: 'unexpected',
+          message: 'Property in `$slots` should be used as a function.',
           line: 9,
           column: 37,
           endLine: 9,
