@@ -286,7 +286,7 @@ ruleTester.run('require-emit-validator', rule, {
           endColumn: 22,
           suggestions: [
             {
-              messageId: 'emptyValidation',
+              desc: 'Replace with a validator function with no parameters.',
               output: `
         export default {
           emits: {
@@ -318,7 +318,7 @@ ruleTester.run('require-emit-validator', rule, {
           endColumn: 22,
           suggestions: [
             {
-              messageId: 'emptyValidation',
+              desc: 'Replace with a validator function with no parameters.',
               output: `
         export default {
           emits: {
@@ -421,7 +421,7 @@ ruleTester.run('require-emit-validator', rule, {
           endColumn: 41,
           suggestions: [
             {
-              messageId: 'emptyValidation',
+              desc: 'Replace with a validator function with no parameters.',
               output: `
       <script setup>
       const emit = defineEmits({foo:() => true})

@@ -106,7 +106,7 @@ tester.run('no-content-outside-block', rule as RuleModule, {
           endColumn: 24,
           suggestions: [
             {
-              messageId: 'removeContent',
+              desc: 'Remove the content outside of the top-level blocks.',
               output: `
         <template>
           <div>666</div>
@@ -143,7 +143,7 @@ tester.run('no-content-outside-block', rule as RuleModule, {
           endColumn: 20,
           suggestions: [
             {
-              messageId: 'removeContent',
+              desc: 'Remove the content outside of the top-level blocks.',
               output: `
         
 
@@ -176,7 +176,7 @@ tester.run('no-content-outside-block', rule as RuleModule, {
           endColumn: 22,
           suggestions: [
             {
-              messageId: 'removeContent',
+              desc: 'Remove the content outside of the top-level blocks.',
               output: `
         <template>
           <div>666</div>
@@ -217,7 +217,7 @@ tester.run('no-content-outside-block', rule as RuleModule, {
           endColumn: 15,
           suggestions: [
             {
-              messageId: 'removeContent',
+              desc: 'Remove the content outside of the top-level blocks.',
               output: `
         
 
@@ -245,7 +245,7 @@ tester.run('no-content-outside-block', rule as RuleModule, {
           endColumn: 15,
           suggestions: [
             {
-              messageId: 'removeContent',
+              desc: 'Remove the content outside of the top-level blocks.',
               output: `
         before
 
@@ -273,7 +273,7 @@ tester.run('no-content-outside-block', rule as RuleModule, {
           endColumn: 14,
           suggestions: [
             {
-              messageId: 'removeContent',
+              desc: 'Remove the content outside of the top-level blocks.',
               output: `
         before
 
@@ -319,7 +319,7 @@ tester.run('no-content-outside-block', rule as RuleModule, {
           endColumn: 24,
           suggestions: [
             {
-              messageId: 'removeContent',
+              desc: 'Remove the content outside of the top-level blocks.',
               output: `
         <template>
           <div>666</div>
@@ -350,7 +350,7 @@ tester.run('no-content-outside-block', rule as RuleModule, {
           endColumn: 6,
           suggestions: [
             {
-              messageId: 'removeContent',
+              desc: 'Remove the content outside of the top-level blocks.',
               output: ''
             }
           ]
@@ -381,7 +381,7 @@ tester.run('no-content-outside-block', rule as RuleModule, {
           endColumn: 14,
           suggestions: [
             {
-              messageId: 'removeContent',
+              desc: 'Remove the content outside of the top-level blocks.',
               output: `
         <docs>
           Some documentation.
@@ -424,7 +424,7 @@ tester.run('no-content-outside-block', rule as RuleModule, {
           endColumn: 12,
           suggestions: [
             {
-              messageId: 'removeContent',
+              desc: 'Remove the content outside of the top-level blocks.',
               output: `
         <template>
           <div>666</div>
@@ -450,7 +450,7 @@ tester.run('no-content-outside-block', rule as RuleModule, {
           endColumn: 12,
           suggestions: [
             {
-              messageId: 'removeContent',
+              desc: 'Remove the content outside of the top-level blocks.',
               output: `
         <template>
           <div>666</div>

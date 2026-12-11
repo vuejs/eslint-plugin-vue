@@ -285,8 +285,7 @@ tester.run('component-options-name-casing', rule, {
           endColumn: 19,
           suggestions: [
             {
-              messageId: 'possibleRenaming',
-              data: { caseType: 'camelCase' },
+              desc: 'Rename component name to be in camelCase.',
               output: `
         export default {
           components: {
@@ -319,8 +318,7 @@ tester.run('component-options-name-casing', rule, {
           endColumn: 19,
           suggestions: [
             {
-              messageId: 'possibleRenaming',
-              data: { caseType: 'camelCase' },
+              desc: 'Rename component name to be in camelCase.',
               output: `
         export default {
           components: {
@@ -353,8 +351,7 @@ tester.run('component-options-name-casing', rule, {
           endColumn: 22,
           suggestions: [
             {
-              messageId: 'possibleRenaming',
-              data: { caseType: 'camelCase' },
+              desc: 'Rename component name to be in camelCase.',
               output: `
         export default {
           components: {
@@ -387,8 +384,7 @@ tester.run('component-options-name-casing', rule, {
           endColumn: 19,
           suggestions: [
             {
-              messageId: 'possibleRenaming',
-              data: { caseType: 'kebab-case' },
+              desc: 'Rename component name to be in kebab-case.',
               output: `
         export default {
           components: {
@@ -421,8 +417,7 @@ tester.run('component-options-name-casing', rule, {
           endColumn: 19,
           suggestions: [
             {
-              messageId: 'possibleRenaming',
-              data: { caseType: 'kebab-case' },
+              desc: 'Rename component name to be in kebab-case.',
               output: `
         export default {
           components: {
@@ -455,8 +450,7 @@ tester.run('component-options-name-casing', rule, {
           endColumn: 19,
           suggestions: [
             {
-              messageId: 'possibleRenaming',
-              data: { caseType: 'kebab-case' },
+              desc: 'Rename component name to be in kebab-case.',
               output: `
         export default {
           components: {
@@ -489,8 +483,7 @@ tester.run('component-options-name-casing', rule, {
           endColumn: 19,
           suggestions: [
             {
-              messageId: 'possibleRenaming',
-              data: { caseType: 'kebab-case' },
+              desc: 'Rename component name to be in kebab-case.',
               output: `
         export default {
           components: {
@@ -525,8 +518,7 @@ tester.run('component-options-name-casing', rule, {
           endColumn: 19,
           suggestions: [
             {
-              messageId: 'possibleRenaming',
-              data: { caseType: 'kebab-case' },
+              desc: 'Rename component name to be in kebab-case.',
               output: `
         export default {
           components: {
@@ -547,8 +539,7 @@ tester.run('component-options-name-casing', rule, {
           endColumn: 22,
           suggestions: [
             {
-              messageId: 'possibleRenaming',
-              data: { caseType: 'kebab-case' },
+              desc: 'Rename component name to be in kebab-case.',
               output: `
         export default {
           components: {
@@ -583,8 +574,7 @@ tester.run('component-options-name-casing', rule, {
           endColumn: 22,
           suggestions: [
             {
-              messageId: 'possibleRenaming',
-              data: { caseType: 'camelCase' },
+              desc: 'Rename component name to be in camelCase.',
               output: `
         export default {
           components: {

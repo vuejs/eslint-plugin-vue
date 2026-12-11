@@ -93,7 +93,7 @@ tester.run('prefer-prop-type-boolean-first', rule, {
           endColumn: 36,
           suggestions: [
             {
-              messageId: 'moveToFirst',
+              desc: 'Move `Boolean` to be first in prop types.',
               output: `
         <script>
           export default {
@@ -128,7 +128,7 @@ tester.run('prefer-prop-type-boolean-first', rule, {
           endColumn: 44,
           suggestions: [
             {
-              messageId: 'moveToFirst',
+              desc: 'Move `Boolean` to be first in prop types.',
               output: `
         <script>
           export default {
@@ -163,7 +163,7 @@ tester.run('prefer-prop-type-boolean-first', rule, {
           endColumn: 36,
           suggestions: [
             {
-              messageId: 'moveToFirst',
+              desc: 'Move `Boolean` to be first in prop types.',
               output: `
         <script>
           export default Vue.extend({
@@ -198,7 +198,7 @@ tester.run('prefer-prop-type-boolean-first', rule, {
           endColumn: 44,
           suggestions: [
             {
-              messageId: 'moveToFirst',
+              desc: 'Move `Boolean` to be first in prop types.',
               output: `
         <script>
           export default Vue.extend({
@@ -231,7 +231,7 @@ tester.run('prefer-prop-type-boolean-first', rule, {
           endColumn: 34,
           suggestions: [
             {
-              messageId: 'moveToFirst',
+              desc: 'Move `Boolean` to be first in prop types.',
               output: `
         <script setup>
           defineProps({
@@ -262,7 +262,7 @@ tester.run('prefer-prop-type-boolean-first', rule, {
           endColumn: 42,
           suggestions: [
             {
-              messageId: 'moveToFirst',
+              desc: 'Move `Boolean` to be first in prop types.',
               output: `
         <script setup>
           defineProps({
@@ -293,7 +293,7 @@ tester.run('prefer-prop-type-boolean-first', rule, {
           endColumn: 42,
           suggestions: [
             {
-              messageId: 'moveToFirst',
+              desc: 'Move `Boolean` to be first in prop types.',
               output: `
         <script setup>
           defineProps({
@@ -324,7 +324,7 @@ tester.run('prefer-prop-type-boolean-first', rule, {
           endColumn: 50,
           suggestions: [
             {
-              messageId: 'moveToFirst',
+              desc: 'Move `Boolean` to be first in prop types.',
               output: `
         <script setup>
           defineProps({

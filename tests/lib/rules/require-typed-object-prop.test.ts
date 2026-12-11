@@ -343,8 +343,7 @@ ruleTester.run('require-typed-object-prop', rule, {
           endColumn: 32,
           suggestions: [
             {
-              messageId: 'addTypeAnnotation',
-              data: { type: 'any' },
+              desc: 'Add `any` type annotation.',
               output: `
       <script setup lang="ts">
       defineProps({ foo: Object as PropType<any> });
@@ -352,8 +351,7 @@ ruleTester.run('require-typed-object-prop', rule, {
       `
             },
             {
-              messageId: 'addTypeAnnotation',
-              data: { type: 'unknown' },
+              desc: 'Add `unknown` type annotation.',
               output: `
       <script setup lang="ts">
       defineProps({ foo: Object as PropType<unknown> });
@@ -380,8 +378,7 @@ ruleTester.run('require-typed-object-prop', rule, {
           endColumn: 31,
           suggestions: [
             {
-              messageId: 'addTypeAnnotation',
-              data: { type: 'any[]' },
+              desc: 'Add `any[]` type annotation.',
               output: `
       <script setup lang="ts">
       defineProps({ foo: Array as PropType<any[]> });
@@ -389,8 +386,7 @@ ruleTester.run('require-typed-object-prop', rule, {
       `
             },
             {
-              messageId: 'addTypeAnnotation',
-              data: { type: 'unknown[]' },
+              desc: 'Add `unknown[]` type annotation.',
               output: `
       <script setup lang="ts">
       defineProps({ foo: Array as PropType<unknown[]> });
@@ -419,8 +415,7 @@ ruleTester.run('require-typed-object-prop', rule, {
           endColumn: 29,
           suggestions: [
             {
-              messageId: 'addTypeAnnotation',
-              data: { type: 'any' },
+              desc: 'Add `any` type annotation.',
               output: `
       <script lang="ts">
       export default {
@@ -430,8 +425,7 @@ ruleTester.run('require-typed-object-prop', rule, {
       `
             },
             {
-              messageId: 'addTypeAnnotation',
-              data: { type: 'unknown' },
+              desc: 'Add `unknown` type annotation.',
               output: `
       <script lang="ts">
       export default {
@@ -462,8 +456,7 @@ ruleTester.run('require-typed-object-prop', rule, {
           endColumn: 29,
           suggestions: [
             {
-              messageId: 'addTypeAnnotation',
-              data: { type: 'any' },
+              desc: 'Add `any` type annotation.',
               output: `
       <script lang="ts">
       export default Vue.extend({
@@ -473,8 +466,7 @@ ruleTester.run('require-typed-object-prop', rule, {
       `
             },
             {
-              messageId: 'addTypeAnnotation',
-              data: { type: 'unknown' },
+              desc: 'Add `unknown` type annotation.',
               output: `
       <script lang="ts">
       export default Vue.extend({
@@ -505,8 +497,7 @@ ruleTester.run('require-typed-object-prop', rule, {
           endColumn: 37,
           suggestions: [
             {
-              messageId: 'addTypeAnnotation',
-              data: { type: 'any' },
+              desc: 'Add `any` type annotation.',
               output: `
       <script lang="ts">
       export default Vue.extend({
@@ -516,8 +507,7 @@ ruleTester.run('require-typed-object-prop', rule, {
       `
             },
             {
-              messageId: 'addTypeAnnotation',
-              data: { type: 'unknown' },
+              desc: 'Add `unknown` type annotation.',
               output: `
       <script lang="ts">
       export default Vue.extend({
@@ -548,8 +538,7 @@ ruleTester.run('require-typed-object-prop', rule, {
           endColumn: 37,
           suggestions: [
             {
-              messageId: 'addTypeAnnotation',
-              data: { type: 'any' },
+              desc: 'Add `any` type annotation.',
               output: `
       <script lang="ts">
       export default {
@@ -559,8 +548,7 @@ ruleTester.run('require-typed-object-prop', rule, {
       `
             },
             {
-              messageId: 'addTypeAnnotation',
-              data: { type: 'unknown' },
+              desc: 'Add `unknown` type annotation.',
               output: `
       <script lang="ts">
       export default {
@@ -589,8 +577,7 @@ ruleTester.run('require-typed-object-prop', rule, {
           endColumn: 40,
           suggestions: [
             {
-              messageId: 'addTypeAnnotation',
-              data: { type: 'any' },
+              desc: 'Add `any` type annotation.',
               output: `
       <script setup lang="ts">
       defineProps({ foo: { type: Object as PropType<any> } });
@@ -598,8 +585,7 @@ ruleTester.run('require-typed-object-prop', rule, {
       `
             },
             {
-              messageId: 'addTypeAnnotation',
-              data: { type: 'unknown' },
+              desc: 'Add `unknown` type annotation.',
               output: `
       <script setup lang="ts">
       defineProps({ foo: { type: Object as PropType<unknown> } });
@@ -627,8 +613,7 @@ ruleTester.run('require-typed-object-prop', rule, {
           endColumn: 29,
           suggestions: [
             {
-              messageId: 'addTypeAnnotation',
-              data: { type: 'any' },
+              desc: 'Add `any` type annotation.',
               output: `
       export default Vue.extend({
         props: { foo: Object as PropType<any> }
@@ -636,8 +621,7 @@ ruleTester.run('require-typed-object-prop', rule, {
       `
             },
             {
-              messageId: 'addTypeAnnotation',
-              data: { type: 'unknown' },
+              desc: 'Add `unknown` type annotation.',
               output: `
       export default Vue.extend({
         props: { foo: Object as PropType<unknown> }
