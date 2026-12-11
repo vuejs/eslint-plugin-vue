@@ -24,3 +24,28 @@ export function getScope(
 
   return scopeManager.scopes[0]
 }
+
+/**
+ * Checks whether the given variable only exists in the type space.
+ * e.g. `type Foo = {}`, `interface Foo {}`, `import type { Foo } from './foo'`
+ * Vue creates no template binding for them, so they cannot be referenced
+ * from the template.
+ */
+export function isTypeOnlyVariable(variable: Variable): boolean {
+  return (
+    variable.defs.length === 0 ||
+    // e.g. `type Foo = {}`, `interface Foo {}`
+    (variable.isTypeVariable && !variable.isValueVariable) ||
+    // Type-only imports have `isValueVariable` set to true,
+    // so the actual nodes need to be checked.
+    variable.defs.every(
+      (def) =>
+        def.type === 'ImportBinding' &&
+        // e.g. `import type Foo from './foo'`
+        (def.parent.importKind === 'type' ||
+          // e.g. `import { type Foo } from './foo'`
+          (def.node.type === 'ImportSpecifier' &&
+            def.node.importKind === 'type'))
+    )
+  )
+}

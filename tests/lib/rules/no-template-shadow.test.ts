@@ -6,6 +6,13 @@ import rule from '../../../lib/rules/no-template-shadow'
 import { RuleTester } from '../../eslint-compat'
 import vueEslintParser from 'vue-eslint-parser'
 
+const tsLanguageOptions = {
+  parser: vueEslintParser,
+  parserOptions: {
+    parser: require.resolve('@typescript-eslint/parser')
+  }
+}
+
 const ruleTester = new RuleTester({
   languageOptions: {
     parser: vueEslintParser,
@@ -169,6 +176,51 @@ ruleTester.run('no-template-shadow', rule, {
       </script>
       `,
       options: [{ allow: ['i'] }]
+    },
+    // type-only: type alias
+    {
+      filename: 'test.vue',
+      code: `<script setup lang="ts">
+type row = number
+</script>
+<template><div v-for="row in 3">{{ row }}</div></template>`,
+      languageOptions: tsLanguageOptions
+    },
+    // type-only: interface
+    {
+      filename: 'test.vue',
+      code: `<script setup lang="ts">
+interface row { a: string }
+</script>
+<template><div v-for="row in 3">{{ row }}</div></template>`,
+      languageOptions: tsLanguageOptions
+    },
+    // type-only: import type
+    {
+      filename: 'test.vue',
+      code: `<script setup lang="ts">
+import type { row } from './x'
+</script>
+<template><div v-for="row in 3">{{ row }}</div></template>`,
+      languageOptions: tsLanguageOptions
+    },
+    // type-only: inline type specifier
+    {
+      filename: 'test.vue',
+      code: `<script setup lang="ts">
+import { type row } from './x'
+</script>
+<template><div v-for="row in 3">{{ row }}</div></template>`,
+      languageOptions: tsLanguageOptions
+    },
+    // slot scope
+    {
+      filename: 'test.vue',
+      code: `<script setup lang="ts">
+type row = number
+</script>
+<template><Comp v-slot="{ row }">{{ row }}</Comp></template>`,
+      languageOptions: tsLanguageOptions
     }
   ],
 
@@ -567,6 +619,79 @@ ruleTester.run('no-template-shadow', rule, {
           column: 23,
           endLine: 4,
           endColumn: 24
+        }
+      ]
+    },
+    // enum
+    {
+      filename: 'test.vue',
+      code: `<script setup lang="ts">
+enum row { A }
+</script>
+<template><div v-for="row in 3">{{ row }}</div></template>`,
+      languageOptions: tsLanguageOptions,
+      errors: [
+        {
+          message: "Variable 'row' is already declared in the upper scope.",
+          line: 4,
+          column: 23,
+          endLine: 4,
+          endColumn: 26
+        }
+      ]
+    },
+    // const
+    {
+      filename: 'test.vue',
+      code: `<script setup lang="ts">
+const row = 1
+</script>
+<template><div v-for="row in 3">{{ row }}</div></template>`,
+      languageOptions: tsLanguageOptions,
+      errors: [
+        {
+          message: "Variable 'row' is already declared in the upper scope.",
+          line: 4,
+          column: 23,
+          endLine: 4,
+          endColumn: 26
+        }
+      ]
+    },
+    // interface merged with const
+    {
+      filename: 'test.vue',
+      code: `<script setup lang="ts">
+interface row { a: string }
+const row = 1
+</script>
+<template><div v-for="row in 3">{{ row }}</div></template>`,
+      languageOptions: tsLanguageOptions,
+      errors: [
+        {
+          message: "Variable 'row' is already declared in the upper scope.",
+          line: 5,
+          column: 23,
+          endLine: 5,
+          endColumn: 26
+        }
+      ]
+    },
+    // mixed type and value specifiers
+    {
+      filename: 'test.vue',
+      code: `<script setup lang="ts">
+import { type other, row } from './x'
+</script>
+<template><div v-for="row in 3">{{ row }}</div></template>`,
+      languageOptions: tsLanguageOptions,
+      errors: [
+        {
+          message: "Variable 'row' is already declared in the upper scope.",
+          line: 4,
+          column: 23,
+          endLine: 4,
+          endColumn: 26
         }
       ]
     }

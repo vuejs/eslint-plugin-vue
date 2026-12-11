@@ -4,6 +4,7 @@
  */
 import utils from '../utils/index.ts'
 import type { GroupName } from '../utils/index.ts'
+import { isTypeOnlyVariable } from '../utils/scope.ts'
 
 const GROUP_NAMES: GroupName[] = [
   'props',
@@ -67,7 +68,7 @@ export default {
                 return
               }
               for (const variable of globalScope.variables) {
-                if (variable.defs.length > 0) {
+                if (!isTypeOnlyVariable(variable)) {
                   jsVars.add(variable.name)
                 }
               }
@@ -78,7 +79,7 @@ export default {
                 return
               }
               for (const variable of moduleScope.variables) {
-                if (variable.defs.length > 0) {
+                if (!isTypeOnlyVariable(variable)) {
                   jsVars.add(variable.name)
                 }
               }
