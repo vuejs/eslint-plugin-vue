@@ -37,6 +37,7 @@ export default {
     'vue/new-line-between-multi-line-property': 'off',
     'vue/no-extra-parens': 'off',
     'vue/no-multi-spaces': 'off',
+    'vue/no-smart-quotes': 'off',
     'vue/no-spaces-around-equal-signs-in-attribute': 'off',
     'vue/object-curly-newline': 'off',
     'vue/object-curly-spacing': 'off',
