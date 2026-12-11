@@ -1,5 +1,21 @@
 # eslint-plugin-vue
 
+## 10.14.0
+
+### Minor Changes
+
+- Updated the [`vue-eslint-parser`](https://github.com/vuejs/vue-eslint-parser) peer dependency from `^10.4.2` to `^10.5.1`, see [vue-eslint-parser release notes](https://github.com/vuejs/vue-eslint-parser/releases) ([#3293](https://github.com/vuejs/eslint-plugin-vue/pull/3293))
+
+- Added an ES module entry point, so `import pluginVue from 'eslint-plugin-vue'` now loads an ES module, while `require('eslint-plugin-vue')` keeps returning the plugin object as before; both share the same plugin instance ([#3295](https://github.com/vuejs/eslint-plugin-vue/pull/3295))
+
+- Added new [`vue/no-dollar-el`](https://eslint.vuejs.org/rules/no-dollar-el.html) rule ([#3175](https://github.com/vuejs/eslint-plugin-vue/pull/3175))
+
+- Added an `exports` map to `package.json`. It adds the `eslint-plugin-vue/types` entry with the generated lint rule types (also resolved with `moduleResolution: node`), while deep imports of files in `dist` keep working with or without the `.js` extension, including directories like `eslint-plugin-vue/dist/utils`. Paths outside `dist` can no longer be imported. ([#3252](https://github.com/vuejs/eslint-plugin-vue/pull/3252))
+
+### Patch Changes
+
+- Fixed `eslint-plugin-vue/dist/utils/index.js` so that its utils (e.g. `defineTemplateBodyVisitor`) can be used without `.default` again, as with `eslint-plugin-vue/lib/utils/index.js` before v10.7.0 ([#3250](https://github.com/vuejs/eslint-plugin-vue/pull/3250))
+
 ## 10.13.0
 
 ### New rules
