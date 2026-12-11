@@ -23,13 +23,15 @@ yarn add -D eslint eslint-plugin-vue vue-eslint-parser globals
 
 ## :book: Usage
 
-### Configuration (`eslint.config.js`)
+### Configuration
 
 Use `eslint.config.js` file to configure rules. See also: <https://eslint.org/docs/latest/use/configure/configuration-files-new>.
 
 Example **eslint.config.js**:
 
-```js
+::: code-group
+
+```js [eslint.config.js]
 import pluginVue from 'eslint-plugin-vue'
 import globals from 'globals'
 
@@ -53,9 +55,11 @@ export default [
 ]
 ```
 
+:::
+
 See [the rule list](../rules/index.md) to get the `configs` & `rules` that this plugin provides.
 
-#### Bundle Configurations (`eslint.config.js`)
+#### Bundle Configurations
 
 This plugin provides some predefined configs.
 You can use the following configs by adding them to `eslint.config.js`.
@@ -81,11 +85,13 @@ By default, all rules from **base** and **essential** categories report ESLint e
 Alternatively, there are versions of the configs with all rules set to error suffixed with `-error` that you can use.
 :::
 
-#### Applying the Configs to a Subset of Files (`eslint.config.js`)
+#### Applying the Configs to a Subset of Files
 
 Apart from the entries that this plugin restricts to `.vue` files, the configs above apply to every file ESLint visits. To limit them to some directories only, put your patterns in a `files` key and pull the plugin's config in with `extends`. This requires the [`defineConfig()`](https://eslint.org/docs/latest/use/configure/combine-configs) helper:
 
-```js
+::: code-group
+
+```js [eslint.config.js]
 import { defineConfig } from 'eslint/config'
 import pluginVue from 'eslint-plugin-vue'
 import tsParser from '@typescript-eslint/parser'
@@ -106,15 +112,19 @@ export default defineConfig([
 ])
 ```
 
+:::
+
 `extends` combines your `files` with the patterns each config in the array already declares, instead of replacing them. The entries this plugin restricts to `.vue` files — [vue-eslint-parser] and the SFC processor — therefore stay restricted to `.vue` files even when your own patterns also match `.ts` or `.js` files.
 
-#### Specifying Globals (`eslint.config.js`)
+#### Specifying Globals
 
 Specify global objects depending on how you use Vue.js. More information on how to set globals can be found [here](https://eslint.org/docs/latest/use/configure/language-options#predefined-global-variables).
 
 If you're writing an app that will only render on the browser, use `globals.browser`.
 
-```js
+::: code-group
+
+```js [eslint.config.js]
 // ...
 import globals from 'globals'
 
@@ -131,9 +141,13 @@ export default [
 ]
 ```
 
+:::
+
 If you're writing an app that is rendered both server-side and on the browser, use `globals.shared-node-browser`.
 
-```js
+::: code-group
+
+```js [eslint.config.js]
 // ...
 import globals from 'globals'
 
@@ -150,6 +164,8 @@ export default [
 ]
 ```
 
+:::
+
 #### Example configuration with [@vue/eslint-config-typescript](https://github.com/vuejs/eslint-config-typescript)
 
 `@vue/eslint-config-typescript` is the Vue team's config for Vue 3 + TypeScript projects and the one `create-vue` sets up. It applies the typescript-eslint configs to `.vue` files too and takes care of the parser setup:
@@ -158,7 +174,9 @@ export default [
 npm install --save-dev eslint eslint-plugin-vue @vue/eslint-config-typescript typescript
 ```
 
-```js
+::: code-group
+
+```js [eslint.config.js]
 import eslintPluginVue from 'eslint-plugin-vue'
 import { withVueTs, vueTsConfigs } from '@vue/eslint-config-typescript'
 
@@ -168,6 +186,8 @@ export default withVueTs(
 )
 ```
 
+:::
+
 Its [README](https://github.com/vuejs/eslint-config-typescript#readme) covers type-aware linting and projects that still have plain JavaScript in `.vue` files.
 
 #### Example configuration with [typescript-eslint](https://typescript-eslint.io/) and [Prettier](https://prettier.io/)
@@ -176,7 +196,9 @@ Its [README](https://github.com/vuejs/eslint-config-typescript#readme) covers ty
 npm install --save-dev eslint eslint-config-prettier eslint-plugin-vue globals typescript-eslint
 ```
 
-```ts
+::: code-group
+
+```js [eslint.config.js]
 import eslint from '@eslint/js';
 import eslintConfigPrettier from 'eslint-config-prettier';
 import eslintPluginVue from 'eslint-plugin-vue';
@@ -208,6 +230,8 @@ export default typescriptEslint.config(
 );
 ```
 
+:::
+
 ### Running ESLint from the command line
 
 If you want to run `eslint` from the command line, ESLint will automatically check for the `.vue` extension if you use the config provided by the plugin.
@@ -224,7 +248,7 @@ If you installed [@vue/cli-plugin-eslint](https://github.com/vuejs/vue-cli/tree/
 
 ### How to use a custom parser?
 
-If you want to use custom parsers such as [@babel/eslint-parser](https://www.npmjs.com/package/@babel/eslint-parser) or [@typescript-eslint/parser](https://www.npmjs.com/package/@typescript-eslint/parser), you have to use the `languageOptions.parserOptions.parser` option instead of the `languageOptions.parser` option. Because this plugin requires [vue-eslint-parser] to parse `.vue` files, this plugin doesn't work if you overwrite the `languageOptions.parser` option for `.vue` files.
+If you want to use custom parsers such as [@babel/eslint-parser](https://www.npmjs.com/package/@babel/eslint-parser) or [@typescript-eslint/parser](https://www.npmjs.com/package/@typescript-eslint/parser), you have to use the `languageOptions.parserOptions.parser` option instead of the `languageOptions.parser` option. Because this plugin requires [vue-eslint-parser] to parse `.vue` files, this plugin doesn't work if you overwrite the `languageOptions.parser` option for `.vue` files. The configs of this plugin already set it to [vue-eslint-parser] for `.vue` files, so you don't need to set it yourself.
 
 ```diff
   {
@@ -240,7 +264,9 @@ If you want to use custom parsers such as [@babel/eslint-parser](https://www.npm
 
 Full example:
 
-```js
+::: code-group
+
+```js [eslint.config.js]
 import js from '@eslint/js'
 import eslintPluginVue from 'eslint-plugin-vue'
 import ts from 'typescript-eslint'
@@ -259,6 +285,8 @@ export default ts.config(
   }
 )
 ```
+
+:::
 
 The `parserOptions.parser` option can also specify an object to specify multiple parsers. See [vue-eslint-parser README](https://github.com/vuejs/vue-eslint-parser#readme) for more details.
 
@@ -331,7 +359,9 @@ If you want to disallow `eslint-disable` functionality in `<template>`, disable 
 This plugin uses [vue-eslint-parser].
 For `parserOptions`, you can use the `vueFeatures` options of [vue-eslint-parser].
 
-```js
+::: code-group
+
+```js [eslint.config.js]
 export default [
   // ...
   {
@@ -347,6 +377,8 @@ export default [
   }
 ]
 ```
+
+:::
 
 See the [`parserOptions.vueFeatures` documentation for `vue-eslint-parser`](https://github.com/vuejs/vue-eslint-parser#parseroptionsvuefeatures) for more details.
 
@@ -431,7 +463,9 @@ Use [eslint-config-prettier] for [Prettier] not to conflict with the shareable c
 
 Example **eslint.config.js**:
 
-```js
+::: code-group
+
+```js [eslint.config.js]
 import eslintConfigPrettier from 'eslint-config-prettier'
 import pluginVue from 'eslint-plugin-vue'
 
@@ -443,6 +477,8 @@ export default [
   // Make sure eslintConfigPrettier is the last element in this list.
 ]
 ```
+
+:::
 
 If Prettier conflicts with a rule you have set, [turn off that rule][prettier-linters]. For example, if you have [`vue/html-indent`](./../rules/html-indent.md) configured as `error` in `rules`, but it conflicts with Prettier, remove that line:
 
@@ -512,7 +548,9 @@ Previously you had to use the `vue/setup-compiler-macros` environment, this is n
 
 In [Nuxt 3](https://nuxt.com/) or with [`unplugin-auto-import`](https://github.com/unplugin/unplugin-auto-import), Vue APIs can be auto imported. To make rules like [`vue/no-ref-as-operand`](/rules/no-ref-as-operand.html) or [`vue/no-watch-after-await`](/rules/no-watch-after-await.html) work correctly with them, you can specify them in ESLint's [`globals`](https://eslint.org/docs/latest/use/configure/configuration-files-new#configuring-global-variables) options:
 
-```js
+::: code-group
+
+```js [eslint.config.js]
 export default [
   {
     languageOptions: {
@@ -527,5 +565,7 @@ export default [
   }
 ]
 ```
+
+:::
 
 [vue-eslint-parser]: https://github.com/vuejs/vue-eslint-parser
