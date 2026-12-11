@@ -2,6 +2,7 @@
  * @fileoverview Disallow unused refs.
  * @author Yosuke Ota
  */
+import { ReferenceTracker } from '@eslint-community/eslint-utils'
 import utils from '../utils/index.ts'
 
 /**
@@ -27,6 +28,7 @@ export default {
   },
   create(context: RuleContext) {
     const usedRefs = new Set<string>()
+    const useTemplateRefCalls = new Set<ESNode>()
 
     const defineRefs: VLiteral[] = []
     let hasUnknown = false
@@ -201,6 +203,19 @@ export default {
           }
         }),
         {
+          Program(program) {
+            const tracker = new ReferenceTracker(
+              utils.getScope(context, program)
+            )
+            const references = utils.iterateReferencesTraceMap(tracker, {
+              useTemplateRef: {
+                [ReferenceTracker.CALL]: true
+              }
+            })
+            for (const { node } of references) {
+              useTemplateRefCalls.add(node)
+            }
+          },
           Identifier(id) {
             if (hasUnknown || id.name !== '$refs') {
               return
@@ -216,8 +231,12 @@ export default {
             if (
               !firstArgument ||
               !utils.isStringLiteral(firstArgument) ||
-              callExpression.callee.type !== 'Identifier' ||
-              callExpression.callee.name !== 'useTemplateRef'
+              !(
+                useTemplateRefCalls.has(callExpression) ||
+                // Keep accepting a bare `useTemplateRef` (e.g. auto-imported)
+                (callExpression.callee.type === 'Identifier' &&
+                  callExpression.callee.name === 'useTemplateRef')
+              )
             ) {
               return
             }
