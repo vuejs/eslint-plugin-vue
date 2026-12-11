@@ -3,13 +3,12 @@ pageClass: rule-details
 sidebarDepth: 0
 title: vue/no-dollar-el
 description: disallow using `$el`
+since: v10.14.0
 ---
 
 # vue/no-dollar-el
 
 > disallow using `$el`
-
-- :exclamation: <badge text="This rule has not been released yet." vertical="middle" type="error"> _**This rule has not been released yet.**_ </badge>
 
 ## :book: Rule Details
 
@@ -76,6 +75,10 @@ Nothing.
 
 - [API - $el](https://vuejs.org/api/component-instance.html#el)
 - [Guide - Template Refs](https://vuejs.org/guide/essentials/template-refs.html)
+
+## :rocket: Version
+
+This rule was introduced in eslint-plugin-vue v10.14.0
 
 ## :mag: Implementation
 
