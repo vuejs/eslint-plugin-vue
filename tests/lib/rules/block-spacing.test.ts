@@ -31,7 +31,6 @@ tester.run('block-spacing', rule, {
       errors: [
         {
           message: "Requires a space after '{'.",
-          // message: 'Requires a space after \'{\'',
           line: 3,
           column: 38,
           endLine: 3,
@@ -39,7 +38,6 @@ tester.run('block-spacing', rule, {
         },
         {
           message: "Requires a space before '}'.",
-          // message: 'Requires a space before \'}\'',
           line: 3,
           column: 51,
           endLine: 3,
@@ -59,7 +57,6 @@ tester.run('block-spacing', rule, {
       errors: [
         {
           message: "Requires a space after '{'.",
-          // message: 'Requires a space after \'{\'',
           line: 3,
           column: 33,
           endLine: 3,
@@ -67,7 +64,6 @@ tester.run('block-spacing', rule, {
         },
         {
           message: "Requires a space before '}'.",
-          // message: 'Requires a space before \'}\'',
           line: 3,
           column: 46,
           endLine: 3,
@@ -88,7 +84,6 @@ tester.run('block-spacing', rule, {
       errors: [
         {
           message: "Unexpected space(s) after '{'.",
-          // message: 'Unexpected space(s) after \'{\'',
           line: 3,
           column: 39,
           endLine: 3,
@@ -96,7 +91,6 @@ tester.run('block-spacing', rule, {
         },
         {
           message: "Unexpected space(s) before '}'.",
-          // message: 'Unexpected space(s) before \'}\'',
           line: 3,
           column: 52,
           endLine: 3,
@@ -111,7 +105,6 @@ tester.run('block-spacing', rule, {
       errors: [
         {
           message: "Requires a space after '{'.",
-          // message: 'Requires a space after \'{\'',
           line: 1,
           column: 57,
           endLine: 1,
@@ -119,7 +112,6 @@ tester.run('block-spacing', rule, {
         },
         {
           message: "Requires a space before '}'.",
-          // message: 'Requires a space before \'}\'',
           line: 1,
           column: 67,
           endLine: 1,
