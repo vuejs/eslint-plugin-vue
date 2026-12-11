@@ -90,6 +90,42 @@ tester.run('no-unused-refs', rule, {
         <input ref="a" />
         <input ref="b" />
         <input ref="c" />
+      </template>
+      <script>
+      export default {
+        mounted() {
+          const { $refs: { a } } = this;
+          ({ $refs: { b } } = this);
+          const { $refs } = this;
+          $refs.c;
+        }
+      }
+      </script>
+      `
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <template>
+        <input ref="a" />
+      </template>
+      <script>
+      export default {
+        mounted() {
+          const { $refs: refs } = this;
+          refs.a;
+        }
+      }
+      </script>
+      `
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <template>
+        <input ref="a" />
+        <input ref="b" />
+        <input ref="c" />
         <input ref="d" />
         <input ref="e" />
       </template>
@@ -332,6 +368,31 @@ tester.run('no-unused-refs', rule, {
   ],
 
   invalid: [
+    {
+      filename: 'test.vue',
+      code: `
+      <template>
+        <input ref="foo" />
+        <input ref="bar" />
+      </template>
+      <script>
+      export default {
+        mounted() {
+          const { $refs: { foo } } = this
+        }
+      }
+      </script>
+      `,
+      errors: [
+        {
+          message: "'bar' is defined as ref, but never used.",
+          line: 4,
+          column: 20,
+          endLine: 4,
+          endColumn: 25
+        }
+      ]
+    },
     {
       filename: 'test.vue',
       code: `
