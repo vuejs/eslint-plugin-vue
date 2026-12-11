@@ -12,6 +12,16 @@ function getAttributeName(node: VDirective | VAttribute): string | null {
     return node.key.rawName
   }
 
+  // Vue 3 uses the names of `.prop` and `.attr` bindings as is
+  if (
+    node.key.name.name === 'bind' &&
+    node.key.modifiers.some(
+      (modifier) => modifier.name === 'prop' || modifier.name === 'attr'
+    )
+  ) {
+    return null
+  }
+
   return (node.key.name.name === 'bind' || node.key.name.name === 'model') &&
     node.key.argument &&
     node.key.argument.type === 'VIdentifier'
