@@ -205,7 +205,7 @@ ruleTester.run('no-child-content', rule, {
           endColumn: 11,
           suggestions: [
             {
-              messageId: 'removeChildContent',
+              desc: 'Remove child content.',
               output: `
         <template>
           <div v-html="foo"></div>
@@ -230,7 +230,7 @@ ruleTester.run('no-child-content', rule, {
           endColumn: 48,
           suggestions: [
             {
-              messageId: 'removeChildContent',
+              desc: 'Remove child content.',
               output: '<template><div v-text="foo"></div></template>'
             }
           ]
