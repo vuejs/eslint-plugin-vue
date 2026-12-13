@@ -79,6 +79,24 @@ tester.run('v-on-handler-style', rule, {
       options: [['inline', 'inline-function']]
     },
     {
+      // Inline handlers cannot contain `await`.
+      filename: 'test.vue',
+      code: `<template>
+        <button @click="async () => await foo()" />
+        <button @click="async () => { await foo(); bar() }" />
+        <button @click="async function () { await foo() }" />
+        <button @click="async (a) => await foo(a)" />
+      </template>`,
+      options: ['inline']
+    },
+    {
+      filename: 'test.vue',
+      code: `<template>
+        <button @click="async () => await foo()" />
+      </template>`,
+      options: [['inline', 'inline-function']]
+    },
+    {
       filename: 'test.vue',
       code: '<template><button @[foo()]="bar" /></template>'
     },
