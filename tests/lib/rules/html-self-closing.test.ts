@@ -64,6 +64,10 @@ tester.run('html-self-closing', rule as RuleModule, {
     '<template><svg><path/></svg></template>',
     '<template><math><mspace/></math></template>',
 
+    // Vue preserves non-breaking spaces as text, including in slot content.
+    '<template><span>\u{A0}</span></template>',
+    '<template><MyComponent> \u{202F} </MyComponent></template>',
+
     // Don't error if there are comments in their content.
     {
       code: '<template><div><!-- comment --></div></template>',
@@ -129,6 +133,20 @@ tester.run('html-self-closing', rule as RuleModule, {
     // other cases are in `invalid` tests.
   ],
   invalid: [
+    // HTML whitespace alone still counts as empty.
+    {
+      code: '<template><div> \t\n </div></template>',
+      output: '<template><div /></template>',
+      errors: [
+        {
+          message: 'Require self-closing on HTML elements (<div>).',
+          line: 2,
+          column: 2,
+          endLine: 2,
+          endColumn: 8
+        }
+      ]
+    },
     // default
     {
       code: '<template><div></div></template>',
