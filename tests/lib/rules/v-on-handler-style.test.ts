@@ -1604,6 +1604,24 @@ tester.run('v-on-handler-style', rule, {
     {
       filename: 'test.vue',
       code: `<template>
+        <button @click="async () => await foo()" />
+      </template>`,
+      output: null,
+      options: [['method', 'inline']],
+      errors: [
+        {
+          message:
+            'Prefer method handler over inline function in v-on. Note that you may need to create a new method.',
+          line: 2,
+          column: 25,
+          endLine: 2,
+          endColumn: 48
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: `<template>
         <button @click="() => foo?.()" />
       </template>`,
       output: null,
