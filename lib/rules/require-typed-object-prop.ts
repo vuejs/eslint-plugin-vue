@@ -126,7 +126,6 @@ export default {
       return {}
     }
 
-    // `.vue` / `.jsx` files: check that a script block is written in TypeScript
     if (!utils.isTypeScriptFile(filename)) {
       const sourceCode = context.sourceCode
       const documentFragment =
