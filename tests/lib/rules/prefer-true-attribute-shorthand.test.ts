@@ -16,13 +16,6 @@ const tester = new RuleTester({
 
 tester.run('prefer-true-attribute-shorthand', rule, {
   valid: [
-    `
-    <template>
-      <MyComp :enabled.prop="true" />
-      <MyComp v-bind:enabled.attr="true" />
-      <MyComp :is-active.camel="true" />
-      <MyComp .enabled="true" />
-    </template>`,
     {
       filename: 'test.vue',
       code: `
@@ -31,6 +24,13 @@ tester.run('prefer-true-attribute-shorthand', rule, {
       </template>
       `
     },
+    `
+    <template>
+      <MyComp :enabled.prop="true" />
+      <MyComp v-bind:enabled.attr="true" />
+      <MyComp :is-active.camel="true" />
+      <MyComp .enabled="true" />
+    </template>`,
     {
       filename: 'test.vue',
       code: `
