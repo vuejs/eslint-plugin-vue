@@ -54,6 +54,7 @@ export default {
         for (const variable of moduleScope.variables) {
           if (
             !propNames.has(variable.name) ||
+            variable.defs.length === 0 ||
             isTypeOnlyVariable(variable) ||
             variable.defs.some(
               (def) => def.type === 'Variable' && propsDeclarators.has(def.node)

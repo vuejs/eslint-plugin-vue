@@ -177,6 +177,12 @@ ruleTester.run('no-template-shadow', rule, {
       `,
       options: [{ allow: ['i'] }]
     },
+    {
+      filename: 'test.vue',
+      code: `<script setup></script>
+<template><div v-for="row in 3">{{ row }}</div></template>`,
+      languageOptions: { globals: { row: 'readonly' } }
+    },
     // type-only: type alias
     {
       filename: 'test.vue',

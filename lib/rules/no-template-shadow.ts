@@ -68,7 +68,7 @@ export default {
                 return
               }
               for (const variable of globalScope.variables) {
-                if (!isTypeOnlyVariable(variable)) {
+                if (variable.defs.length > 0 && !isTypeOnlyVariable(variable)) {
                   jsVars.add(variable.name)
                 }
               }
@@ -79,7 +79,7 @@ export default {
                 return
               }
               for (const variable of moduleScope.variables) {
-                if (!isTypeOnlyVariable(variable)) {
+                if (variable.defs.length > 0 && !isTypeOnlyVariable(variable)) {
                   jsVars.add(variable.name)
                 }
               }
