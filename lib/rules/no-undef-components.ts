@@ -4,21 +4,7 @@
  */
 import path from 'node:path'
 import utils from '../utils/index.ts'
-import {
-  capitalize,
-  isPascalCase,
-  kebabCase,
-  pascalCase
-} from '../utils/casing.ts'
-
-/**
- * `casing.camelCase()` converts the beginning to lowercase,
- * but does not convert the case of the beginning character when converting with Vue3.
- * @see https://github.com/vuejs/core/blob/ae4b0783d78670b6e942ae2a4e3ec6efbbffa158/packages/shared/src/index.ts#L105
- */
-function camelize(str: string) {
-  return str.replaceAll(/-(\w)/g, (_, c) => (c ? c.toUpperCase() : ''))
-}
+import { isPascalCase, kebabCase, pascalCase } from '../utils/casing.ts'
 
 class DefinedInSetupComponents {
   /**
@@ -36,15 +22,11 @@ class DefinedInSetupComponents {
    * @see https://github.com/vuejs/core/blob/ae4b0783d78670b6e942ae2a4e3ec6efbbffa158/packages/compiler-core/src/transforms/transformElement.ts#L334
    */
   isDefinedComponent(rawName: string): boolean {
-    if (this.names.has(rawName)) {
-      return true
-    }
-    const camelName = camelize(rawName)
-    if (this.names.has(camelName)) {
-      return true
-    }
-    const pascalName = capitalize(camelName)
-    if (this.names.has(pascalName)) {
+    if (
+      utils
+        .getRegisteredComponentNameCandidates(rawName)
+        .some((name) => this.names.has(name))
+    ) {
       return true
     }
     // Check namespace
@@ -295,9 +277,13 @@ export default {
         )
           return
 
-        if (node.value.expression.type === 'Literal') {
-          verifyName(String(node.value.expression.value), node)
-        }
+        const expression = node.value.expression
+        if (!utils.isStringLiteral(expression)) return
+
+        const name = utils.getStringLiteralValue(expression)
+        if (name === null) return
+
+        verifyName(name, node)
       }
     }
 

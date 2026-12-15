@@ -32,10 +32,9 @@ ruleTester.run('no-deprecated-vue-config-keycodes', rule, {
       code: 'Vue.config.keyCodes = {}',
       errors: [
         {
-          message: '`Vue.config.keyCodes` are deprecated.',
+          message: '`Vue.config.keyCodes` is deprecated.',
           line: 1,
           column: 1,
-          // messageId: 'unexpected',
           endLine: 1,
           endColumn: 20
         }
@@ -46,7 +45,7 @@ ruleTester.run('no-deprecated-vue-config-keycodes', rule, {
       code: 'Vue?.config?.keyCodes',
       errors: [
         {
-          message: '`Vue.config.keyCodes` are deprecated.',
+          message: '`Vue.config.keyCodes` is deprecated.',
           line: 1,
           column: 1,
           endLine: 1,
@@ -59,7 +58,7 @@ ruleTester.run('no-deprecated-vue-config-keycodes', rule, {
       code: '(Vue?.config)?.keyCodes',
       errors: [
         {
-          message: '`Vue.config.keyCodes` are deprecated.',
+          message: '`Vue.config.keyCodes` is deprecated.',
           line: 1,
           column: 1,
           endLine: 1,

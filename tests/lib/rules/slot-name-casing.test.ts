@@ -54,22 +54,14 @@ tester.run('slot-name-casing', rule, {
       `,
       errors: [
         {
-          messageId: 'invalidCase',
-          data: {
-            name: 'foo-bar',
-            caseType: 'camelCase'
-          },
+          message: 'Slot name "foo-bar" is not camelCase.',
           line: 3,
           column: 17,
           endLine: 3,
           endColumn: 31
         },
         {
-          messageId: 'invalidCase',
-          data: {
-            name: 'foo-Bar_baz',
-            caseType: 'camelCase'
-          },
+          message: 'Slot name "foo-Bar_baz" is not camelCase.',
           line: 4,
           column: 17,
           endLine: 4,
@@ -88,22 +80,14 @@ tester.run('slot-name-casing', rule, {
       options: ['kebab-case'],
       errors: [
         {
-          messageId: 'invalidCase',
-          data: {
-            name: 'fooBar',
-            caseType: 'kebab-case'
-          },
+          message: 'Slot name "fooBar" is not kebab-case.',
           line: 3,
           column: 17,
           endLine: 3,
           endColumn: 30
         },
         {
-          messageId: 'invalidCase',
-          data: {
-            name: 'foo-Bar_baz',
-            caseType: 'kebab-case'
-          },
+          message: 'Slot name "foo-Bar_baz" is not kebab-case.',
           line: 4,
           column: 17,
           endLine: 4,
@@ -123,33 +107,21 @@ tester.run('slot-name-casing', rule, {
       options: ['singleword'],
       errors: [
         {
-          messageId: 'invalidCase',
-          data: {
-            name: 'foo-bar',
-            caseType: 'singleword'
-          },
+          message: 'Slot name "foo-bar" is not singleword.',
           line: 3,
           column: 17,
           endLine: 3,
           endColumn: 31
         },
         {
-          messageId: 'invalidCase',
-          data: {
-            name: 'fooBar',
-            caseType: 'singleword'
-          },
+          message: 'Slot name "fooBar" is not singleword.',
           line: 4,
           column: 17,
           endLine: 4,
           endColumn: 30
         },
         {
-          messageId: 'invalidCase',
-          data: {
-            name: 'foo-Bar_baz',
-            caseType: 'singleword'
-          },
+          message: 'Slot name "foo-Bar_baz" is not singleword.',
           line: 5,
           column: 17,
           endLine: 5,

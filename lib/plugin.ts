@@ -82,6 +82,7 @@ import noDeprecatedEventsApi from './rules/no-deprecated-events-api.ts'
 import noDeprecatedFilter from './rules/no-deprecated-filter.ts'
 import noDeprecatedFunctionalTemplate from './rules/no-deprecated-functional-template.ts'
 import noDeprecatedHtmlElementIs from './rules/no-deprecated-html-element-is.ts'
+import noDeprecatedHtmlElements from './rules/no-deprecated-html-elements.ts'
 import noDeprecatedInlineTemplate from './rules/no-deprecated-inline-template.ts'
 import noDeprecatedModelDefinition from './rules/no-deprecated-model-definition.ts'
 import noDeprecatedPropsDefaultThis from './rules/no-deprecated-props-default-this.ts'
@@ -94,6 +95,7 @@ import noDeprecatedVIs from './rules/no-deprecated-v-is.ts'
 import noDeprecatedVOnNativeModifier from './rules/no-deprecated-v-on-native-modifier.ts'
 import noDeprecatedVOnNumberModifiers from './rules/no-deprecated-v-on-number-modifiers.ts'
 import noDeprecatedVueConfigKeycodes from './rules/no-deprecated-vue-config-keycodes.ts'
+import noDollarEl from './rules/no-dollar-el.ts'
 import noDupeKeys from './rules/no-dupe-keys.ts'
 import noDupeVElseIf from './rules/no-dupe-v-else-if.ts'
 import noDuplicateAttrInheritance from './rules/no-duplicate-attr-inheritance.ts'
@@ -343,6 +345,7 @@ export default {
     'no-deprecated-filter': noDeprecatedFilter,
     'no-deprecated-functional-template': noDeprecatedFunctionalTemplate,
     'no-deprecated-html-element-is': noDeprecatedHtmlElementIs,
+    'no-deprecated-html-elements': noDeprecatedHtmlElements,
     'no-deprecated-inline-template': noDeprecatedInlineTemplate,
     'no-deprecated-model-definition': noDeprecatedModelDefinition,
     'no-deprecated-props-default-this': noDeprecatedPropsDefaultThis,
@@ -355,6 +358,7 @@ export default {
     'no-deprecated-v-on-native-modifier': noDeprecatedVOnNativeModifier,
     'no-deprecated-v-on-number-modifiers': noDeprecatedVOnNumberModifiers,
     'no-deprecated-vue-config-keycodes': noDeprecatedVueConfigKeycodes,
+    'no-dollar-el': noDollarEl,
     'no-dupe-keys': noDupeKeys,
     'no-dupe-v-else-if': noDupeVElseIf,
     'no-duplicate-attr-inheritance': noDuplicateAttrInheritance,

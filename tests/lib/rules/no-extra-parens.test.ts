@@ -72,14 +72,14 @@ tester.run('no-extra-parens', rule, {
       </template>`,
       errors: [
         {
-          messageId: 'unexpected',
+          message: 'Unnecessary parentheses around expression.',
           line: 4,
           column: 27,
           endLine: 4,
           endColumn: 28
         },
         {
-          messageId: 'unexpected',
+          message: 'Unnecessary parentheses around expression.',
           line: 5,
           column: 28,
           endLine: 5,
@@ -108,14 +108,14 @@ tester.run('no-extra-parens', rule, {
       </template>`,
       errors: [
         {
-          messageId: 'unexpected',
+          message: 'Unnecessary parentheses around expression.',
           line: 5,
           column: 16,
           endLine: 5,
           endColumn: 17
         },
         {
-          messageId: 'unexpected',
+          message: 'Unnecessary parentheses around expression.',
           line: 6,
           column: 14,
           endLine: 6,
@@ -138,7 +138,7 @@ tester.run('no-extra-parens', rule, {
       </template>`,
       errors: [
         {
-          messageId: 'unexpected',
+          message: 'Unnecessary parentheses around expression.',
           line: 4,
           column: 19,
           endLine: 4,
@@ -151,7 +151,7 @@ tester.run('no-extra-parens', rule, {
       output: '<template><button :class="a+b" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message: 'Unnecessary parentheses around expression.',
           line: 1,
           column: 27,
           endLine: 1,
@@ -164,7 +164,7 @@ tester.run('no-extra-parens', rule, {
       output: '<template><button :class="a+b | filter" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message: 'Unnecessary parentheses around expression.',
           line: 1,
           column: 27,
           endLine: 1,
@@ -177,7 +177,7 @@ tester.run('no-extra-parens', rule, {
       output: '<template><button :class="(a+b | bitwise)" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message: 'Unnecessary parentheses around expression.',
           line: 1,
           column: 28,
           endLine: 1,
@@ -190,7 +190,7 @@ tester.run('no-extra-parens', rule, {
       output: '<template><button>{{ foo + bar }}</button></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message: 'Unnecessary parentheses around expression.',
           line: 1,
           column: 22,
           endLine: 1,
@@ -203,7 +203,7 @@ tester.run('no-extra-parens', rule, {
       output: '<template><button>{{ foo + bar | filter }}</button></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message: 'Unnecessary parentheses around expression.',
           line: 1,
           column: 22,
           endLine: 1,
@@ -217,7 +217,7 @@ tester.run('no-extra-parens', rule, {
         '<template><button>{{ (foo + bar | bitwise) }}</button></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message: 'Unnecessary parentheses around expression.',
           line: 1,
           column: 23,
           endLine: 1,
@@ -231,7 +231,7 @@ tester.run('no-extra-parens', rule, {
         '<template><button>{{ (foo | bitwise) | filter }}</button></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message: 'Unnecessary parentheses around expression.',
           line: 1,
           column: 23,
           endLine: 1,
@@ -244,7 +244,7 @@ tester.run('no-extra-parens', rule, {
       output: '<template><button>{{ foo(bar|bitwise) }}</button></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message: 'Unnecessary parentheses around expression.',
           line: 1,
           column: 22,
           endLine: 1,
@@ -257,7 +257,7 @@ tester.run('no-extra-parens', rule, {
       output: '<template><button>{{ [foo|bitwise] }}</button></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message: 'Unnecessary parentheses around expression.',
           line: 1,
           column: 22,
           endLine: 1,
@@ -270,7 +270,7 @@ tester.run('no-extra-parens', rule, {
       output: '<template><button>{{ {foo:bar|bitwise} }}</button></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message: 'Unnecessary parentheses around expression.',
           line: 1,
           column: 22,
           endLine: 1,
@@ -283,7 +283,7 @@ tester.run('no-extra-parens', rule, {
       output: '<template><button>{{ (function () {} ()) }}</button></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message: 'Unnecessary parentheses around expression.',
           line: 1,
           column: 23,
           endLine: 1,
@@ -296,7 +296,7 @@ tester.run('no-extra-parens', rule, {
       output: '<template><button>{{ (function () {})() }}</button></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message: 'Unnecessary parentheses around expression.',
           line: 1,
           column: 22,
           endLine: 1,
@@ -320,7 +320,7 @@ tester.run('no-extra-parens', rule, {
       </style>`,
       errors: [
         {
-          messageId: 'unexpected',
+          message: 'Unnecessary parentheses around expression.',
           line: 4,
           column: 24,
           endLine: 4,

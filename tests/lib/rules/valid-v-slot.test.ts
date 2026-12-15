@@ -169,8 +169,8 @@ tester.run('valid-v-slot', rule, {
       `,
       errors: [
         {
-          messageId: 'ownerMustBeCustomElement',
-          data: { name: 'div' },
+          message:
+            "'v-slot' directive must be owned by a custom element, but 'div' is not.",
           line: 3,
           column: 16,
           endLine: 3,
@@ -186,8 +186,8 @@ tester.run('valid-v-slot', rule, {
       `,
       errors: [
         {
-          messageId: 'ownerMustBeCustomElement',
-          data: { name: 'template' },
+          message:
+            "'v-slot' directive must be owned by a custom element, but 'template' is not.",
           line: 3,
           column: 21,
           endLine: 3,
@@ -203,8 +203,8 @@ tester.run('valid-v-slot', rule, {
       `,
       errors: [
         {
-          messageId: 'ownerMustBeCustomElement',
-          data: { name: 'div' },
+          message:
+            "'v-slot' directive must be owned by a custom element, but 'div' is not.",
           line: 3,
           column: 16,
           endLine: 3,
@@ -220,8 +220,8 @@ tester.run('valid-v-slot', rule, {
       `,
       errors: [
         {
-          messageId: 'ownerMustBeCustomElement',
-          data: { name: 'div' },
+          message:
+            "'v-slot' directive must be owned by a custom element, but 'div' is not.",
           line: 3,
           column: 26,
           endLine: 3,
@@ -240,7 +240,8 @@ tester.run('valid-v-slot', rule, {
       `,
       errors: [
         {
-          messageId: 'namedSlotMustBeOnTemplate',
+          message:
+            "Named slot must use '<template>' on a custom element when there are other slots.",
           line: 3,
           column: 24,
           endLine: 3,
@@ -259,7 +260,8 @@ tester.run('valid-v-slot', rule, {
       `,
       errors: [
         {
-          messageId: 'namedSlotMustBeOnTemplate',
+          message:
+            "Named slot must use '<template>' on a custom element when there are other slots.",
           line: 3,
           column: 24,
           endLine: 3,
@@ -278,7 +280,8 @@ tester.run('valid-v-slot', rule, {
       `,
       errors: [
         {
-          messageId: 'namedSlotMustBeOnTemplate',
+          message:
+            "Named slot must use '<template>' on a custom element when there are other slots.",
           line: 3,
           column: 24,
           endLine: 3,
@@ -297,7 +300,8 @@ tester.run('valid-v-slot', rule, {
       `,
       errors: [
         {
-          messageId: 'defaultSlotMustBeOnTemplate',
+          message:
+            "Default slot must use '<template>' on a custom element when there are other named slots.",
           line: 3,
           column: 24,
           endLine: 3,
@@ -315,7 +319,7 @@ tester.run('valid-v-slot', rule, {
       `,
       errors: [
         {
-          messageId: 'disallowDuplicateSlotsOnElement',
+          message: "An element cannot have multiple 'v-slot' directives.",
           line: 3,
           column: 40,
           endLine: 3,
@@ -333,7 +337,7 @@ tester.run('valid-v-slot', rule, {
       `,
       errors: [
         {
-          messageId: 'disallowDuplicateSlotsOnElement',
+          message: "An element cannot have multiple 'v-slot' directives.",
           line: 4,
           column: 34,
           endLine: 4,
@@ -352,7 +356,8 @@ tester.run('valid-v-slot', rule, {
       `,
       errors: [
         {
-          messageId: 'disallowDuplicateSlotsOnChildren',
+          message:
+            "An element cannot have multiple '<template>' elements which are distributed to the same slot.",
           line: 5,
           column: 23,
           endLine: 5,
@@ -371,7 +376,8 @@ tester.run('valid-v-slot', rule, {
       `,
       errors: [
         {
-          messageId: 'disallowDuplicateSlotsOnChildren',
+          message:
+            "An element cannot have multiple '<template>' elements which are distributed to the same slot.",
           line: 5,
           column: 23,
           endLine: 5,
@@ -390,7 +396,8 @@ tester.run('valid-v-slot', rule, {
       `,
       errors: [
         {
-          messageId: 'disallowDuplicateSlotsOnChildren',
+          message:
+            "An element cannot have multiple '<template>' elements which are distributed to the same slot.",
           line: 5,
           column: 23,
           endLine: 5,
@@ -409,7 +416,8 @@ tester.run('valid-v-slot', rule, {
       `,
       errors: [
         {
-          messageId: 'disallowDuplicateSlotsOnChildren',
+          message:
+            "An element cannot have multiple '<template>' elements which are distributed to the same slot.",
           line: 5,
           column: 23,
           endLine: 5,
@@ -428,7 +436,8 @@ tester.run('valid-v-slot', rule, {
       `,
       errors: [
         {
-          messageId: 'disallowDuplicateSlotsOnChildren',
+          message:
+            "An element cannot have multiple '<template>' elements which are distributed to the same slot.",
           line: 5,
           column: 23,
           endLine: 5,
@@ -448,7 +457,8 @@ tester.run('valid-v-slot', rule, {
       `,
       errors: [
         {
-          messageId: 'disallowDuplicateSlotsOnChildren',
+          message:
+            "An element cannot have multiple '<template>' elements which are distributed to the same slot.",
           line: 6,
           column: 23,
           endLine: 6,
@@ -466,7 +476,8 @@ tester.run('valid-v-slot', rule, {
       `,
       errors: [
         {
-          messageId: 'disallowDuplicateSlotsOnChildren',
+          message:
+            "An element cannot have multiple '<template>' elements which are distributed to the same slot.",
           line: 4,
           column: 58,
           endLine: 4,
@@ -484,7 +495,8 @@ tester.run('valid-v-slot', rule, {
       `,
       errors: [
         {
-          messageId: 'disallowDuplicateSlotsOnChildren',
+          message:
+            "An element cannot have multiple '<template>' elements which are distributed to the same slot.",
           line: 4,
           column: 58,
           endLine: 4,
@@ -503,21 +515,24 @@ tester.run('valid-v-slot', rule, {
       `,
       errors: [
         {
-          messageId: 'disallowDuplicateSlotsOnChildren',
+          message:
+            "An element cannot have multiple '<template>' elements which are distributed to the same slot.",
           line: 4,
           column: 52,
           endLine: 4,
           endColumn: 62
         },
         {
-          messageId: 'disallowDuplicateSlotsOnChildren',
+          message:
+            "An element cannot have multiple '<template>' elements which are distributed to the same slot.",
           line: 5,
           column: 52,
           endLine: 5,
           endColumn: 62
         },
         {
-          messageId: 'disallowDuplicateSlotsOnChildren',
+          message:
+            "An element cannot have multiple '<template>' elements which are distributed to the same slot.",
           line: 5,
           column: 52,
           endLine: 5,
@@ -536,7 +551,8 @@ tester.run('valid-v-slot', rule, {
       `,
       errors: [
         {
-          messageId: 'disallowDuplicateSlotsOnChildren',
+          message:
+            "An element cannot have multiple '<template>' elements which are distributed to the same slot.",
           line: 5,
           column: 52,
           endLine: 5,
@@ -555,7 +571,8 @@ tester.run('valid-v-slot', rule, {
       `,
       errors: [
         {
-          messageId: 'disallowDuplicateSlotsOnChildren',
+          message:
+            "An element cannot have multiple '<template>' elements which are distributed to the same slot.",
           line: 5,
           column: 52,
           endLine: 5,
@@ -575,7 +592,8 @@ tester.run('valid-v-slot', rule, {
       options: [{ allowModifiers: true }],
       errors: [
         {
-          messageId: 'disallowDuplicateSlotsOnChildren',
+          message:
+            "An element cannot have multiple '<template>' elements which are distributed to the same slot.",
           line: 5,
           column: 23,
           endLine: 5,
@@ -595,7 +613,8 @@ tester.run('valid-v-slot', rule, {
       `,
       errors: [
         {
-          messageId: 'disallowArgumentUseSlotParams',
+          message:
+            "Dynamic argument of 'v-slot' directive cannot use that slot parameter.",
           line: 4,
           column: 23,
           endLine: 4,
@@ -613,7 +632,7 @@ tester.run('valid-v-slot', rule, {
       `,
       errors: [
         {
-          messageId: 'disallowAnyModifier',
+          message: "'v-slot' directive doesn't support any modifier.",
           line: 3,
           column: 31,
           endLine: 3,
@@ -631,7 +650,7 @@ tester.run('valid-v-slot', rule, {
       `,
       errors: [
         {
-          messageId: 'disallowAnyModifier',
+          message: "'v-slot' directive doesn't support any modifier.",
           line: 4,
           column: 30,
           endLine: 4,
@@ -649,7 +668,7 @@ tester.run('valid-v-slot', rule, {
       `,
       errors: [
         {
-          messageId: 'disallowAnyModifier',
+          message: "'v-slot' directive doesn't support any modifier.",
           line: 4,
           column: 34,
           endLine: 4,
@@ -668,7 +687,7 @@ tester.run('valid-v-slot', rule, {
       options: [{ allowModifiers: true }],
       errors: [
         {
-          messageId: 'disallowAnyModifier',
+          message: "'v-slot' directive doesn't support any modifier.",
           line: 4,
           column: 30,
           endLine: 4,
@@ -687,7 +706,7 @@ tester.run('valid-v-slot', rule, {
       options: [{ allowModifiers: false }],
       errors: [
         {
-          messageId: 'disallowAnyModifier',
+          message: "'v-slot' directive doesn't support any modifier.",
           line: 4,
           column: 34,
           endLine: 4,
@@ -709,21 +728,21 @@ tester.run('valid-v-slot', rule, {
       options: [{ allowModifiers: false }],
       errors: [
         {
-          messageId: 'disallowAnyModifier',
+          message: "'v-slot' directive doesn't support any modifier.",
           line: 5,
           column: 34,
           endLine: 5,
           endColumn: 37
         },
         {
-          messageId: 'disallowAnyModifier',
+          message: "'v-slot' directive doesn't support any modifier.",
           line: 6,
           column: 34,
           endLine: 6,
           endColumn: 37
         },
         {
-          messageId: 'disallowAnyModifier',
+          message: "'v-slot' directive doesn't support any modifier.",
           line: 7,
           column: 34,
           endLine: 7,
@@ -741,7 +760,8 @@ tester.run('valid-v-slot', rule, {
       `,
       errors: [
         {
-          messageId: 'requireAttributeValue',
+          message:
+            "'v-slot' directive on a custom element requires an attribute value.",
           line: 3,
           column: 24,
           endLine: 3,
@@ -755,7 +775,8 @@ tester.run('valid-v-slot', rule, {
       code: '<template><MyComponent v-slot="/**/" ><div /></MyComponent></template>',
       errors: [
         {
-          messageId: 'requireAttributeValue',
+          message:
+            "'v-slot' directive on a custom element requires an attribute value.",
           line: 1,
           column: 24,
           endLine: 1,
@@ -768,7 +789,8 @@ tester.run('valid-v-slot', rule, {
       code: '<template><MyComponent v-slot=/**/ ><div /></MyComponent></template>',
       errors: [
         {
-          messageId: 'requireAttributeValue',
+          message:
+            "'v-slot' directive on a custom element requires an attribute value.",
           line: 1,
           column: 24,
           endLine: 1,
@@ -782,7 +804,8 @@ tester.run('valid-v-slot', rule, {
       code: '<template><MyComponent v-slot="" ><div /></MyComponent></template>',
       errors: [
         {
-          messageId: 'requireAttributeValue',
+          message:
+            "'v-slot' directive on a custom element requires an attribute value.",
           line: 1,
           column: 24,
           endLine: 1,

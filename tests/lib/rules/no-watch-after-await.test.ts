@@ -214,14 +214,14 @@ tester.run('no-watch-after-await', rule, {
       `,
       errors: [
         {
-          messageId: 'forbidden',
+          message: '`watch` is forbidden after an `await` expression.',
           line: 8,
           column: 11,
           endLine: 8,
           endColumn: 43
         },
         {
-          messageId: 'forbidden',
+          message: '`watch` is forbidden after an `await` expression.',
           line: 9,
           column: 11,
           endLine: 9,
@@ -249,14 +249,14 @@ tester.run('no-watch-after-await', rule, {
       `,
       errors: [
         {
-          messageId: 'forbidden',
+          message: '`watch` is forbidden after an `await` expression.',
           line: 8,
           column: 11,
           endLine: 8,
           endColumn: 42
         },
         {
-          messageId: 'forbidden',
+          message: '`watch` is forbidden after an `await` expression.',
           line: 12,
           column: 11,
           endLine: 12,

@@ -177,14 +177,15 @@ tester.run('prefer-true-attribute-shorthand', rule, {
       output: null,
       errors: [
         {
-          messageId: 'expectShort',
+          message:
+            "Boolean prop with 'true' value should be written in shorthand form.",
           line: 3,
           column: 17,
           endLine: 3,
           endColumn: 35,
           suggestions: [
             {
-              messageId: 'rewriteIntoShort',
+              desc: 'Rewrite this prop into shorthand form.',
               output: `
       <template>
         <MyComp show />
@@ -203,14 +204,15 @@ tester.run('prefer-true-attribute-shorthand', rule, {
       output: null,
       errors: [
         {
-          messageId: 'expectShort',
+          message:
+            "Boolean prop with 'true' value should be written in shorthand form.",
           line: 3,
           column: 17,
           endLine: 3,
           endColumn: 29,
           suggestions: [
             {
-              messageId: 'rewriteIntoShort',
+              desc: 'Rewrite this prop into shorthand form.',
               output: `
       <template>
         <MyComp show />
@@ -230,14 +232,15 @@ tester.run('prefer-true-attribute-shorthand', rule, {
       options: ['always'],
       errors: [
         {
-          messageId: 'expectShort',
+          message:
+            "Boolean prop with 'true' value should be written in shorthand form.",
           line: 3,
           column: 17,
           endLine: 3,
           endColumn: 35,
           suggestions: [
             {
-              messageId: 'rewriteIntoShort',
+              desc: 'Rewrite this prop into shorthand form.',
               output: `
       <template>
         <MyComp show />
@@ -257,14 +260,15 @@ tester.run('prefer-true-attribute-shorthand', rule, {
       options: ['always'],
       errors: [
         {
-          messageId: 'expectShort',
+          message:
+            "Boolean prop with 'true' value should be written in shorthand form.",
           line: 3,
           column: 17,
           endLine: 3,
           endColumn: 29,
           suggestions: [
             {
-              messageId: 'rewriteIntoShort',
+              desc: 'Rewrite this prop into shorthand form.',
               output: `
       <template>
         <MyComp show />
@@ -284,21 +288,22 @@ tester.run('prefer-true-attribute-shorthand', rule, {
       options: ['never'],
       errors: [
         {
-          messageId: 'expectLong',
+          message:
+            "Boolean prop with 'true' value should be written in long form.",
           line: 3,
           column: 17,
           endLine: 3,
           endColumn: 21,
           suggestions: [
             {
-              messageId: 'rewriteIntoLongVueProp',
+              desc: 'Rewrite this prop into long-form Vue component prop.',
               output: `
       <template>
         <MyComp :show="true" />
       </template>`
             },
             {
-              messageId: 'rewriteIntoLongHtmlAttr',
+              desc: 'Rewrite this prop into long-form HTML attribute.',
               output: `
       <template>
         <MyComp show="show" />
@@ -318,21 +323,22 @@ tester.run('prefer-true-attribute-shorthand', rule, {
       options: ['always', { except: ['value', '/^foo-/'] }],
       errors: [
         {
-          messageId: 'expectLong',
+          message:
+            "Boolean prop with 'true' value should be written in long form.",
           line: 3,
           column: 17,
           endLine: 3,
           endColumn: 22,
           suggestions: [
             {
-              messageId: 'rewriteIntoLongVueProp',
+              desc: 'Rewrite this prop into long-form Vue component prop.',
               output: `
       <template>
         <MyComp :value="true" foo-bar />
       </template>`
             },
             {
-              messageId: 'rewriteIntoLongHtmlAttr',
+              desc: 'Rewrite this prop into long-form HTML attribute.',
               output: `
       <template>
         <MyComp value="value" foo-bar />
@@ -341,21 +347,22 @@ tester.run('prefer-true-attribute-shorthand', rule, {
           ]
         },
         {
-          messageId: 'expectLong',
+          message:
+            "Boolean prop with 'true' value should be written in long form.",
           line: 3,
           column: 23,
           endLine: 3,
           endColumn: 30,
           suggestions: [
             {
-              messageId: 'rewriteIntoLongVueProp',
+              desc: 'Rewrite this prop into long-form Vue component prop.',
               output: `
       <template>
         <MyComp value :foo-bar="true" />
       </template>`
             },
             {
-              messageId: 'rewriteIntoLongHtmlAttr',
+              desc: 'Rewrite this prop into long-form HTML attribute.',
               output: `
       <template>
         <MyComp value foo-bar="foo-bar" />
@@ -375,14 +382,15 @@ tester.run('prefer-true-attribute-shorthand', rule, {
       options: ['never', { except: ['value', '/^foo-/'] }],
       errors: [
         {
-          messageId: 'expectShort',
+          message:
+            "Boolean prop with 'true' value should be written in shorthand form.",
           line: 3,
           column: 17,
           endLine: 3,
           endColumn: 30,
           suggestions: [
             {
-              messageId: 'rewriteIntoShort',
+              desc: 'Rewrite this prop into shorthand form.',
               output: `
       <template>
         <MyComp value :foo-bar="true" />
@@ -391,14 +399,15 @@ tester.run('prefer-true-attribute-shorthand', rule, {
           ]
         },
         {
-          messageId: 'expectShort',
+          message:
+            "Boolean prop with 'true' value should be written in shorthand form.",
           line: 3,
           column: 31,
           endLine: 3,
           endColumn: 46,
           suggestions: [
             {
-              messageId: 'rewriteIntoShort',
+              desc: 'Rewrite this prop into shorthand form.',
               output: `
       <template>
         <MyComp :value="true" foo-bar />

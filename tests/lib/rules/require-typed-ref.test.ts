@@ -206,7 +206,8 @@ tester.run('require-typed-ref', rule, {
       `,
       errors: [
         {
-          messageId: 'noType',
+          message:
+            'Specify type parameter for `ref` function, otherwise the created variable will not be type-checked.',
           line: 3,
           column: 23,
           endLine: 3,
@@ -222,7 +223,8 @@ tester.run('require-typed-ref', rule, {
       `,
       errors: [
         {
-          messageId: 'noType',
+          message:
+            'Specify type parameter for `ref` function, otherwise the created variable will not be type-checked.',
           line: 3,
           column: 23,
           endLine: 3,
@@ -238,7 +240,8 @@ tester.run('require-typed-ref', rule, {
       `,
       errors: [
         {
-          messageId: 'noType',
+          message:
+            'Specify type parameter for `ref` function, otherwise the created variable will not be type-checked.',
           line: 3,
           column: 23,
           endLine: 3,
@@ -254,7 +257,8 @@ tester.run('require-typed-ref', rule, {
       `,
       errors: [
         {
-          messageId: 'noType',
+          message:
+            'Specify type parameter for `shallowRef` function, otherwise the created variable will not be type-checked.',
           line: 3,
           column: 23,
           endLine: 3,
@@ -273,7 +277,8 @@ tester.run('require-typed-ref', rule, {
       `,
       errors: [
         {
-          messageId: 'noType',
+          message:
+            'Specify type parameter for `ref` function, otherwise the created variable will not be type-checked.',
           line: 4,
           column: 25,
           endLine: 4,
@@ -293,7 +298,8 @@ tester.run('require-typed-ref', rule, {
       `,
       errors: [
         {
-          messageId: 'noType',
+          message:
+            'Specify type parameter for `ref` function, otherwise the created variable will not be type-checked.',
           line: 5,
           column: 20,
           endLine: 5,
@@ -312,7 +318,8 @@ tester.run('require-typed-ref', rule, {
       languageOptions: { parser: vueEslintParser },
       errors: [
         {
-          messageId: 'noType',
+          message:
+            'Specify type parameter for `ref` function, otherwise the created variable will not be type-checked.',
           line: 4,
           column: 25,
           endLine: 4,
@@ -335,7 +342,8 @@ tester.run('require-typed-ref', rule, {
       languageOptions: { parser: vueEslintParser },
       errors: [
         {
-          messageId: 'noType',
+          message:
+            'Specify type parameter for `ref` function, otherwise the created variable will not be type-checked.',
           line: 6,
           column: 29,
           endLine: 6,
@@ -356,7 +364,8 @@ tester.run('require-typed-ref', rule, {
       `,
       errors: [
         {
-          messageId: 'noType',
+          message:
+            'Specify type parameter for `ref` function, otherwise the created variable will not be type-checked.',
           line: 5,
           column: 27,
           endLine: 5,
@@ -373,7 +382,8 @@ tester.run('require-typed-ref', rule, {
       `,
       errors: [
         {
-          messageId: 'noType',
+          message:
+            'Specify type parameter for `ref` function, otherwise the created variable will not be type-checked.',
           line: 4,
           column: 17,
           endLine: 4,
@@ -390,7 +400,8 @@ tester.run('require-typed-ref', rule, {
       `,
       errors: [
         {
-          messageId: 'noType',
+          message:
+            'Specify type parameter for `ref` function, otherwise the created variable will not be type-checked.',
           line: 4,
           column: 18,
           endLine: 4,
@@ -408,7 +419,8 @@ tester.run('require-typed-ref', rule, {
       `,
       errors: [
         {
-          messageId: 'noType',
+          message:
+            'Specify type parameter for `ref` function, otherwise the created variable will not be type-checked.',
           line: 4,
           column: 18,
           endLine: 4,
@@ -425,7 +437,8 @@ tester.run('require-typed-ref', rule, {
       `,
       errors: [
         {
-          messageId: 'noType',
+          message:
+            'Specify type parameter for `ref` function, otherwise the created variable will not be type-checked.',
           line: 3,
           column: 29,
           endLine: 3,
@@ -442,7 +455,8 @@ tester.run('require-typed-ref', rule, {
       `,
       errors: [
         {
-          messageId: 'noType',
+          message:
+            'Specify type parameter for `ref` function, otherwise the created variable will not be type-checked.',
           line: 4,
           column: 25,
           endLine: 4,

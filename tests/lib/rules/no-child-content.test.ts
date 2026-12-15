@@ -79,7 +79,7 @@ ruleTester.run('no-child-content', rule, {
           endColumn: 32,
           suggestions: [
             {
-              messageId: 'removeChildContent',
+              desc: 'Remove child content.',
               output: '<template><div v-html="foo"></div></template>'
             }
           ]
@@ -100,7 +100,7 @@ ruleTester.run('no-child-content', rule, {
           endColumn: 38,
           suggestions: [
             {
-              messageId: 'removeChildContent',
+              desc: 'Remove child content.',
               output: '<template><div v-html="foo"></div></template>'
             }
           ]
@@ -121,7 +121,7 @@ ruleTester.run('no-child-content', rule, {
           endColumn: 37,
           suggestions: [
             {
-              messageId: 'removeChildContent',
+              desc: 'Remove child content.',
               output: '<template><div v-html="foo"></div></template>'
             }
           ]
@@ -142,7 +142,7 @@ ruleTester.run('no-child-content', rule, {
           endColumn: 41,
           suggestions: [
             {
-              messageId: 'removeChildContent',
+              desc: 'Remove child content.',
               output: '<template><div v-html="foo"></div></template>'
             }
           ]
@@ -171,7 +171,7 @@ ruleTester.run('no-child-content', rule, {
           endColumn: 11,
           suggestions: [
             {
-              messageId: 'removeChildContent',
+              desc: 'Remove child content.',
               output: `
         <template>
           <div v-html="foo"></div>
@@ -196,7 +196,7 @@ ruleTester.run('no-child-content', rule, {
           endColumn: 32,
           suggestions: [
             {
-              messageId: 'removeChildContent',
+              desc: 'Remove child content.',
               output: '<template><div v-text="foo"></div></template>'
             }
           ]
@@ -218,7 +218,7 @@ ruleTester.run('no-child-content', rule, {
           endColumn: 29,
           suggestions: [
             {
-              messageId: 'removeChildContent',
+              desc: 'Remove child content.',
               output: '<template><div v-t="foo"></div></template>'
             }
           ]
@@ -240,7 +240,7 @@ ruleTester.run('no-child-content', rule, {
           endColumn: 32,
           suggestions: [
             {
-              messageId: 'removeChildContent',
+              desc: 'Remove child content.',
               output: '<template><div v-html="foo"></div></template>'
             }
           ]
