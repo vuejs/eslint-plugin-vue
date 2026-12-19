@@ -365,6 +365,176 @@ tester.run('no-negated-v-if-condition', rule, {
           endColumn: 30
         }
       ]
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <template>
+        <div v-if="(a || b) !== c">A</div>
+        <span v-else>B</span>
+      </template>
+      `,
+      output: `
+      <template>
+        <span v-if="(a || b) === c">B</span>
+        <div v-else>A</div>
+      </template>
+      `,
+      errors: [
+        {
+          message: 'Unexpected negated condition in v-if with v-else.',
+          line: 3,
+          column: 20,
+          endLine: 3,
+          endColumn: 34
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <template>
+        <div v-if="a !== (b || c)">A</div>
+        <span v-else>B</span>
+      </template>
+      `,
+      output: `
+      <template>
+        <span v-if="a === (b || c)">B</span>
+        <div v-else>A</div>
+      </template>
+      `,
+      errors: [
+        {
+          message: 'Unexpected negated condition in v-if with v-else.',
+          line: 3,
+          column: 20,
+          endLine: 3,
+          endColumn: 34
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <template>
+        <div v-if="(a || b) != c">A</div>
+        <span v-else>B</span>
+      </template>
+      `,
+      output: `
+      <template>
+        <span v-if="(a || b) == c">B</span>
+        <div v-else>A</div>
+      </template>
+      `,
+      errors: [
+        {
+          message: 'Unexpected negated condition in v-if with v-else.',
+          line: 3,
+          column: 20,
+          endLine: 3,
+          endColumn: 33
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <template>
+        <div v-if='mode !== "grid"'>A</div>
+        <span v-else>B</span>
+      </template>
+      `,
+      output: `
+      <template>
+        <span v-if='mode === "grid"'>B</span>
+        <div v-else>A</div>
+      </template>
+      `,
+      errors: [
+        {
+          message: 'Unexpected negated condition in v-if with v-else.',
+          line: 3,
+          column: 20,
+          endLine: 3,
+          endColumn: 35
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <template>
+        <div v-if='!(a === "x")'>A</div>
+        <span v-else>B</span>
+      </template>
+      `,
+      output: `
+      <template>
+        <span v-if='(a === "x")'>B</span>
+        <div v-else>A</div>
+      </template>
+      `,
+      errors: [
+        {
+          message: 'Unexpected negated condition in v-if with v-else.',
+          line: 3,
+          column: 20,
+          endLine: 3,
+          endColumn: 32
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <template>
+        <p v-if="x">P</p>
+        <div v-else-if="(a || b) !== c">A</div>
+        <span v-else>B</span>
+      </template>
+      `,
+      output: `
+      <template>
+        <p v-if="x">P</p>
+        <span v-else-if="(a || b) === c">B</span>
+        <div v-else>A</div>
+      </template>
+      `,
+      errors: [
+        {
+          message: 'Unexpected negated condition in v-if with v-else.',
+          line: 4,
+          column: 25,
+          endLine: 4,
+          endColumn: 39
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <template>
+        <div v-if = '(a || b) /* x */ !== c'>A</div>
+        <span v-else>B</span>
+      </template>
+      `,
+      output: `
+      <template>
+        <span v-if = '(a || b) /* x */ === c'>B</span>
+        <div v-else>A</div>
+      </template>
+      `,
+      errors: [
+        {
+          message: 'Unexpected negated condition in v-if with v-else.',
+          line: 3,
+          column: 22,
+          endLine: 3,
+          endColumn: 44
+        }
+      ]
     }
   ]
 })
