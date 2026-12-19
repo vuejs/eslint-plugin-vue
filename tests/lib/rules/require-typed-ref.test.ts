@@ -19,6 +19,13 @@ const tester = new RuleTester({
 tester.run('require-typed-ref', rule, {
   valid: [
     {
+      filename: 'test.tsx',
+      code: `
+        import { ref } from 'vue'
+        const count = ref<number>()
+      `
+    },
+    {
       filename: 'test.ts',
       code: `
         import { shallowRef } from 'vue'
@@ -198,6 +205,69 @@ tester.run('require-typed-ref', rule, {
     }
   ],
   invalid: [
+    {
+      filename: 'test.vue',
+      code: `
+        <script setup lang="tsx">
+          import { ref } from 'vue'
+          const count = ref()
+        </script>
+      `,
+      languageOptions: {
+        parser: vueEslintParser,
+        parserOptions: { parser: tsEslintParser }
+      },
+      errors: [
+        {
+          message:
+            'Specify type parameter for `ref` function, otherwise the created variable will not be type-checked.',
+          line: 4,
+          column: 25,
+          endLine: 4,
+          endColumn: 30
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: `
+        <script lang="tsx">
+          import { shallowRef as makeRef } from 'vue'
+          const count = makeRef()
+        </script>
+      `,
+      languageOptions: {
+        parser: vueEslintParser,
+        parserOptions: { parser: tsEslintParser }
+      },
+      errors: [
+        {
+          message:
+            'Specify type parameter for `shallowRef` function, otherwise the created variable will not be type-checked.',
+          line: 4,
+          column: 25,
+          endLine: 4,
+          endColumn: 34
+        }
+      ]
+    },
+    {
+      filename: 'test.tsx',
+      code: `
+        import { ref } from 'vue'
+        const count = ref()
+      `,
+      errors: [
+        {
+          message:
+            'Specify type parameter for `ref` function, otherwise the created variable will not be type-checked.',
+          line: 3,
+          column: 23,
+          endLine: 3,
+          endColumn: 28
+        }
+      ]
+    },
     {
       filename: 'test.ts',
       code: `
