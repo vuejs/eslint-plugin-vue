@@ -79,6 +79,24 @@ tester.run('v-on-handler-style', rule, {
       options: [['inline', 'inline-function']]
     },
     {
+      // Inline handlers cannot contain `await`.
+      filename: 'test.vue',
+      code: `<template>
+        <button @click="async () => await foo()" />
+        <button @click="async () => { await foo(); bar() }" />
+        <button @click="async function () { await foo() }" />
+        <button @click="async (a) => await foo(a)" />
+      </template>`,
+      options: ['inline']
+    },
+    {
+      filename: 'test.vue',
+      code: `<template>
+        <button @click="async () => await foo()" />
+      </template>`,
+      options: [['inline', 'inline-function']]
+    },
+    {
       filename: 'test.vue',
       code: '<template><button @[foo()]="bar" /></template>'
     },
@@ -1580,6 +1598,24 @@ tester.run('v-on-handler-style', rule, {
           column: 25,
           endLine: 2,
           endColumn: 43
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: `<template>
+        <button @click="async () => await foo()" />
+      </template>`,
+      output: null,
+      options: [['method', 'inline']],
+      errors: [
+        {
+          message:
+            'Prefer method handler over inline function in v-on. Note that you may need to create a new method.',
+          line: 2,
+          column: 25,
+          endLine: 2,
+          endColumn: 48
         }
       ]
     },
