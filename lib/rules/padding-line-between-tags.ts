@@ -12,6 +12,25 @@ function splitLines(text: string): string[] {
   return text.split(/\r\n|[\r\n\u{2028}\u{2029}]/gu)
 }
 
+/**
+ * Check whether a line break can be inserted right after the given tag without
+ * changing what Vue renders before the next sibling tag. Vue drops whitespace
+ * between two tags only if it contains a line break, and renders a line break
+ * before text as a space, so `<b>a</b> <i>b</i>` would lose its space and
+ * `<b>a</b>: <i>b</i>` would get one.
+ */
+function canInsertLineBreakAfter(
+  context: RuleContext,
+  tag: VElement,
+  sibling: VElement
+): boolean {
+  const textBetween = context.sourceCode.text.slice(
+    tag.range[1],
+    sibling.range[0]
+  )
+  return !/^[\t\f ]+$|^[^\t\n\f\r ]/u.test(textBetween)
+}
+
 function insertNewLine(
   context: RuleContext,
   tag: VElement,
@@ -25,7 +44,9 @@ function insertNewLine(
       messageId: 'always',
       loc: sibling.loc,
       fix(fixer) {
-        return fixer.insertTextAfter(tag, '\n')
+        return canInsertLineBreakAfter(context, tag, sibling)
+          ? fixer.insertTextAfter(tag, '\n')
+          : null
       }
     })
   } else if (lineDifference === 0) {
@@ -33,6 +54,9 @@ function insertNewLine(
       messageId: 'always',
       loc: sibling.loc,
       fix(fixer) {
+        if (!canInsertLineBreakAfter(context, tag, sibling)) {
+          return null
+        }
         const lastSpaces = /^\s*/.exec(
           context.sourceCode.lines[endTag.loc.start.line - 1]
         )![0]
