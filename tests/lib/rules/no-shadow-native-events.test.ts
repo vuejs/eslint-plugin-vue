@@ -649,6 +649,40 @@ tester.run('no-shadow-native-events', rule, {
       emit('baz')
       </script>`,
       ...getTypeScriptFixtureTestOptions()
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <template>
+        <div @keydown="$emit('keyDown')"/>
+      </template>
+      <script setup lang="ts">
+      const emit = defineEmits<{
+        dragStart: []
+        dragEnd: []
+      }>()
+      emit('dragStart')
+      emit('dragEnd')
+      </script>
+      `,
+      languageOptions: {
+        parserOptions: { parser: require.resolve('@typescript-eslint/parser') }
+      }
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <script>
+      export default {
+        emits: ['focusIn', 'drag-start'],
+        methods: {
+          onFocus() {
+            this.$emit('focusIn')
+          }
+        }
+      }
+      </script>
+      `
     }
   ],
   invalid: [
@@ -1194,6 +1228,35 @@ tester.run('no-shadow-native-events', rule, {
           column: 32,
           endLine: 6,
           endColumn: 52
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <script>
+      export default {
+        emits: ['Click'],
+        setup(props, { emit }) {
+          emit('Dragstart')
+        }
+      }
+      </script>
+      `,
+      errors: [
+        {
+          message: 'Avoid shadowing the native event "Click".',
+          line: 4,
+          column: 17,
+          endLine: 4,
+          endColumn: 24
+        },
+        {
+          message: 'Avoid shadowing the native event "Dragstart".',
+          line: 6,
+          column: 16,
+          endLine: 6,
+          endColumn: 27
         }
       ]
     }
