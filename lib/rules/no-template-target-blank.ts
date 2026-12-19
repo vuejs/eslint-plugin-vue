@@ -9,7 +9,7 @@ function isTargetBlank(node: VAttribute) {
     node.key &&
     node.key.name === 'target' &&
     node.value &&
-    node.value.value === '_blank'
+    node.value.value.toLowerCase() === '_blank'
   )
 }
 function hasSecureRel(node: VStartTag, isReferrerAllowed: boolean) {
