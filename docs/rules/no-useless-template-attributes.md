@@ -28,16 +28,20 @@ since: v7.19.0
 
 This rule prevents useless attributes on `<template>` tags.
 
+On a fragment `<template>`, `v-memo` (Vue 3.2+) only works with `v-for`.
+Vue applies `v-once` to `v-if` or `v-for`, but ignores it on `v-else-if` and `v-else` branches.
+This rule reports both directives on templates with `v-slot`, `slot-scope`, or `scope`.
+
 <eslint-code-block :rules="{'vue/no-useless-template-attributes': ['error']}">
 
 ```vue
 <template>
   <!-- ✓ GOOD -->
-  <template v-if="foo">...</template>
+  <template v-if="foo" v-once>{{ foo }}</template>
   <template v-if="foo">...</template>
   <template v-else-if="foo">...</template>
   <template v-else>...</template>
-  <template v-for="i in foo" :key="i">...</template>
+  <template v-for="i in foo" :key="i" v-memo="[i]">{{ i }}</template>
   <template v-slot:foo>...</template>
   <!-- for Vue<=2.5 -->
   <template slot="foo">...</template>
@@ -47,6 +51,8 @@ This rule prevents useless attributes on `<template>` tags.
   <template scope="param">...</template>
 
   <!-- ✗ BAD -->
+  <template v-if="foo" v-memo="[foo]">...</template>
+  <template v-else v-once>...</template>
   <template v-if="foo" class="heading">...</template>
   <template v-for="i in foo" :bar="i">...</template>
   <template v-slot:foo="foo" ref="input">...</template>
