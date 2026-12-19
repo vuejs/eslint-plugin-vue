@@ -129,6 +129,18 @@ export default {
         messageId,
         *fix(fixer) {
           if (isPreferShorthand) {
+            const tokenStore =
+              context.sourceCode.parserServices.getTemplateBodyTokenStore()
+            if (
+              node.value &&
+              tokenStore
+                .getTokens(node.value, { includeComments: true })
+                .some(
+                  (token) => token.type === 'Block' || token.type === 'Line'
+                )
+            ) {
+              return
+            }
             const valueRange: Range = [getCutStart(node.key), node.range[1]]
 
             yield fixer.removeRange(valueRange)

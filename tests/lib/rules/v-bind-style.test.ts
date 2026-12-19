@@ -134,6 +134,36 @@ tester.run('v-bind-style', rule, {
   invalid: [
     {
       filename: 'test.vue',
+      code: '<template><div :foo="/* keep */ foo"></div></template>',
+      output: null,
+      options: ['shorthand', { sameNameShorthand: 'always' }],
+      errors: [
+        {
+          message: 'Expected same-name shorthand.',
+          line: 1,
+          column: 16,
+          endLine: 1,
+          endColumn: 37
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: '<template><div :foo="foo /* keep */"></div></template>',
+      output: null,
+      options: ['shorthand', { sameNameShorthand: 'always' }],
+      errors: [
+        {
+          message: 'Expected same-name shorthand.',
+          line: 1,
+          column: 16,
+          endLine: 1,
+          endColumn: 37
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
       code: '<template><div v-bind:foo="foo"></div></template>',
       output: '<template><div :foo="foo"></div></template>',
       errors: [
