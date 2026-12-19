@@ -38,6 +38,7 @@ function shouldConvertToShortForm(
 ): node is VDirective {
   const isLiteralTrue =
     node.directive &&
+    node.key.modifiers.length === 0 &&
     node.value?.expression?.type === 'Literal' &&
     node.value.expression.value === true &&
     Boolean(node.key.argument)
