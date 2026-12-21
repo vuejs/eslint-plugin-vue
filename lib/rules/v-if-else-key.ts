@@ -93,7 +93,7 @@ const checkForKey = (
           node.startTag.range[0] + componentName.length + 1
         return fixer.insertTextBeforeRange(
           [afterComponentNamePosition, afterComponentNamePosition],
-          ` key="${uniqueKey}"`
+          ` key="${getAvailableKey(node, uniqueKey)}"`
         )
       }
     })
@@ -112,6 +112,168 @@ const hasConditionalDirective = (node: VElement): boolean =>
   utils.hasDirective(node, 'else-if') ||
   utils.hasDirective(node, 'else')
 
+/**
+ * Gets the branches that belong to the same adjacent conditional chain.
+ * Vue comments are not included in the parser's children collection.
+ */
+const getConditionalBranchChain = (node: VElement): VElement[] => {
+  if (!node.parent || node.parent.type !== 'VElement') return [node]
+
+  const siblings = node.parent.children
+  const index = siblings.indexOf(node)
+  const chain = [node]
+
+  if (utils.hasDirective(node, 'else-if') || utils.hasDirective(node, 'else')) {
+    for (let i = index - 1; i >= 0; i--) {
+      const sibling = siblings[i]
+      if (sibling.type === 'VText' && !sibling.value.trim()) continue
+      if (
+        sibling.type !== 'VElement' ||
+        (!utils.hasDirective(sibling, 'if') &&
+          !utils.hasDirective(sibling, 'else-if'))
+      ) {
+        break
+      }
+
+      chain.unshift(sibling)
+      if (utils.hasDirective(sibling, 'if')) break
+    }
+  }
+
+  if (utils.hasDirective(node, 'if') || utils.hasDirective(node, 'else-if')) {
+    for (let i = index + 1; i < siblings.length; i++) {
+      const sibling = siblings[i]
+      if (sibling.type === 'VText' && !sibling.value.trim()) continue
+      if (
+        sibling.type !== 'VElement' ||
+        (!utils.hasDirective(sibling, 'else-if') &&
+          !utils.hasDirective(sibling, 'else'))
+      ) {
+        break
+      }
+
+      chain.push(sibling)
+      if (utils.hasDirective(sibling, 'else')) break
+    }
+  }
+
+  return chain
+}
+
+/**
+ * Avoid generating a key that is already explicitly used by another branch
+ * in the same conditional chain.
+ */
+const getStaticKeyValue = (node: VElement): string | null => {
+  const attribute = utils.getAttribute(node, 'key')
+  if (attribute) return attribute.value?.value ?? ''
+
+  const expression = utils.getDirective(node, 'bind', 'key')?.value?.expression
+  if (expression?.type === 'Literal' && typeof expression.value === 'string') {
+    return expression.value
+  }
+
+  if (
+    expression?.type === 'TemplateLiteral' &&
+    expression.expressions.length === 0
+  ) {
+    const value = expression.quasis[0]?.value.cooked
+    return value ?? expression.quasis[0]?.value.raw ?? null
+  }
+
+  return null
+}
+
+/** Returns a generated key that is not already used by this conditional chain. */
+const getAvailableKey = (node: VElement, uniqueKey: string): string => {
+  const usedKeys = new Set(
+    getConditionalBranchChain(node)
+      .map(getStaticKeyValue)
+      .filter((value): value is string => value !== null)
+  )
+  const match = uniqueKey.match(/^(.*-)(\d+)$/)
+  if (!match) return uniqueKey
+
+  let suffix = Number(match[2])
+  let candidate = uniqueKey
+
+  while (usedKeys.has(candidate)) {
+    suffix += 1
+    candidate = `${match[1]}${suffix}`
+  }
+
+  return candidate
+}
+
+/** Gets an explicit key used by a conditional branch. */
+const getExplicitKey = (
+  node: VElement,
+  context: RuleContext
+): { value: string; node: VAttribute | VDirective } | null => {
+  const attribute = utils.getAttribute(node, 'key')
+  if (attribute) {
+    return {
+      value: `static:${attribute.value?.value ?? ''}`,
+      node: attribute
+    }
+  }
+
+  const directive = utils.getDirective(node, 'bind', 'key')
+  const expression = directive?.value?.expression
+  if (directive && expression) {
+    const staticValue = getStaticKeyValue(node)
+    return {
+      value:
+        staticValue === null
+          ? `expression:${context.sourceCode.getText(expression)}`
+          : `static:${staticValue}`,
+      node: directive
+    }
+  }
+  return null
+}
+
+/** Reports a key repeated in the same adjacent conditional branch chain. */
+const checkDuplicateConditionalKey = (node: VElement, context: RuleContext) => {
+  if (
+    !node.parent ||
+    node.parent.type !== 'VElement' ||
+    (!utils.hasDirective(node, 'else-if') && !utils.hasDirective(node, 'else'))
+  ) {
+    return
+  }
+
+  const currentKey = getExplicitKey(node, context)
+  if (!currentKey) return
+
+  const siblings = node.parent.children
+  const index = siblings.indexOf(node)
+  const previousKeys = new Set<string>()
+
+  for (let i = index - 1; i >= 0; i--) {
+    const sibling = siblings[i]
+    if (sibling.type === 'VText' && !sibling.value.trim()) continue
+    if (
+      sibling.type !== 'VElement' ||
+      (!utils.hasDirective(sibling, 'if') &&
+        !utils.hasDirective(sibling, 'else-if'))
+    ) {
+      break
+    }
+    const previousKey = getExplicitKey(sibling, context)
+    if (previousKey) previousKeys.add(previousKey.value)
+    if (utils.hasDirective(sibling, 'if')) break
+  }
+
+  if (previousKeys.has(currentKey.value)) {
+    context.report({
+      node: currentKey.node,
+      messageId: 'duplicateKey',
+      data: { key: currentKey.value.slice(currentKey.value.indexOf(':') + 1) }
+    })
+  }
+}
+
 export default {
   meta: {
     type: 'problem',
@@ -126,7 +288,8 @@ export default {
     schema: [],
     messages: {
       requireKey:
-        "Conditionally rendered repeated component '{{componentName}}' expected to have a 'key' attribute."
+        "Conditionally rendered repeated component '{{componentName}}' expected to have a 'key' attribute.",
+      duplicateKey: "Duplicate key '{{key}}' in conditional branches."
     }
   },
   /**
@@ -188,6 +351,8 @@ export default {
        * @param {VElement} node - The traversed Vue element.
        */
       VElement(node) {
+        checkDuplicateConditionalKey(node, context)
+
         if (exemptTags.has(node.rawName)) {
           return
         }
