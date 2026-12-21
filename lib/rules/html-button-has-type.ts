@@ -78,9 +78,10 @@ export default {
       }
 
       const strValue = value.value
-      if (!isButtonType(strValue)) {
+      const type = strValue.toLowerCase()
+      if (!isButtonType(type)) {
         report(value, 'invalidTypeAttribute', { value: strValue })
-      } else if (!configuration[strValue]) {
+      } else if (!configuration[type]) {
         report(value, 'forbiddenTypeAttribute', { value: strValue })
       }
     }
