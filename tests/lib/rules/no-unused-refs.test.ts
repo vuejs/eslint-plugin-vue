@@ -597,7 +597,7 @@ tester.run('no-unused-refs', rule, {
       `,
       errors: [
         {
-          messageId: 'unused',
+          message: "'x' is defined as ref, but never used.",
           line: 3,
           column: 20,
           endLine: 3,
@@ -618,7 +618,7 @@ tester.run('no-unused-refs', rule, {
       `,
       errors: [
         {
-          messageId: 'unused',
+          message: "'x' is defined as ref, but never used.",
           line: 3,
           column: 20,
           endLine: 3,
@@ -641,7 +641,7 @@ tester.run('no-unused-refs', rule, {
       `,
       errors: [
         {
-          messageId: 'unused',
+          message: "'x' is defined as ref, but never used.",
           line: 3,
           column: 20,
           endLine: 3,
@@ -666,7 +666,7 @@ tester.run('no-unused-refs', rule, {
       `,
       errors: [
         {
-          messageId: 'unused',
+          message: "'x' is defined as ref, but never used.",
           line: 3,
           column: 20,
           endLine: 3,
