@@ -133,6 +133,21 @@ tester.run('valid-next-tick', rule, {
           foo = bar ? this.$nextTick : undefined;
         }
       }</script>`
+    },
+
+    {
+      filename: 'test.vue',
+      code: `<script>import { nextTick, defineComponent } from 'vue';
+      export default defineComponent({
+        setup() {
+          data.dragForm.api.nextTick(() => {});
+          this.nextTick(callback);
+          foo.nextTick;
+          const { nextTick: foo } = bar;
+          const baz = { nextTick: 1, nextTick() {} };
+          class Foo { nextTick() {} }
+        }
+      })</script>`
     }
   ],
   invalid: [
