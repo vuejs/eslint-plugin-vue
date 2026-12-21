@@ -52,21 +52,9 @@ export default {
           return
         }
         if (node.type === 'CallExpression') {
-          const { callee } = node
-          const [firstArg] = node.arguments
-          if (
-            firstArg &&
-            firstArg.type === 'ObjectExpression' &&
-            ((callee.type === 'Identifier' &&
-              callee.name === 'defineComponent') ||
-              (callee.type === 'MemberExpression' &&
-                callee.object.type === 'Identifier' &&
-                callee.object.name === 'Vue' &&
-                callee.property.type === 'Identifier' &&
-                callee.property.name === 'extend'))
-          ) {
-            return
-          }
+          // Any call at the export site directly exports its result,
+          // regardless of the factory or its arguments.
+          return
         }
         if (!disallowFunctional) {
           if (node.type === 'ArrowFunctionExpression') {
