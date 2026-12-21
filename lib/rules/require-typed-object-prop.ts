@@ -126,7 +126,7 @@ export default {
       return {}
     }
 
-    if (utils.isVueFile(filename)) {
+    if (!utils.isTypeScriptFile(filename)) {
       const sourceCode = context.sourceCode
       const documentFragment =
         sourceCode.parserServices.getDocumentFragment &&
@@ -139,7 +139,11 @@ export default {
           utils.isVElement(element) && element.name === 'script'
       )
       if (
-        scripts.every((script) => !utils.hasAttribute(script, 'lang', 'ts'))
+        scripts.every(
+          (script) =>
+            !utils.hasAttribute(script, 'lang', 'ts') &&
+            !utils.hasAttribute(script, 'lang', 'tsx')
+        )
       ) {
         return {}
       }
