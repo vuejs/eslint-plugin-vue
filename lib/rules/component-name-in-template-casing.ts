@@ -9,6 +9,34 @@ import { toRegExpGroupMatcher, isRegExp } from '../utils/regexp.ts'
 const allowedCaseOptions = ['PascalCase', 'kebab-case']
 const defaultCase = 'PascalCase'
 
+// Vue also treats these tags as native (vuejs/core, packages/shared/src/domTagConfig.ts).
+const additionalNativeTags = new Set([
+  'param',
+  'color-profile',
+  'discard',
+  'hatch',
+  'hatchpath',
+  'mesh',
+  'meshgradient',
+  'meshpatch',
+  'meshrow',
+  'solidcolor',
+  'unknown',
+  'maligngroup',
+  'malignmark',
+  'mfraction',
+  'mglyph',
+  'mlabeledtr',
+  'mlongdiv',
+  'mscarries',
+  'mscarry',
+  'msgroup',
+  'msline',
+  'msrow',
+  'mstack',
+  'none'
+])
+
 /**
  * Checks whether the given variable is the type-only import object.
  */
@@ -98,6 +126,7 @@ export default {
       sourceCode.parserServices.getTemplateBodyTokenStore &&
       sourceCode.parserServices.getTemplateBodyTokenStore()
 
+    const propNames = new Set<string>()
     const registeredComponents = new Set<string>(globalStrings.map(pascalCase))
 
     if (utils.isScriptSetup(context)) {
@@ -117,6 +146,24 @@ export default {
       }
     }
 
+    function isNativeTag(name: string) {
+      return (
+        utils.isHtmlWellKnownElementName(name) ||
+        utils.isSvgWellKnownElementName(name) ||
+        utils.isMathWellKnownElementName(name) ||
+        additionalNativeTags.has(name)
+      )
+    }
+
+    function resolveName(name: string) {
+      return utils
+        .getRegisteredComponentNameCandidates(name)
+        .find(
+          (candidate) =>
+            registeredComponents.has(candidate) || propNames.has(candidate)
+        )
+    }
+
     /**
      * Checks whether the given node is the verification target node.
      */
@@ -126,9 +173,7 @@ export default {
         (!utils.isHtmlElementNode(node) &&
           !utils.isSvgElementNode(node) &&
           !utils.isMathElementNode(node)) ||
-        utils.isHtmlWellKnownElementName(node.rawName) ||
-        utils.isSvgWellKnownElementName(node.rawName) ||
-        utils.isMathWellKnownElementName(node.rawName) ||
+        isNativeTag(node.rawName) ||
         utils.isVueBuiltInElementName(node.rawName)
       ) {
         return false
@@ -160,6 +205,15 @@ export default {
             return
           }
 
+          // Vue treats tags inside v-pre as literal elements.
+          for (
+            let element: VElement | VDocumentFragment = node;
+            element.type === 'VElement';
+            element = element.parent
+          ) {
+            if (utils.hasDirective(element, 'pre')) return
+          }
+
           const startTag = node.startTag
           const open = tokens.getFirstToken(startTag)
           const casingName =
@@ -174,6 +228,16 @@ export default {
               caseType
             },
             *fix(fixer) {
+              // Changing case can turn a component into a native tag or lose its setup binding.
+              if (
+                isNativeTag(casingName) ||
+                resolveName(name) !== resolveName(casingName) ||
+                (name !== componentName &&
+                  resolveName(componentName) !==
+                    resolveName(getComponentName(casingName)))
+              ) {
+                return
+              }
               yield fixer.replaceText(open, `<${casingName}`)
               const endTag = node.endTag
               if (!endTag) {
@@ -185,18 +249,28 @@ export default {
           })
         }
       },
-      {
-        Program(node) {
-          hasInvalidEOF = utils.hasInvalidEOF(node)
+      utils.compositingVisitors(
+        {
+          Program(node) {
+            hasInvalidEOF = utils.hasInvalidEOF(node)
+          }
         },
-        ...(shouldCheckRegisteredComponentsOnly
-          ? utils.executeOnVue(context, (obj) => {
-              for (const n of utils.getRegisteredComponents(obj)) {
-                registeredComponents.add(n.name)
-              }
-            })
-          : {})
-      }
+        utils.defineScriptSetupVisitor(context, {
+          onDefinePropsEnter(_node, props) {
+            for (const prop of props) {
+              if (prop.propName) propNames.add(prop.propName)
+            }
+          },
+          onDefineModelEnter(_node, model) {
+            propNames.add(model.name.modelName)
+          }
+        }),
+        utils.executeOnVue(context, (obj) => {
+          for (const n of utils.getRegisteredComponents(obj)) {
+            registeredComponents.add(n.name)
+          }
+        })
+      )
     )
   }
 }
