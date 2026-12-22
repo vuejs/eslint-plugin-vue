@@ -2,6 +2,7 @@
  * @author Yosuke Ota <https://github.com/ota-meshi>
  * See LICENSE file in root directory for full license.
  */
+import { isParenthesized } from '@eslint-community/eslint-utils'
 import utils from '../utils/index.ts'
 
 type HandlerKind = 'method' | 'inline' | 'inline-function'
@@ -442,13 +443,22 @@ export default {
             sourceCode.parserServices.getTemplateBodyTokenStore()
           const firstToken = tokenStore.getFirstToken(node)
           const lastToken = tokenStore.getLastToken(node)
+          if (firstToken.value === '{' && lastToken.value === '}') return
+          const statement = node.body[0]
           if (
-            (firstToken.value === '{' && lastToken.value === '}') ||
-            (lastToken.value !== ';' &&
-              node.body.length === 1 &&
-              node.body[0].type === 'ExpressionStatement')
+            lastToken.value !== ';' &&
+            node.body.length === 1 &&
+            statement.type === 'ExpressionStatement'
           ) {
-            // it is a block or a single expression
+            // Keep the entire sequence in the arrow body.
+            const expression = statement.expression
+            if (
+              expression.type === 'SequenceExpression' &&
+              !isParenthesized(expression, tokenStore)
+            ) {
+              yield fixer.insertTextBefore(firstToken, '(')
+              yield fixer.insertTextAfter(lastToken, ')')
+            }
             return
           }
           yield fixer.insertTextBefore(firstToken, '{')
@@ -487,8 +497,52 @@ export default {
           node.params.length > 0
             ? null /* The function has parameters and cannot be fixed. */
             : (fixer) => {
+                const tokenStore =
+                  sourceCode.parserServices.getTemplateBodyTokenStore()
+                const tokens = tokenStore.getTokens(node, {
+                  includeComments: true
+                })
+                // Removing the wrapper can discard comments or change the scope of these names.
+                if (
+                  tokens.some(
+                    (token) =>
+                      ((token.type === 'Block' || token.type === 'Line') &&
+                        !utils.isInRange(node.body, token)) ||
+                      (token.type === 'Identifier' &&
+                        (token.value === '$event' ||
+                          (node.type === 'FunctionExpression' &&
+                            (token.value === 'arguments' ||
+                              token.value === node.id?.name))))
+                  )
+                )
+                  return null
                 let text = sourceCode.getText(node.body)
                 if (node.body.type === 'BlockStatement') {
+                  const statements = node.body.body
+                  const first = statements[0]
+                  // Check tokens so the semicolon in an HTML entity is not a statement separator.
+                  const hasSemicolon = tokens.some(
+                    (token) =>
+                      token.type === 'Punctuator' && token.value === ';'
+                  )
+                  // Vue parses handlers without a semicolon as a single expression.
+                  if (
+                    !first ||
+                    first.type !== 'ExpressionStatement' ||
+                    isParenthesized(node, tokenStore) ||
+                    statements.some(
+                      (statement) => statement.type !== 'ExpressionStatement'
+                    ) ||
+                    (!hasSemicolon &&
+                      (statements.length > 1 ||
+                        ![
+                          'CallExpression',
+                          'AssignmentExpression',
+                          'UpdateExpression'
+                        ].includes(first.expression.type)))
+                  ) {
+                    return null
+                  }
                   text = text.slice(1, -1) // strip braces
                 }
                 return fixer.replaceText(node, text)
