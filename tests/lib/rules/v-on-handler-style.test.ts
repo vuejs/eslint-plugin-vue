@@ -108,126 +108,6 @@ tester.run('v-on-handler-style', rule, {
   invalid: [
     {
       filename: 'test.vue',
-      code: '<template><button @click="() => { check(a &amp;&amp; b)\nsave() }" /></template>',
-      output: null,
-      options: ['inline'],
-      errors: [
-        {
-          message: 'Prefer inline handler over inline function in v-on.',
-          line: 1,
-          column: 27,
-          endLine: 2,
-          endColumn: 9
-        }
-      ]
-    },
-    {
-      filename: 'test.vue',
-      code: '<template><button @click="() => { foo?.bar }" /></template>',
-      output: null,
-      options: ['inline'],
-      errors: [
-        {
-          message: 'Prefer inline handler over inline function in v-on.',
-          line: 1,
-          column: 27,
-          endLine: 1,
-          endColumn: 45
-        }
-      ]
-    },
-    {
-      filename: 'test.vue',
-      code: '<template><button @click="() => { log($event) }" /></template>',
-      output: null,
-      options: ['inline'],
-      errors: [
-        {
-          message: 'Prefer inline handler over inline function in v-on.',
-          line: 1,
-          column: 27,
-          endLine: 1,
-          endColumn: 48
-        }
-      ]
-    },
-    {
-      filename: 'test.vue',
-      code: '<template><button @click="function () { log(arguments[0]) }" /></template>',
-      output: null,
-      options: ['inline'],
-      errors: [
-        {
-          message: 'Prefer inline handler over inline function in v-on.',
-          line: 1,
-          column: 27,
-          endLine: 1,
-          endColumn: 60
-        }
-      ]
-    },
-    {
-      filename: 'test.vue',
-      code: '<template><button @click="() => { foo()\nbar() }" /></template>',
-      output: null,
-      options: ['inline'],
-      errors: [
-        {
-          message: 'Prefer inline handler over inline function in v-on.',
-          line: 1,
-          column: 27,
-          endLine: 2,
-          endColumn: 8
-        }
-      ]
-    },
-    {
-      filename: 'test.vue',
-      code: '<template><button @click="() => { /* keep */ }" /></template>',
-      output: null,
-      options: ['inline'],
-      errors: [
-        {
-          message: 'Prefer inline handler over inline function in v-on.',
-          line: 1,
-          column: 27,
-          endLine: 1,
-          endColumn: 47
-        }
-      ]
-    },
-    {
-      filename: 'test.vue',
-      code: '<template><button @click="() => { return false }" /></template>',
-      output: null,
-      options: ['inline'],
-      errors: [
-        {
-          message: 'Prefer inline handler over inline function in v-on.',
-          line: 1,
-          column: 27,
-          endLine: 1,
-          endColumn: 49
-        }
-      ]
-    },
-    {
-      filename: 'test.vue',
-      code: '<template><button @click="function () { if (ok) save() }" /></template>',
-      output: null,
-      options: ['inline'],
-      errors: [
-        {
-          message: 'Prefer inline handler over inline function in v-on.',
-          line: 1,
-          column: 27,
-          endLine: 1,
-          endColumn: 57
-        }
-      ]
-    },
-    {
-      filename: 'test.vue',
       code: `<template>
         <button @click="foo" />
         <button @click="foo()" />
@@ -1352,52 +1232,6 @@ tester.run('v-on-handler-style', rule, {
     {
       filename: 'test.vue',
       code: `<template>
-        <button @click="a = x, b()" />
-        <button @click="(a()), (b())" />
-        <button @click="(a(), b())" />
-        <button @click="foo(a, b)" />
-      </template>`,
-      output: `<template>
-        <button @click="() => (a = x, b())" />
-        <button @click="() => ((a()), (b()))" />
-        <button @click="() => (a(), b())" />
-        <button @click="() => foo(a, b)" />
-      </template>`,
-      options: ['inline-function'],
-      errors: [
-        {
-          message: 'Prefer inline function over inline handler in v-on.',
-          line: 2,
-          column: 25,
-          endLine: 2,
-          endColumn: 35
-        },
-        {
-          message: 'Prefer inline function over inline handler in v-on.',
-          line: 3,
-          column: 25,
-          endLine: 3,
-          endColumn: 37
-        },
-        {
-          message: 'Prefer inline function over inline handler in v-on.',
-          line: 4,
-          column: 25,
-          endLine: 4,
-          endColumn: 35
-        },
-        {
-          message: 'Prefer inline function over inline handler in v-on.',
-          line: 5,
-          column: 25,
-          endLine: 5,
-          endColumn: 34
-        }
-      ]
-    },
-    {
-      filename: 'test.vue',
-      code: `<template>
         <button @click="foo( )" />
         <button @click="count++" />
       </template>`,
@@ -1496,6 +1330,52 @@ tester.run('v-on-handler-style', rule, {
           column: 27,
           endLine: 1,
           endColumn: 33
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: `<template>
+        <button @click="a = x, b()" />
+        <button @click="(a()), (b())" />
+        <button @click="(a(), b())" />
+        <button @click="foo(a, b)" />
+      </template>`,
+      output: `<template>
+        <button @click="() => (a = x, b())" />
+        <button @click="() => ((a()), (b()))" />
+        <button @click="() => (a(), b())" />
+        <button @click="() => foo(a, b)" />
+      </template>`,
+      options: ['inline-function'],
+      errors: [
+        {
+          message: 'Prefer inline function over inline handler in v-on.',
+          line: 2,
+          column: 25,
+          endLine: 2,
+          endColumn: 35
+        },
+        {
+          message: 'Prefer inline function over inline handler in v-on.',
+          line: 3,
+          column: 25,
+          endLine: 3,
+          endColumn: 37
+        },
+        {
+          message: 'Prefer inline function over inline handler in v-on.',
+          line: 4,
+          column: 25,
+          endLine: 4,
+          endColumn: 35
+        },
+        {
+          message: 'Prefer inline function over inline handler in v-on.',
+          line: 5,
+          column: 25,
+          endLine: 5,
+          endColumn: 34
         }
       ]
     },
@@ -2202,51 +2082,6 @@ tester.run('v-on-handler-style', rule, {
     // 'inline' with function
     {
       filename: 'test.vue',
-      code: '<template><button @click="(() => { a(); b() })" /></template>',
-      output: null,
-      options: ['inline'],
-      errors: [
-        {
-          message: 'Prefer inline handler over inline function in v-on.',
-          line: 1,
-          column: 28,
-          endLine: 1,
-          endColumn: 46
-        }
-      ]
-    },
-    {
-      filename: 'test.vue',
-      code: '<template><button @click="() => /* keep */ save()" /></template>',
-      output: null,
-      options: ['inline'],
-      errors: [
-        {
-          message: 'Prefer inline handler over inline function in v-on.',
-          line: 1,
-          column: 27,
-          endLine: 1,
-          endColumn: 50
-        }
-      ]
-    },
-    {
-      filename: 'test.vue',
-      code: '<template><button @click="() => { foo.bar }" /></template>',
-      output: null,
-      options: ['inline'],
-      errors: [
-        {
-          message: 'Prefer inline handler over inline function in v-on.',
-          line: 1,
-          column: 27,
-          endLine: 1,
-          endColumn: 44
-        }
-      ]
-    },
-    {
-      filename: 'test.vue',
       code: `<template>
         <button @click="() => foo(a, b)" />
         <button @click="() => count++" />
@@ -2314,6 +2149,171 @@ tester.run('v-on-handler-style', rule, {
           column: 25,
           endLine: 2,
           endColumn: 44
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: '<template><button @click="(() => { a(); b() })" /></template>',
+      output: null,
+      options: ['inline'],
+      errors: [
+        {
+          message: 'Prefer inline handler over inline function in v-on.',
+          line: 1,
+          column: 28,
+          endLine: 1,
+          endColumn: 46
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: '<template><button @click="() => /* keep */ save()" /></template>',
+      output: null,
+      options: ['inline'],
+      errors: [
+        {
+          message: 'Prefer inline handler over inline function in v-on.',
+          line: 1,
+          column: 27,
+          endLine: 1,
+          endColumn: 50
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: '<template><button @click="() => { foo.bar }" /></template>',
+      output: null,
+      options: ['inline'],
+      errors: [
+        {
+          message: 'Prefer inline handler over inline function in v-on.',
+          line: 1,
+          column: 27,
+          endLine: 1,
+          endColumn: 44
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: '<template><button @click="() => { check(a &amp;&amp; b)\nsave() }" /></template>',
+      output: null,
+      options: ['inline'],
+      errors: [
+        {
+          message: 'Prefer inline handler over inline function in v-on.',
+          line: 1,
+          column: 27,
+          endLine: 2,
+          endColumn: 9
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: '<template><button @click="() => { foo?.bar }" /></template>',
+      output: null,
+      options: ['inline'],
+      errors: [
+        {
+          message: 'Prefer inline handler over inline function in v-on.',
+          line: 1,
+          column: 27,
+          endLine: 1,
+          endColumn: 45
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: '<template><button @click="() => { log($event) }" /></template>',
+      output: null,
+      options: ['inline'],
+      errors: [
+        {
+          message: 'Prefer inline handler over inline function in v-on.',
+          line: 1,
+          column: 27,
+          endLine: 1,
+          endColumn: 48
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: '<template><button @click="function () { log(arguments[0]) }" /></template>',
+      output: null,
+      options: ['inline'],
+      errors: [
+        {
+          message: 'Prefer inline handler over inline function in v-on.',
+          line: 1,
+          column: 27,
+          endLine: 1,
+          endColumn: 60
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: '<template><button @click="() => { foo()\nbar() }" /></template>',
+      output: null,
+      options: ['inline'],
+      errors: [
+        {
+          message: 'Prefer inline handler over inline function in v-on.',
+          line: 1,
+          column: 27,
+          endLine: 2,
+          endColumn: 8
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: '<template><button @click="() => { /* keep */ }" /></template>',
+      output: null,
+      options: ['inline'],
+      errors: [
+        {
+          message: 'Prefer inline handler over inline function in v-on.',
+          line: 1,
+          column: 27,
+          endLine: 1,
+          endColumn: 47
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: '<template><button @click="() => { return false }" /></template>',
+      output: null,
+      options: ['inline'],
+      errors: [
+        {
+          message: 'Prefer inline handler over inline function in v-on.',
+          line: 1,
+          column: 27,
+          endLine: 1,
+          endColumn: 49
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: '<template><button @click="function () { if (ok) save() }" /></template>',
+      output: null,
+      options: ['inline'],
+      errors: [
+        {
+          message: 'Prefer inline handler over inline function in v-on.',
+          line: 1,
+          column: 27,
+          endLine: 1,
+          endColumn: 57
         }
       ]
     },
