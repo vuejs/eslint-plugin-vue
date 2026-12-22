@@ -156,7 +156,7 @@ export default {
       const ifDir = getDirective(ifElement)
       const elseDir = getDirective(elseElement)
 
-      if (!ifDir || !elseDir || !ifDir.value) {
+      if (!elseDir || !ifDir?.value) {
         return
       }
 
