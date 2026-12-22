@@ -18,6 +18,29 @@ const tester = new RuleTester({
 tester.run('padding-lines-in-component-definition', rule, {
   valid: [
     {
+      filename: 'test.vue',
+      code: `
+        <script>
+        export default {
+          components: {
+            A/* ,
+            B */,
+            C
+          }
+        }
+        </script>
+      `
+    },
+    {
+      filename: 'test.vue',
+      code: '<script>\nexport default {\n  a: 1, // trailing\n\n  // leading\n  b: [1,\n    2]\n}\n</script>',
+      options: ['always']
+    },
+    {
+      filename: 'test.vue',
+      code: '<script>\nexport default {\n  name: "Foo",\n  // keep\n  // note\n  inheritAttrs: false\n}\n</script>'
+    },
+    {
       filename: 'Never.vue',
       code: `
         <script>
@@ -409,6 +432,53 @@ tester.run('padding-lines-in-component-definition', rule, {
     }
   ],
   invalid: [
+    {
+      filename: 'test.vue',
+      code: '<script>\nexport default {\n  a: 1, // eslint-disable-next-line no-undef\n  b: [missing,\n    2]\n}\n</script>',
+      output:
+        '<script>\nexport default {\n  a: 1,\n\n   // eslint-disable-next-line no-undef\n  b: [missing,\n    2]\n}\n</script>',
+      errors: [
+        {
+          message: 'Expected blank line before this definition.',
+          line: 3,
+          column: 9,
+          endLine: 3,
+          endColumn: 45
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: '<script>\nexport default {\n  a: 1, // trailing\n\n  // leading\n  b: 2\n}\n</script>',
+      output:
+        '<script>\nexport default {\n  a: 1, // trailing\n  // leading\n  b: 2\n}\n</script>',
+      options: ['never'],
+      errors: [
+        {
+          message: 'Unexpected blank line before this definition.',
+          line: 5,
+          column: 3,
+          endLine: 5,
+          endColumn: 13
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: '<script>\nexport default {\n  name: "Foo",\n\n  /* keep */\n  // note\n  inheritAttrs: false\n}\n</script>',
+      output:
+        '<script>\nexport default {\n  name: "Foo",\n  /* keep */\n  // note\n  inheritAttrs: false\n}\n</script>',
+      options: ['never'],
+      errors: [
+        {
+          message: 'Unexpected blank line before this definition.',
+          line: 5,
+          column: 3,
+          endLine: 5,
+          endColumn: 13
+        }
+      ]
+    },
     {
       filename: 'Always.vue',
       code: `

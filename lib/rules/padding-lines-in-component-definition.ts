@@ -4,7 +4,6 @@
  */
 import type { ComponentEmit, ComponentProp } from '../utils/index.ts'
 import utils from '../utils/index.ts'
-import { isCommentToken } from '@eslint-community/eslint-utils'
 
 const AvailablePaddingOptions = {
   Never: 'never',
@@ -17,10 +16,6 @@ const OptionKeys = {
   BetweenItems: 'betweenItems',
   WithinEach: 'withinEach',
   GroupSingleLineProperties: 'groupSingleLineProperties'
-}
-
-function isComma(node: Token) {
-  return node.type === 'Punctuator' && node.value === ','
 }
 
 type ValidComponentPropOrEmit = Exclude<
@@ -147,14 +142,28 @@ export default {
     const options = context.options[0] || AvailablePaddingOptions.Always
     const sourceCode = context.sourceCode
 
+    function getPaddingTokens(nextProperty: Property | SpreadElement) {
+      let previous = sourceCode.getTokenBefore(nextProperty)!
+      // Keep trailing comments with the previous property and leading comments together.
+      for (const comment of sourceCode.getCommentsBefore(nextProperty)) {
+        if (
+          comment.loc.start.line > previous.loc.end.line ||
+          // Keep the directive next to the line that it disables.
+          /^\s*eslint-disable-next-line(?:\s+|$)/u.test(comment.value)
+        ) {
+          return { previous, reportNode: comment }
+        }
+        previous = comment
+      }
+      return { previous, reportNode: nextProperty }
+    }
+
     function replaceLines(
-      currentProperty: Property | SpreadElement,
+      previous: Token,
       nextProperty: Property | SpreadElement | Token,
       fixer: RuleFixer
     ) {
-      const commaToken = sourceCode.getTokenAfter(currentProperty, isComma)
-
-      const start = (commaToken || currentProperty).range[1]
+      const start = previous.range[1]
       const end = nextProperty.range[0]
 
       const paddingText = sourceCode.text.slice(start, end)
@@ -164,19 +173,17 @@ export default {
     }
 
     function insertLines(
-      currentProperty: Property | SpreadElement,
+      previous: Token,
       nextProperty: Property | SpreadElement | Token,
       fixer: RuleFixer,
       betweenLinesRange: number
     ) {
-      const commaToken = sourceCode.getTokenAfter(currentProperty, isComma)
-
       const lineBeforeNextProperty =
         sourceCode.lines[nextProperty.loc.start.line - 1]
       const lastSpaces = /^\s*/.exec(lineBeforeNextProperty)![0]
 
       const newText = betweenLinesRange === 0 ? `\n\n${lastSpaces}` : '\n'
-      return fixer.insertTextAfter(commaToken || currentProperty, newText)
+      return fixer.insertTextAfter(previous, newText)
     }
 
     function verify(
@@ -193,14 +200,9 @@ export default {
         const nextProperty = properties[i + 1]
 
         if (nextProperty && option !== AvailablePaddingOptions.Ignore) {
-          const tokenBeforeNext = sourceCode.getTokenBefore(nextProperty, {
-            includeComments: true
-          })
-          const isCommentBefore = isCommentToken(tokenBeforeNext)
-          const reportNode = isCommentBefore ? tokenBeforeNext : nextProperty
-
+          const { previous, reportNode } = getPaddingTokens(nextProperty)
           const betweenLinesRange =
-            reportNode.loc.start.line - currentProperty.loc.end.line
+            reportNode.loc.start.line - previous.loc.end.line
 
           if (
             shouldGroupSingleLineProperties(
@@ -215,7 +217,7 @@ export default {
                 messageId: 'groupSingleLineProperties',
                 loc: reportNode.loc,
                 fix(fixer) {
-                  return replaceLines(currentProperty, reportNode, fixer)
+                  return replaceLines(previous, reportNode, fixer)
                 }
               })
             }
@@ -232,7 +234,7 @@ export default {
               loc: reportNode.loc,
               fix(fixer) {
                 return insertLines(
-                  currentProperty,
+                  previous,
                   reportNode,
                   fixer,
                   betweenLinesRange
@@ -248,7 +250,7 @@ export default {
               messageId: 'never',
               loc: reportNode.loc,
               fix(fixer) {
-                return replaceLines(currentProperty, reportNode, fixer)
+                return replaceLines(previous, reportNode, fixer)
               }
             })
           }
