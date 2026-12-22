@@ -3,39 +3,14 @@
  * issue https://github.com/vuejs/eslint-plugin-vue/issues/250
  */
 import utils from '../utils/index.ts'
+import vueExtraNativeTags from '../utils/vue-extra-native-tags.json' with { type: 'json' }
 import { getChecker, getExactConverter, pascalCase } from '../utils/casing.ts'
 import { toRegExpGroupMatcher, isRegExp } from '../utils/regexp.ts'
 
 const allowedCaseOptions = ['PascalCase', 'kebab-case']
 const defaultCase = 'PascalCase'
 
-// Vue also treats these tags as native (vuejs/core, packages/shared/src/domTagConfig.ts).
-const additionalNativeTags = new Set([
-  'param',
-  'color-profile',
-  'discard',
-  'hatch',
-  'hatchpath',
-  'mesh',
-  'meshgradient',
-  'meshpatch',
-  'meshrow',
-  'solidcolor',
-  'unknown',
-  'maligngroup',
-  'malignmark',
-  'mfraction',
-  'mglyph',
-  'mlabeledtr',
-  'mlongdiv',
-  'mscarries',
-  'mscarry',
-  'msgroup',
-  'msline',
-  'msrow',
-  'mstack',
-  'none'
-])
+const additionalNativeTags = new Set(vueExtraNativeTags)
 
 /**
  * Checks whether the given variable is the type-only import object.

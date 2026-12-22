@@ -34,6 +34,8 @@ We're more than happy to see potential contributions, so don't hesitate. If you 
 
 ## :fire: Working with rules
 
+Run `npm run update-resources` to refresh the HTML and SVG element lists and the additional native tags from Vue's [domTagConfig.ts](https://github.com/vuejs/core/blob/main/packages/shared/src/domTagConfig.ts).
+
 Before you start writing new rule, please read the [official ESLint guide](https://eslint.org/docs/developer-guide/working-with-rules).
 
 Next, in order to get an idea how does the AST of the code that you want to check looks like, use the [astexplorer.net].
