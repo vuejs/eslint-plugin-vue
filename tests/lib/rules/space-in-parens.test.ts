@@ -64,14 +64,14 @@ tester.run('space-in-parens', rule, {
       </template>`,
       errors: [
         {
-          messageId: 'rejectedOpeningSpace',
+          message: 'There should be no space after this paren.',
           line: 4,
           column: 23,
           endLine: 4,
           endColumn: 24
         },
         {
-          messageId: 'rejectedClosingSpace',
+          message: 'There should be no space before this paren.',
           line: 4,
           column: 27,
           endLine: 4,
@@ -95,14 +95,14 @@ tester.run('space-in-parens', rule, {
       options: ['always'],
       errors: [
         {
-          messageId: 'missingOpeningSpace',
+          message: 'There must be a space after this paren.',
           line: 4,
           column: 22,
           endLine: 4,
           endColumn: 23
         },
         {
-          messageId: 'missingClosingSpace',
+          message: 'There must be a space before this paren.',
           line: 4,
           column: 26,
           endLine: 4,
@@ -125,14 +125,14 @@ tester.run('space-in-parens', rule, {
       </template>`,
       errors: [
         {
-          messageId: 'rejectedOpeningSpace',
+          message: 'There should be no space after this paren.',
           line: 4,
           column: 20,
           endLine: 4,
           endColumn: 21
         },
         {
-          messageId: 'rejectedClosingSpace',
+          message: 'There should be no space before this paren.',
           line: 4,
           column: 26,
           endLine: 4,
@@ -156,14 +156,14 @@ tester.run('space-in-parens', rule, {
       options: ['always'],
       errors: [
         {
-          messageId: 'missingOpeningSpace',
+          message: 'There must be a space after this paren.',
           line: 4,
           column: 19,
           endLine: 4,
           endColumn: 20
         },
         {
-          messageId: 'missingClosingSpace',
+          message: 'There must be a space before this paren.',
           line: 4,
           column: 25,
           endLine: 4,
@@ -186,14 +186,14 @@ tester.run('space-in-parens', rule, {
       </template>`,
       errors: [
         {
-          messageId: 'rejectedOpeningSpace',
+          message: 'There should be no space after this paren.',
           line: 4,
           column: 22,
           endLine: 4,
           endColumn: 23
         },
         {
-          messageId: 'rejectedClosingSpace',
+          message: 'There should be no space before this paren.',
           line: 4,
           column: 28,
           endLine: 4,
@@ -217,14 +217,14 @@ tester.run('space-in-parens', rule, {
       options: ['always'],
       errors: [
         {
-          messageId: 'missingOpeningSpace',
+          message: 'There must be a space after this paren.',
           line: 4,
           column: 21,
           endLine: 4,
           endColumn: 22
         },
         {
-          messageId: 'missingClosingSpace',
+          message: 'There must be a space before this paren.',
           line: 4,
           column: 27,
           endLine: 4,
@@ -249,14 +249,14 @@ tester.run('space-in-parens', rule, {
       </style>`,
       errors: [
         {
-          messageId: 'rejectedOpeningSpace',
+          message: 'There should be no space after this paren.',
           line: 4,
           column: 28,
           endLine: 4,
           endColumn: 29
         },
         {
-          messageId: 'rejectedClosingSpace',
+          message: 'There should be no space before this paren.',
           line: 4,
           column: 32,
           endLine: 4,

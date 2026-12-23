@@ -98,14 +98,15 @@ tester.run('no-content-outside-block', rule as RuleModule, {
       `,
       errors: [
         {
-          messageId: 'unexpectedContent',
+          message:
+            'Unexpected content outside of the top-level blocks. It is dropped by the compiler.',
           line: 6,
           column: 9,
           endLine: 6,
           endColumn: 24,
           suggestions: [
             {
-              messageId: 'removeContent',
+              desc: 'Remove the content outside of the top-level blocks.',
               output: `
         <template>
           <div>666</div>
@@ -134,14 +135,15 @@ tester.run('no-content-outside-block', rule as RuleModule, {
       `,
       errors: [
         {
-          messageId: 'unexpectedContent',
+          message:
+            'Unexpected content outside of the top-level blocks. It is dropped by the compiler.',
           line: 2,
           column: 9,
           endLine: 2,
           endColumn: 20,
           suggestions: [
             {
-              messageId: 'removeContent',
+              desc: 'Remove the content outside of the top-level blocks.',
               output: `
         
 
@@ -166,14 +168,15 @@ tester.run('no-content-outside-block', rule as RuleModule, {
       `,
       errors: [
         {
-          messageId: 'unexpectedContent',
+          message:
+            'Unexpected content outside of the top-level blocks. It is dropped by the compiler.',
           line: 6,
           column: 9,
           endLine: 6,
           endColumn: 22,
           suggestions: [
             {
-              messageId: 'removeContent',
+              desc: 'Remove the content outside of the top-level blocks.',
               output: `
         <template>
           <div>666</div>
@@ -206,14 +209,15 @@ tester.run('no-content-outside-block', rule as RuleModule, {
       `,
       errors: [
         {
-          messageId: 'unexpectedContent',
+          message:
+            'Unexpected content outside of the top-level blocks. It is dropped by the compiler.',
           line: 2,
           column: 9,
           endLine: 2,
           endColumn: 15,
           suggestions: [
             {
-              messageId: 'removeContent',
+              desc: 'Remove the content outside of the top-level blocks.',
               output: `
         
 
@@ -233,14 +237,15 @@ tester.run('no-content-outside-block', rule as RuleModule, {
           ]
         },
         {
-          messageId: 'unexpectedContent',
+          message:
+            'Unexpected content outside of the top-level blocks. It is dropped by the compiler.',
           line: 8,
           column: 9,
           endLine: 8,
           endColumn: 15,
           suggestions: [
             {
-              messageId: 'removeContent',
+              desc: 'Remove the content outside of the top-level blocks.',
               output: `
         before
 
@@ -260,14 +265,15 @@ tester.run('no-content-outside-block', rule as RuleModule, {
           ]
         },
         {
-          messageId: 'unexpectedContent',
+          message:
+            'Unexpected content outside of the top-level blocks. It is dropped by the compiler.',
           line: 14,
           column: 9,
           endLine: 14,
           endColumn: 14,
           suggestions: [
             {
-              messageId: 'removeContent',
+              desc: 'Remove the content outside of the top-level blocks.',
               output: `
         before
 
@@ -305,14 +311,15 @@ tester.run('no-content-outside-block', rule as RuleModule, {
       `,
       errors: [
         {
-          messageId: 'unexpectedContent',
+          message:
+            'Unexpected content outside of the top-level blocks. It is dropped by the compiler.',
           line: 6,
           column: 9,
           endLine: 7,
           endColumn: 24,
           suggestions: [
             {
-              messageId: 'removeContent',
+              desc: 'Remove the content outside of the top-level blocks.',
               output: `
         <template>
           <div>666</div>
@@ -335,14 +342,15 @@ tester.run('no-content-outside-block', rule as RuleModule, {
       code: 'hello',
       errors: [
         {
-          messageId: 'unexpectedContent',
+          message:
+            'Unexpected content outside of the top-level blocks. It is dropped by the compiler.',
           line: 1,
           column: 1,
           endLine: 1,
           endColumn: 6,
           suggestions: [
             {
-              messageId: 'removeContent',
+              desc: 'Remove the content outside of the top-level blocks.',
               output: ''
             }
           ]
@@ -365,14 +373,15 @@ tester.run('no-content-outside-block', rule as RuleModule, {
       `,
       errors: [
         {
-          messageId: 'unexpectedContent',
+          message:
+            'Unexpected content outside of the top-level blocks. It is dropped by the compiler.',
           line: 6,
           column: 9,
           endLine: 6,
           endColumn: 14,
           suggestions: [
             {
-              messageId: 'removeContent',
+              desc: 'Remove the content outside of the top-level blocks.',
               output: `
         <docs>
           Some documentation.
@@ -407,14 +416,15 @@ tester.run('no-content-outside-block', rule as RuleModule, {
       `,
       errors: [
         {
-          messageId: 'unexpectedContent',
+          message:
+            'Unexpected content outside of the top-level blocks. It is dropped by the compiler.',
           line: 6,
           column: 9,
           endLine: 6,
           endColumn: 12,
           suggestions: [
             {
-              messageId: 'removeContent',
+              desc: 'Remove the content outside of the top-level blocks.',
               output: `
         <template>
           <div>666</div>
@@ -432,14 +442,15 @@ tester.run('no-content-outside-block', rule as RuleModule, {
           ]
         },
         {
-          messageId: 'unexpectedContent',
+          message:
+            'Unexpected content outside of the top-level blocks. It is dropped by the compiler.',
           line: 8,
           column: 9,
           endLine: 8,
           endColumn: 12,
           suggestions: [
             {
-              messageId: 'removeContent',
+              desc: 'Remove the content outside of the top-level blocks.',
               output: `
         <template>
           <div>666</div>

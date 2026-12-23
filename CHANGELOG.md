@@ -1,5 +1,90 @@
 # eslint-plugin-vue
 
+## 10.14.0
+
+### Added rules
+
+- Added new [`vue/no-dollar-el`](https://eslint.vuejs.org/rules/no-dollar-el.html) rule ([#3175](https://github.com/vuejs/eslint-plugin-vue/pull/3175))
+
+### Dependency changes
+
+- Added an `exports` map to `package.json`. It adds the `eslint-plugin-vue/types` entry with the generated lint rule types (also resolved with `moduleResolution: node`), while deep imports of files in `dist` keep working with or without the `.js` extension, including directories like `eslint-plugin-vue/dist/utils`. ⚠️ Paths outside `dist` can no longer be imported. ([#3252](https://github.com/vuejs/eslint-plugin-vue/pull/3252))
+- Fixed `eslint-plugin-vue/dist/utils/index.js` so that its utils (e.g. `defineTemplateBodyVisitor`) can be used without `.default` again, as with `eslint-plugin-vue/lib/utils/index.js` before v10.7.0 ([#3250](https://github.com/vuejs/eslint-plugin-vue/pull/3250))
+- Added an ES module entry point, so `import pluginVue from 'eslint-plugin-vue'` now loads an ES module, while `require('eslint-plugin-vue')` keeps returning the plugin object as before; both share the same plugin instance ([#3295](https://github.com/vuejs/eslint-plugin-vue/pull/3295))
+- Updated the [`vue-eslint-parser`](https://github.com/vuejs/vue-eslint-parser) peer dependency from `^10.4.2` to `^10.5.1`, see [vue-eslint-parser release notes](https://github.com/vuejs/vue-eslint-parser/releases) ([#3293](https://github.com/vuejs/eslint-plugin-vue/pull/3293))
+
+### Improved TSX support
+
+- Fixed [`vue/require-explicit-slots`](https://eslint.vuejs.org/rules/require-explicit-slots.html) not reporting in `<script lang="tsx">` blocks ([#3325](https://github.com/vuejs/eslint-plugin-vue/pull/3325))
+- Fixed [`vue/require-typed-object-prop`](https://eslint.vuejs.org/rules/require-typed-object-prop.html) not reporting in `<script lang="tsx">` blocks and in `.tsx` files ([#3316](https://github.com/vuejs/eslint-plugin-vue/pull/3316))
+- Fixed [`vue/require-typed-ref`](https://eslint.vuejs.org/rules/require-typed-ref.html) not reporting in `<script lang="tsx">` blocks and in `.tsx` files ([#3323](https://github.com/vuejs/eslint-plugin-vue/pull/3323))
+
+### HTML case sensitivity fixes
+
+- Fixed [`vue/html-button-has-type`](https://eslint.vuejs.org/rules/html-button-has-type.html) to accept `type` values case-insensitively (e.g. `type="Submit"`) ([#3312](https://github.com/vuejs/eslint-plugin-vue/pull/3312))
+- Fixed [`vue/no-shadow-native-events`](https://eslint.vuejs.org/rules/no-shadow-native-events.html) to no longer report camelCase emit names like `dragStart` that don't collide with native events ([#3305](https://github.com/vuejs/eslint-plugin-vue/pull/3305))
+- Fixed [`vue/no-template-target-blank`](https://eslint.vuejs.org/rules/no-template-target-blank.html) to detect `target="_blank"` case-insensitively (e.g. `target="_BLANK"`) ([#3311](https://github.com/vuejs/eslint-plugin-vue/pull/3311))
+
+### Other rule fixes
+
+- Fixed [`vue/attribute-hyphenation`](https://eslint.vuejs.org/rules/attribute-hyphenation.html) to ignore bindings with the `.prop` or `.attr` modifier, whose names Vue 3 uses as is ([#3303](https://github.com/vuejs/eslint-plugin-vue/pull/3303))
+- Fixed [`vue/block-tag-newline`](https://eslint.vuejs.org/rules/block-tag-newline.html) reporting the wrong message for line breaks before closing tags ([#3324](https://github.com/vuejs/eslint-plugin-vue/pull/3324))
+- Fixed [`vue/html-self-closing`](https://eslint.vuejs.org/rules/html-self-closing.html) removing non-breaking spaces from element and slot content when autofixing ([#3320](https://github.com/vuejs/eslint-plugin-vue/pull/3320))
+- Fixed [`vue/prefer-true-attribute-shorthand`](https://eslint.vuejs.org/rules/prefer-true-attribute-shorthand.html) to avoid suggesting shorthand that drops binding modifiers ([#3322](https://github.com/vuejs/eslint-plugin-vue/pull/3322))
+- Fixed [`vue/no-child-content`](https://eslint.vuejs.org/rules/no-child-content.html) crashing with "Fix objects must not be overlapped in a report" when a child element contains an HTML comment ([#3306](https://github.com/vuejs/eslint-plugin-vue/pull/3306))
+- Fixed [`vue/no-template-shadow`](https://eslint.vuejs.org/rules/no-template-shadow.html) to no longer report variables that shadow type-only declarations in `<script setup>` ([#3314](https://github.com/vuejs/eslint-plugin-vue/pull/3314))
+- Fixed [`vue/no-unused-refs`](https://eslint.vuejs.org/rules/no-unused-refs.html) false positives when refs are accessed via nested destructuring (e.g. `const { $refs: { foo } } = this`) ([#3313](https://github.com/vuejs/eslint-plugin-vue/pull/3313))
+- Fixed [`vue/no-unused-refs`](https://eslint.vuejs.org/rules/no-unused-refs.html) to recognize `useTemplateRef` imported from `vue` under an alias or through a namespace import ([#3296](https://github.com/vuejs/eslint-plugin-vue/pull/3296))
+- Fixed [`vue/no-useless-v-bind`](https://eslint.vuejs.org/rules/no-useless-v-bind.html) to preserve dynamic arguments when the bound value is a string literal ([#3321](https://github.com/vuejs/eslint-plugin-vue/pull/3321))
+- Fixed [`vue/v-on-handler-style`](https://eslint.vuejs.org/rules/v-on-handler-style.html) to no longer report async inline functions when inline handlers are preferred, as their autofix produced invalid code with `await` ([#3317](https://github.com/vuejs/eslint-plugin-vue/pull/3317))
+- Fixed [`vue/valid-next-tick`](https://eslint.vuejs.org/rules/valid-next-tick.html) false positives and broken autofixes on properties, object keys and class members named like the `nextTick` imported from `vue` ([#3304](https://github.com/vuejs/eslint-plugin-vue/pull/3304))
+
+## 10.13.0
+
+### New rules
+
+- Added new [`vue/no-deprecated-html-elements`](https://eslint.vuejs.org/rules/no-deprecated-html-elements.html) rule ([#3215](https://github.com/vuejs/eslint-plugin-vue/pull/3215))
+
+### New rule options
+
+- Added `ignoreConflictingNames` option to [`vue/match-component-import-name`](https://eslint.vuejs.org/rules/match-component-import-name.html) ([#3218](https://github.com/vuejs/eslint-plugin-vue/pull/3218))
+- Added `ignoreComments` option to [`vue/multiline-html-element-content-newline`](https://eslint.vuejs.org/rules/multiline-html-element-content-newline.html) and [`vue/singleline-html-element-content-newline`](https://eslint.vuejs.org/rules/singleline-html-element-content-newline.html) ([#3228](https://github.com/vuejs/eslint-plugin-vue/pull/3228))
+- Added `betweenConditionalTags` option to [`vue/padding-line-between-tags`](https://eslint.vuejs.org/rules/padding-line-between-tags.html) ([#3256](https://github.com/vuejs/eslint-plugin-vue/pull/3256))
+- Added `checkScriptSetup` option to [`vue/require-name-property`](https://eslint.vuejs.org/rules/require-name-property.html) to also require a `name` in `<script setup>` components ([#3149](https://github.com/vuejs/eslint-plugin-vue/pull/3149))
+- Added `["inline", "inline-function"]` option to [`vue/v-on-handler-style`](https://eslint.vuejs.org/rules/v-on-handler-style.html) ([#3234](https://github.com/vuejs/eslint-plugin-vue/pull/3234))
+
+### Other rule changes/fixes (may result in more lint warnings)
+
+- Fixed [`vue/comment-directive`](https://eslint.vuejs.org/rules/comment-directive.html) so that `<!-- eslint-enable -->` re-enables rules disabled by `<!-- eslint-disable rule -->`, and `<!-- eslint-enable rule -->` re-enables that rule after `<!-- eslint-disable -->`, as ESLint does ([#3231](https://github.com/vuejs/eslint-plugin-vue/pull/3231))
+- Extended [`vue/define-props-declaration`](https://eslint.vuejs.org/rules/define-props-declaration.html) to enforce the declaration style of `defineModel` ([#3281](https://github.com/vuejs/eslint-plugin-vue/pull/3281))
+- Changed [`vue/no-boolean-default`](https://eslint.vuejs.org/rules/no-boolean-default.html) and [`vue/require-default-prop`](https://eslint.vuejs.org/rules/require-default-prop.html) to match Vue's [Boolean Casting](https://vuejs.org/guide/components/props.html#boolean-casting) behavior (treat multi-type props that include `Boolean` as boolean props) ([#3214](https://github.com/vuejs/eslint-plugin-vue/pull/3214))
+- Fixed [`vue/no-template-shadow`](https://eslint.vuejs.org/rules/no-template-shadow.html) false negatives for template variables that shadow `inject` properties ([#3267](https://github.com/vuejs/eslint-plugin-vue/pull/3267))
+- Fixed [`vue/no-ref-as-operand`](https://eslint.vuejs.org/rules/no-ref-as-operand.html) false negatives for refs on the right side of a logical expression whose result is used as an operand, e.g. `if (a && ref)` ([#3148](https://github.com/vuejs/eslint-plugin-vue/pull/3148))
+- Fixed [`vue/no-unused-components`](https://eslint.vuejs.org/rules/no-unused-components.html) to match registered names the same way Vue resolves components, so e.g. a `myComponent` registration used only as `<MyComponent>` (which Vue cannot resolve) is now reported ([#3248](https://github.com/vuejs/eslint-plugin-vue/pull/3248))
+- Added support for static template literals in [`vue/component-options-name-casing`](https://eslint.vuejs.org/rules/component-options-name-casing.html), [`vue/multi-word-component-names`](https://eslint.vuejs.org/rules/multi-word-component-names.html), [`vue/no-bare-strings-in-template`](https://eslint.vuejs.org/rules/no-bare-strings-in-template.html), [`vue/no-dupe-keys`](https://eslint.vuejs.org/rules/no-dupe-keys.html), [`vue/no-duplicate-class-names`](https://eslint.vuejs.org/rules/no-duplicate-class-names.html), [`vue/no-restricted-component-names`](https://eslint.vuejs.org/rules/no-restricted-component-names.html), [`vue/no-undef-components`](https://eslint.vuejs.org/rules/no-undef-components.html), and [`vue/no-unused-components`](https://eslint.vuejs.org/rules/no-unused-components.html). ([#3226](https://github.com/vuejs/eslint-plugin-vue/pull/3226))
+
+### Other changes
+
+- Improved grammar and wording in some rule messages ([#3258](https://github.com/vuejs/eslint-plugin-vue/pull/3258))
+- Updated the [`vue-eslint-parser`](https://github.com/vuejs/vue-eslint-parser) peer dependency from `^10.3.0` to `^10.4.2`, see [vue-eslint-parser release notes](https://github.com/vuejs/vue-eslint-parser/releases) ([#3249](https://github.com/vuejs/eslint-plugin-vue/pull/3249))
+- Added support for [ESLint Stylistic](https://eslint.style/) v6, see [its release notes](https://github.com/eslint-stylistic/eslint-stylistic/releases/tag/v6.0.0). Since ESLint Stylistic v6 changed the default option of `dot-location` to `"property"`, [`vue/dot-location`](https://eslint.vuejs.org/rules/dot-location.html) also defaults to `"property"` when ESLint Stylistic v6 is installed. ([#3264](https://github.com/vuejs/eslint-plugin-vue/pull/3264))
+
+## 10.12.1
+
+### Patch Changes
+
+- Changed [`vue/html-self-closing`](https://eslint.vuejs.org/rules/html-self-closing.html) autofix to always add a space before `/>`, which also stops it from breaking elements whose last attribute has an unquoted value ([#3159](https://github.com/vuejs/eslint-plugin-vue/pull/3159))
+- Changed [`vue/v-on-handler-style`](https://eslint.vuejs.org/rules/v-on-handler-style.html) to suggest instead of autofix when it can't tell how many parameters the handler takes ([#3227](https://github.com/vuejs/eslint-plugin-vue/pull/3227))
+- Fixed [`vue/component-name-in-template-casing`](https://eslint.vuejs.org/rules/component-name-in-template-casing.html) to check and autofix only the part before the dot of namespaced components such as `<Form.Input>` ([#3207](https://github.com/vuejs/eslint-plugin-vue/pull/3207))
+- Fixed [`vue/no-deprecated-slot-attribute`](https://eslint.vuejs.org/rules/no-deprecated-slot-attribute.html) to apply the `ignore` and `ignoreParents` options to `v-bind:slot` ([#3211](https://github.com/vuejs/eslint-plugin-vue/pull/3211))
+- Fixed [`vue/no-undef-components`](https://eslint.vuejs.org/rules/no-undef-components.html) reporting a `<script setup>` component that references itself by the name set with `defineOptions({ name })` ([#3206](https://github.com/vuejs/eslint-plugin-vue/pull/3206))
+- Fixed [`vue/no-undef-properties`](https://eslint.vuejs.org/rules/no-undef-properties.html) false positives for properties from Vuex/Pinia `map*` helpers that are used before the helper call (e.g. in `watch` or `created`) ([#3217](https://github.com/vuejs/eslint-plugin-vue/pull/3217))
+- Fixed [`vue/no-unused-properties`](https://eslint.vuejs.org/rules/no-unused-properties.html) false positives when the props object is passed to a function that is imported or otherwise not declared in the same file ([#3223](https://github.com/vuejs/eslint-plugin-vue/pull/3223))
+- Fixed [`vue/no-useless-mustaches`](https://eslint.vuejs.org/rules/no-useless-mustaches.html) autofix changing the rendered text when the result would start a new mustache interpolation (`{{ '{{' }}`) or join the surrounding text into a different character reference (`{{ '&' }}copy;`) ([#3193](https://github.com/vuejs/eslint-plugin-vue/pull/3193))
+- Fixed [`vue/prefer-separate-static-class`](https://eslint.vuejs.org/rules/prefer-separate-static-class.html) to ignore `:class` bindings with the `.attr` or `.prop` modifier ([#3219](https://github.com/vuejs/eslint-plugin-vue/pull/3219))
+- Fixed [`vue/require-explicit-emits`](https://eslint.vuejs.org/rules/require-explicit-emits.html) rule false positives for `update:<model>` events declared by `defineModel()` ([#3232](https://github.com/vuejs/eslint-plugin-vue/pull/3232))
+- Fixed [`vue/require-explicit-slots`](https://eslint.vuejs.org/rules/require-explicit-slots.html) crashing when the `slots` option uses a type assertion other than `SlotsType<...>`, such as `slots: {} as any` ([#3195](https://github.com/vuejs/eslint-plugin-vue/pull/3195))
+
 ## 10.12.0
 
 ### New rules

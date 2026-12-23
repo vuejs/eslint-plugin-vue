@@ -4,6 +4,7 @@ import {
   getComponentPropsFromOptions,
   getComputedProperties,
   getMemberChaining,
+  getRegisteredComponentNameCandidates,
   getRegisteredComponents,
   getStaticPropertyName,
   getStringLiteralValue
@@ -465,6 +466,42 @@ describe('editdistance', () => {
     assert.equal(editDistance('computed', 'computd'), 1)
   })
 })
+
+describe('getRegisteredComponentNameCandidates', () => {
+  it('should return the names Vue looks up, in order', () => {
+    assert.deepStrictEqual(getRegisteredComponentNameCandidates('my-comp'), [
+      'my-comp',
+      'myComp',
+      'MyComp'
+    ])
+    assert.deepStrictEqual(
+      getRegisteredComponentNameCandidates('my-comp-item'),
+      ['my-comp-item', 'myCompItem', 'MyCompItem']
+    )
+    assert.deepStrictEqual(getRegisteredComponentNameCandidates('myComp'), [
+      'myComp',
+      'myComp',
+      'MyComp'
+    ])
+  })
+
+  it('should not lowercase the first letter', () => {
+    assert.deepStrictEqual(getRegisteredComponentNameCandidates('MyComp'), [
+      'MyComp',
+      'MyComp',
+      'MyComp'
+    ])
+  })
+
+  it('should keep `_`', () => {
+    assert.deepStrictEqual(getRegisteredComponentNameCandidates('my_comp'), [
+      'my_comp',
+      'my_comp',
+      'My_comp'
+    ])
+  })
+})
+
 function nodeToJson(nodes: ESNode[], ignores: string[] = []) {
   return JSON.stringify(nodes, replacer, 2)
   function replacer(key: string, value: unknown) {
