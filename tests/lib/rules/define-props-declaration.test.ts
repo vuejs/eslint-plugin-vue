@@ -856,14 +856,14 @@ tester.run('define-props-declaration', rule, {
       },
       errors: [
         {
-          messageId: 'hasArg',
+          message: 'Use type-based declaration instead of runtime declaration.',
           line: 3,
           column: 21,
           endLine: 3,
           endColumn: 74
         },
         {
-          messageId: 'hasArg',
+          message: 'Use type-based declaration instead of runtime declaration.',
           line: 4,
           column: 21,
           endLine: 4,
