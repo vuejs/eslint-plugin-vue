@@ -366,21 +366,24 @@ tester.run('next-tick-style', rule, {
       }</script>`,
       errors: [
         {
-          messageId: 'usePromise',
+          message:
+            'Use the Promise returned by `nextTick` instead of passing a callback function.',
           line: 5,
           column: 16,
           endLine: 5,
           endColumn: 25
         },
         {
-          messageId: 'usePromise',
+          message:
+            'Use the Promise returned by `nextTick` instead of passing a callback function.',
           line: 12,
           column: 17,
           endLine: 12,
           endColumn: 25
         },
         {
-          messageId: 'usePromise',
+          message:
+            'Use the Promise returned by `nextTick` instead of passing a callback function.',
           line: 15,
           column: 13,
           endLine: 15,
@@ -431,21 +434,24 @@ tester.run('next-tick-style', rule, {
       </script>`,
       errors: [
         {
-          messageId: 'usePromise',
+          message:
+            'Use the Promise returned by `nextTick` instead of passing a callback function.',
           line: 7,
           column: 13,
           endLine: 7,
           endColumn: 21
         },
         {
-          messageId: 'usePromise',
+          message:
+            'Use the Promise returned by `nextTick` instead of passing a callback function.',
           line: 15,
           column: 13,
           endLine: 15,
           endColumn: 21
         },
         {
-          messageId: 'usePromise',
+          message:
+            'Use the Promise returned by `nextTick` instead of passing a callback function.',
           line: 17,
           column: 11,
           endLine: 17,
@@ -465,14 +471,15 @@ tester.run('next-tick-style', rule, {
       output: null,
       errors: [
         {
-          messageId: 'usePromise',
+          message:
+            'Use the Promise returned by `nextTick` instead of passing a callback function.',
           line: 4,
           column: 11,
           endLine: 4,
           endColumn: 13,
           suggestions: [
             {
-              messageId: 'useAwait',
+              desc: 'Use `await nextTick()`.',
               output: `<script>import { nextTick as nt } from 'vue';
       export default {
         async mounted() {
@@ -482,7 +489,7 @@ tester.run('next-tick-style', rule, {
       }</script>`
             },
             {
-              messageId: 'useThen',
+              desc: 'Use `nextTick().then()`.',
               output: `<script>import { nextTick as nt } from 'vue';
       export default {
         async mounted() {
@@ -515,7 +522,8 @@ tester.run('next-tick-style', rule, {
       }</script>`,
       errors: [
         {
-          messageId: 'usePromise',
+          message:
+            'Use the Promise returned by `nextTick` instead of passing a callback function.',
           line: 5,
           column: 13,
           endLine: 5,
@@ -584,21 +592,24 @@ tester.run('next-tick-style', rule, {
       }</script>`,
       errors: [
         {
-          messageId: 'usePromise',
+          message:
+            'Use the Promise returned by `nextTick` instead of passing a callback function.',
           line: 8,
           column: 15,
           endLine: 8,
           endColumn: 17
         },
         {
-          messageId: 'usePromise',
+          message:
+            'Use the Promise returned by `nextTick` instead of passing a callback function.',
           line: 18,
           column: 15,
           endLine: 18,
           endColumn: 17
         },
         {
-          messageId: 'usePromise',
+          message:
+            'Use the Promise returned by `nextTick` instead of passing a callback function.',
           line: 24,
           column: 17,
           endLine: 24,
@@ -620,14 +631,15 @@ tester.run('next-tick-style', rule, {
       output: null,
       errors: [
         {
-          messageId: 'usePromise',
+          message:
+            'Use the Promise returned by `nextTick` instead of passing a callback function.',
           line: 5,
           column: 13,
           endLine: 5,
           endColumn: 15,
           suggestions: [
             {
-              messageId: 'useAwait',
+              desc: 'Use `await nextTick()`.',
               output: `<script>import { nextTick as nt } from 'vue';
       export default {
         async mounted() {
@@ -639,7 +651,7 @@ tester.run('next-tick-style', rule, {
       }</script>`
             },
             {
-              messageId: 'useThen',
+              desc: 'Use `nextTick().then()`.',
               output: `<script>import { nextTick as nt } from 'vue';
       export default {
         async mounted() {
@@ -667,14 +679,15 @@ tester.run('next-tick-style', rule, {
       output: null,
       errors: [
         {
-          messageId: 'usePromise',
+          message:
+            'Use the Promise returned by `nextTick` instead of passing a callback function.',
           line: 5,
           column: 13,
           endLine: 5,
           endColumn: 15,
           suggestions: [
             {
-              messageId: 'useAwait',
+              desc: 'Use `await nextTick()`.',
               output: `<script>import { nextTick as nt } from 'vue';
       export default {
         async mounted() {
@@ -685,7 +698,7 @@ tester.run('next-tick-style', rule, {
       }</script>`
             },
             {
-              messageId: 'useThen',
+              desc: 'Use `nextTick().then()`.',
               output: `<script>import { nextTick as nt } from 'vue';
       export default {
         async mounted() {
@@ -714,14 +727,15 @@ tester.run('next-tick-style', rule, {
       output: null,
       errors: [
         {
-          messageId: 'usePromise',
+          message:
+            'Use the Promise returned by `nextTick` instead of passing a callback function.',
           line: 5,
           column: 13,
           endLine: 5,
           endColumn: 15,
           suggestions: [
             {
-              messageId: 'useAwait',
+              desc: 'Use `await nextTick()`.',
               output: `<script>import { nextTick as nt } from 'vue';
       export default {
         async mounted() {
@@ -734,7 +748,7 @@ tester.run('next-tick-style', rule, {
       }</script>`
             },
             {
-              messageId: 'useThen',
+              desc: 'Use `nextTick().then()`.',
               output: `<script>import { nextTick as nt } from 'vue';
       export default {
         async mounted() {
@@ -765,14 +779,15 @@ tester.run('next-tick-style', rule, {
       output: null,
       errors: [
         {
-          messageId: 'usePromise',
+          message:
+            'Use the Promise returned by `nextTick` instead of passing a callback function.',
           line: 5,
           column: 13,
           endLine: 5,
           endColumn: 15,
           suggestions: [
             {
-              messageId: 'useAwait',
+              desc: 'Use `await nextTick()`.',
               output: `<script>import { nextTick as nt } from 'vue';
       export default {
         async mounted() {
@@ -785,7 +800,7 @@ tester.run('next-tick-style', rule, {
       }</script>`
             },
             {
-              messageId: 'useThen',
+              desc: 'Use `nextTick().then()`.',
               output: `<script>import { nextTick as nt } from 'vue';
       export default {
         async mounted() {
@@ -815,14 +830,15 @@ tester.run('next-tick-style', rule, {
       output: null,
       errors: [
         {
-          messageId: 'usePromise',
+          message:
+            'Use the Promise returned by `nextTick` instead of passing a callback function.',
           line: 6,
           column: 15,
           endLine: 6,
           endColumn: 17,
           suggestions: [
             {
-              messageId: 'useThen',
+              desc: 'Use `nextTick().then()`.',
               output: `<script>import { nextTick as nt } from 'vue';
       export default {
         async mounted() {
@@ -886,14 +902,15 @@ tester.run('next-tick-style', rule, {
       languageOptions: { ecmaVersion: 2020 as const },
       errors: [
         {
-          messageId: 'usePromise',
+          message:
+            'Use the Promise returned by `nextTick` instead of passing a callback function.',
           line: 3,
           column: 27 + code.search(/\bnt\b|\$?nextTick/u),
           endLine: 3,
           endColumn: 27 + code.search(/(?<=\bnt|nextTick)\b/u),
           suggestions: [
             {
-              messageId: 'useThen',
+              desc: 'Use `nextTick().then()`.',
               output: `<script>import { nextTick as nt } from 'vue';
       export default {
         async mounted() { ${output} }
@@ -926,28 +943,32 @@ tester.run('next-tick-style', rule, {
       languageOptions: { ecmaVersion: 2022 },
       errors: [
         {
-          messageId: 'usePromise',
+          message:
+            'Use the Promise returned by `nextTick` instead of passing a callback function.',
           line: 4,
           column: 20,
           endLine: 4,
           endColumn: 22
         },
         {
-          messageId: 'usePromise',
+          message:
+            'Use the Promise returned by `nextTick` instead of passing a callback function.',
           line: 5,
           column: 42,
           endLine: 5,
           endColumn: 44
         },
         {
-          messageId: 'usePromise',
+          message:
+            'Use the Promise returned by `nextTick` instead of passing a callback function.',
           line: 6,
           column: 42,
           endLine: 6,
           endColumn: 44
         },
         {
-          messageId: 'usePromise',
+          message:
+            'Use the Promise returned by `nextTick` instead of passing a callback function.',
           line: 7,
           column: 17,
           endLine: 7,
@@ -982,7 +1003,8 @@ tester.run('next-tick-style', rule, {
       }</script>`,
       errors: [
         {
-          messageId: 'usePromise',
+          message:
+            'Use the Promise returned by `nextTick` instead of passing a callback function.',
           line: 4,
           column: 11,
           endLine: 4,
@@ -1018,7 +1040,8 @@ tester.run('next-tick-style', rule, {
       }</script>`,
       errors: [
         {
-          messageId: 'usePromise',
+          message:
+            'Use the Promise returned by `nextTick` instead of passing a callback function.',
           line: 3,
           column: 27,
           endLine: 3,
@@ -1046,7 +1069,8 @@ tester.run('next-tick-style', rule, {
         languageOptions: { ecmaVersion: 2020 as const },
         errors: [
           {
-            messageId: 'usePromise',
+            message:
+              'Use the Promise returned by `nextTick` instead of passing a callback function.',
             line: 3,
             column: 14 + method.length + code.search(/\bnt\b|\$?nextTick/u),
             endLine: 3,
@@ -1071,14 +1095,15 @@ tester.run('next-tick-style', rule, {
       languageOptions: { sourceType: 'script' as const },
       errors: [
         {
-          messageId: 'usePromise',
+          message:
+            'Use the Promise returned by `nextTick` instead of passing a callback function.',
           line: 1,
           column: 29 + code.indexOf('nextTick'),
           endLine: 1,
           endColumn: 37 + code.indexOf('nextTick'),
           suggestions: [
             {
-              messageId: 'useThen',
+              desc: 'Use `nextTick().then()`.',
               output: `new Vue({ async mounted() { ${code.replace('nextTick', 'nextTick().then')} } })`
             }
           ]
@@ -1103,7 +1128,8 @@ tester.run('next-tick-style', rule, {
       languageOptions: { sourceType: 'script' },
       errors: [
         {
-          messageId: 'usePromise',
+          message:
+            'Use the Promise returned by `nextTick` instead of passing a callback function.',
           line: 4,
           column: 15,
           endLine: 4,
@@ -1121,14 +1147,15 @@ tester.run('next-tick-style', rule, {
       },
       errors: [
         {
-          messageId: 'usePromise',
+          message:
+            'Use the Promise returned by `nextTick` instead of passing a callback function.',
           line: 3,
           column: 9,
           endLine: 3,
           endColumn: 17,
           suggestions: [
             {
-              messageId: 'useThen',
+              desc: 'Use `nextTick().then()`.',
               output:
                 'new Vue({\n  async *g() {\n    Vue.nextTick().then(() => { yield(1) })\n  }\n})'
             }
@@ -1169,14 +1196,16 @@ tester.run('next-tick-style', rule, {
       ].join('\r\n'),
       errors: [
         {
-          messageId: 'usePromise',
+          message:
+            'Use the Promise returned by `nextTick` instead of passing a callback function.',
           line: 5,
           column: 7,
           endLine: 5,
           endColumn: 9
         },
         {
-          messageId: 'usePromise',
+          message:
+            'Use the Promise returned by `nextTick` instead of passing a callback function.',
           line: 9,
           column: 17,
           endLine: 9,
@@ -1209,14 +1238,16 @@ tester.run('next-tick-style', rule, {
       }</script>`,
       errors: [
         {
-          messageId: 'usePromise',
+          message:
+            'Use the Promise returned by `nextTick` instead of passing a callback function.',
           line: 4,
           column: 23,
           endLine: 4,
           endColumn: 25
         },
         {
-          messageId: 'usePromise',
+          message:
+            'Use the Promise returned by `nextTick` instead of passing a callback function.',
           line: 7,
           column: 23,
           endLine: 7,
@@ -1287,14 +1318,15 @@ tester.run('next-tick-style', rule, {
       output: null,
       errors: [
         {
-          messageId: 'usePromise',
+          message:
+            'Use the Promise returned by `nextTick` instead of passing a callback function.',
           line: 4,
           column: 11,
           endLine: 4,
           endColumn: 13,
           suggestions: [
             {
-              messageId: 'useAwait',
+              desc: 'Use `await nextTick()`.',
               output: `<script>import { nextTick as nt } from 'vue';
       export default {
         async mounted() {
@@ -1303,7 +1335,7 @@ tester.run('next-tick-style', rule, {
       }</script>`
             },
             {
-              messageId: 'useThen',
+              desc: 'Use `nextTick().then()`.',
               output: `<script>import { nextTick as nt } from 'vue';
       export default {
         async mounted() {
