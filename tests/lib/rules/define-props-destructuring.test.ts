@@ -153,7 +153,7 @@ tester.run('define-props-destructuring', rule, {
       `,
       errors: [
         {
-          messageId: 'preferDestructuring',
+          message: 'Prefer destructuring from `defineProps` directly.',
           line: 3,
           column: 21,
           endLine: 3,
@@ -170,7 +170,7 @@ tester.run('define-props-destructuring', rule, {
       `,
       errors: [
         {
-          messageId: 'preferDestructuring',
+          message: 'Prefer destructuring from `defineProps` directly.',
           line: 3,
           column: 34,
           endLine: 3,
@@ -187,7 +187,7 @@ tester.run('define-props-destructuring', rule, {
       `,
       errors: [
         {
-          messageId: 'avoidWithDefaults',
+          message: 'Avoid using `withDefaults` with destructuring.',
           line: 3,
           column: 23,
           endLine: 3,
@@ -207,7 +207,7 @@ tester.run('define-props-destructuring', rule, {
       },
       errors: [
         {
-          messageId: 'preferDestructuring',
+          message: 'Prefer destructuring from `defineProps` directly.',
           line: 3,
           column: 34,
           endLine: 3,
@@ -227,7 +227,7 @@ tester.run('define-props-destructuring', rule, {
       },
       errors: [
         {
-          messageId: 'avoidWithDefaults',
+          message: 'Avoid using `withDefaults` with destructuring.',
           line: 3,
           column: 23,
           endLine: 3,
@@ -248,7 +248,7 @@ tester.run('define-props-destructuring', rule, {
       },
       errors: [
         {
-          messageId: 'preferDestructuring',
+          message: 'Prefer destructuring from `defineProps` directly.',
           line: 4,
           column: 21,
           endLine: 4,
@@ -269,7 +269,7 @@ tester.run('define-props-destructuring', rule, {
       },
       errors: [
         {
-          messageId: 'preferDestructuring',
+          message: 'Prefer destructuring from `defineProps` directly.',
           line: 4,
           column: 21,
           endLine: 4,
@@ -287,7 +287,7 @@ tester.run('define-props-destructuring', rule, {
       options: [{ destructure: 'never' }],
       errors: [
         {
-          messageId: 'avoidDestructuring',
+          message: 'Avoid destructuring from `defineProps`.',
           line: 3,
           column: 23,
           endLine: 3,
@@ -305,7 +305,7 @@ tester.run('define-props-destructuring', rule, {
       options: [{ destructure: 'never' }],
       errors: [
         {
-          messageId: 'avoidDestructuring',
+          message: 'Avoid destructuring from `defineProps`.',
           line: 3,
           column: 36,
           endLine: 3,
@@ -326,7 +326,7 @@ tester.run('define-props-destructuring', rule, {
       },
       errors: [
         {
-          messageId: 'avoidDestructuring',
+          message: 'Avoid destructuring from `defineProps`.',
           line: 3,
           column: 23,
           endLine: 3,
@@ -348,7 +348,7 @@ tester.run('define-props-destructuring', rule, {
       },
       errors: [
         {
-          messageId: 'avoidDestructuring',
+          message: 'Avoid destructuring from `defineProps`.',
           line: 4,
           column: 23,
           endLine: 4,
@@ -370,7 +370,7 @@ tester.run('define-props-destructuring', rule, {
       },
       errors: [
         {
-          messageId: 'avoidDestructuring',
+          message: 'Avoid destructuring from `defineProps`.',
           line: 4,
           column: 23,
           endLine: 4,
@@ -387,7 +387,7 @@ tester.run('define-props-destructuring', rule, {
       `,
       errors: [
         {
-          messageId: 'avoidWithDefaults',
+          message: 'Avoid using `withDefaults` with destructuring.',
           line: 3,
           column: 7,
           endLine: 3,
@@ -407,7 +407,7 @@ tester.run('define-props-destructuring', rule, {
       },
       errors: [
         {
-          messageId: 'avoidWithDefaults',
+          message: 'Avoid using `withDefaults` with destructuring.',
           line: 3,
           column: 7,
           endLine: 3,
@@ -425,7 +425,7 @@ tester.run('define-props-destructuring', rule, {
       options: [{ destructure: 'always' }],
       errors: [
         {
-          messageId: 'preferDestructuring',
+          message: 'Prefer destructuring from `defineProps` directly.',
           line: 3,
           column: 20,
           endLine: 3,
@@ -446,7 +446,7 @@ tester.run('define-props-destructuring', rule, {
       },
       errors: [
         {
-          messageId: 'preferDestructuring',
+          message: 'Prefer destructuring from `defineProps` directly.',
           line: 3,
           column: 20,
           endLine: 3,
@@ -464,7 +464,7 @@ tester.run('define-props-destructuring', rule, {
       options: [{ destructure: 'always' }],
       errors: [
         {
-          messageId: 'preferDestructuring',
+          message: 'Prefer destructuring from `defineProps` directly.',
           line: 3,
           column: 7,
           endLine: 3,
@@ -485,7 +485,7 @@ tester.run('define-props-destructuring', rule, {
       },
       errors: [
         {
-          messageId: 'preferDestructuring',
+          message: 'Prefer destructuring from `defineProps` directly.',
           line: 3,
           column: 7,
           endLine: 3,
