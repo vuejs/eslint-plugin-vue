@@ -4,21 +4,8 @@
  */
 import path from 'node:path'
 import utils from '../utils/index.ts'
-import {
-  capitalize,
-  isPascalCase,
-  kebabCase,
-  pascalCase
-} from '../utils/casing.ts'
-
-/**
- * `casing.camelCase()` converts the beginning to lowercase,
- * but does not convert the case of the beginning character when converting with Vue3.
- * @see https://github.com/vuejs/core/blob/ae4b0783d78670b6e942ae2a4e3ec6efbbffa158/packages/shared/src/index.ts#L105
- */
-function camelize(str: string) {
-  return str.replaceAll(/-(\w)/g, (_, c) => (c ? c.toUpperCase() : ''))
-}
+import { isPascalCase, kebabCase, pascalCase } from '../utils/casing.ts'
+import { isTypeOnlyVariable } from '../utils/scope.ts'
 
 class DefinedInSetupComponents {
   /**
@@ -36,15 +23,11 @@ class DefinedInSetupComponents {
    * @see https://github.com/vuejs/core/blob/ae4b0783d78670b6e942ae2a4e3ec6efbbffa158/packages/compiler-core/src/transforms/transformElement.ts#L334
    */
   isDefinedComponent(rawName: string): boolean {
-    if (this.names.has(rawName)) {
-      return true
-    }
-    const camelName = camelize(rawName)
-    if (this.names.has(camelName)) {
-      return true
-    }
-    const pascalName = capitalize(camelName)
-    if (this.names.has(pascalName)) {
+    if (
+      utils
+        .getRegisteredComponentNameCandidates(rawName)
+        .some((name) => this.names.has(name))
+    ) {
       return true
     }
     // Check namespace
@@ -179,19 +162,7 @@ export default {
         )
         const moduleVariables = (moduleScope && moduleScope.variables) || []
         for (const variable of moduleVariables) {
-          if (
-            // Check for type definitions. e.g. type Foo = {}
-            (variable.isTypeVariable && !variable.isValueVariable) ||
-            // type-only import seems to have isValueVariable set to true. So we need to check the actual Node.
-            (variable.defs.length > 0 &&
-              variable.defs.every(
-                (def) =>
-                  def.type === 'ImportBinding' &&
-                  (def.parent.importKind === 'type' || // check for `import type Foo from './xxx'`
-                    (def.node.type === 'ImportSpecifier' &&
-                      def.node.importKind === 'type')) // check for `import { type Foo } from './xxx'`
-              ))
-          ) {
+          if (isTypeOnlyVariable(variable)) {
             scriptTypeOnlyNames.add(variable.name)
           } else {
             definedInSetupComponents.addName(variable.name)

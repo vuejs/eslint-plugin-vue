@@ -35,7 +35,6 @@ ruleTester.run('no-deprecated-vue-config-keycodes', rule, {
           message: '`Vue.config.keyCodes` is deprecated.',
           line: 1,
           column: 1,
-          // messageId: 'unexpected',
           endLine: 1,
           endColumn: 20
         }

@@ -86,6 +86,16 @@ ruleTester.run('attribute-hyphenation', rule, {
     },
     {
       filename: 'test.vue',
+      code: '<template><div><custom :myProp.prop="prop" .myOther="prop" :myAttr.attr="attr"></custom></div></template>',
+      options: ['always']
+    },
+    {
+      filename: 'test.vue',
+      code: '<template><div><custom :my-prop.prop="prop" .my-other="prop" :my-attr.attr="attr"></custom></div></template>',
+      options: ['never']
+    },
+    {
+      filename: 'test.vue',
       code: `
       <template>
         <VueComponent my-prop></VueComponent>
@@ -292,6 +302,22 @@ ruleTester.run('attribute-hyphenation', rule, {
           column: 24,
           endLine: 1,
           endColumn: 45
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: '<template><div><custom v-model:myProp.attr="prop"></custom></div></template>',
+      output:
+        '<template><div><custom v-model:my-prop.attr="prop"></custom></div></template>',
+      options: ['always'],
+      errors: [
+        {
+          message: "Attribute 'v-model:myProp.attr' must be hyphenated.",
+          line: 1,
+          column: 24,
+          endLine: 1,
+          endColumn: 50
         }
       ]
     },

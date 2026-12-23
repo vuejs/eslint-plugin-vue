@@ -85,7 +85,7 @@ tester.run('require-default-export', rule, {
       `,
       errors: [
         {
-          messageId: 'missing',
+          message: 'Missing default export.',
           line: 4,
           column: 7,
           endLine: 4,
@@ -102,7 +102,7 @@ tester.run('require-default-export', rule, {
       `,
       errors: [
         {
-          messageId: 'missing',
+          message: 'Missing default export.',
           line: 4,
           column: 7,
           endLine: 4,
@@ -121,7 +121,7 @@ tester.run('require-default-export', rule, {
       `,
       errors: [
         {
-          messageId: 'missing',
+          message: 'Missing default export.',
           line: 6,
           column: 7,
           endLine: 6,
@@ -139,7 +139,7 @@ tester.run('require-default-export', rule, {
       `,
       errors: [
         {
-          messageId: 'missing',
+          message: 'Missing default export.',
           line: 5,
           column: 7,
           endLine: 5,
@@ -158,7 +158,7 @@ tester.run('require-default-export', rule, {
       `,
       errors: [
         {
-          messageId: 'mustBeDefaultExport',
+          message: 'Component must be the default export.',
           line: 6,
           column: 7,
           endLine: 6,
@@ -177,7 +177,7 @@ tester.run('require-default-export', rule, {
       `,
       errors: [
         {
-          messageId: 'mustBeDefaultExport',
+          message: 'Component must be the default export.',
           line: 6,
           column: 7,
           endLine: 6,

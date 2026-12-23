@@ -2,6 +2,7 @@
  * @fileoverview Disallow unused refs.
  * @author Yosuke Ota
  */
+import { ReferenceTracker } from '@eslint-community/eslint-utils'
 import utils from '../utils/index.ts'
 
 /**
@@ -27,6 +28,7 @@ export default {
   },
   create(context: RuleContext) {
     const usedRefs = new Set<string>()
+    const useTemplateRefCalls = new Set<ESNode>()
 
     const defineRefs: VLiteral[] = []
     let hasUnknown = false
@@ -201,8 +203,37 @@ export default {
           }
         }),
         {
+          Program(program) {
+            const tracker = new ReferenceTracker(
+              utils.getScope(context, program)
+            )
+            const references = utils.iterateReferencesTraceMap(tracker, {
+              useTemplateRef: {
+                [ReferenceTracker.CALL]: true
+              }
+            })
+            for (const { node } of references) {
+              useTemplateRefCalls.add(node)
+            }
+          },
           Identifier(id) {
             if (hasUnknown || id.name !== '$refs') {
+              return
+            }
+            if (
+              id.parent.type === 'Property' &&
+              id.parent.key === id &&
+              !id.parent.computed &&
+              id.parent.parent.type === 'ObjectPattern'
+            ) {
+              const value = id.parent.value
+              if (value.type === 'ObjectPattern') {
+                // `const { $refs: { foo } } = this`
+                extractUsedForObjectPattern(value)
+              } else if (!id.parent.shorthand) {
+                // `const { $refs: refs } = this`
+                hasUnknown = true
+              }
               return
             }
             const refsNode: Identifier | MemberExpression =
@@ -216,8 +247,12 @@ export default {
             if (
               !firstArgument ||
               !utils.isStringLiteral(firstArgument) ||
-              callExpression.callee.type !== 'Identifier' ||
-              callExpression.callee.name !== 'useTemplateRef'
+              !(
+                useTemplateRefCalls.has(callExpression) ||
+                // Keep accepting a bare `useTemplateRef` (e.g. auto-imported)
+                (callExpression.callee.type === 'Identifier' &&
+                  callExpression.callee.name === 'useTemplateRef')
+              )
             ) {
               return
             }

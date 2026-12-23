@@ -751,7 +751,7 @@ tester.run('define-props-declaration', rule, {
       output: null,
       errors: [
         {
-          messageId: 'hasNoTypeArg',
+          message: 'Use type-based declaration with a type argument.',
           line: 3,
           column: 21,
           endLine: 3,
@@ -769,7 +769,7 @@ tester.run('define-props-declaration', rule, {
       output: null,
       errors: [
         {
-          messageId: 'hasNoTypeArg',
+          message: 'Use type-based declaration with a type argument.',
           line: 3,
           column: 26,
           endLine: 3,
@@ -788,14 +788,14 @@ tester.run('define-props-declaration', rule, {
       output: null,
       errors: [
         {
-          messageId: 'hasArg',
+          message: 'Use type-based declaration instead of runtime declaration.',
           line: 3,
           column: 21,
           endLine: 3,
           endColumn: 50
         },
         {
-          messageId: 'hasArg',
+          message: 'Use type-based declaration instead of runtime declaration.',
           line: 4,
           column: 26,
           endLine: 4,
@@ -820,14 +820,14 @@ tester.run('define-props-declaration', rule, {
       },
       errors: [
         {
-          messageId: 'hasTypeArg',
+          message: 'Use runtime declaration instead of type-based declaration.',
           line: 3,
           column: 21,
           endLine: 3,
           endColumn: 42
         },
         {
-          messageId: 'hasTypeArg',
+          message: 'Use runtime declaration instead of type-based declaration.',
           line: 4,
           column: 26,
           endLine: 4,

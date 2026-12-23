@@ -124,11 +124,7 @@ tester.run('component-options-name-casing', rule, {
       `,
       errors: [
         {
-          messageId: 'caseNotMatched',
-          data: {
-            component: 'fooBar',
-            caseType: 'PascalCase'
-          },
+          message: 'Component name "fooBar" is not PascalCase.',
           line: 4,
           column: 13,
           endLine: 4,
@@ -154,11 +150,7 @@ tester.run('component-options-name-casing', rule, {
       `,
       errors: [
         {
-          messageId: 'caseNotMatched',
-          data: {
-            component: 'fooBar',
-            caseType: 'PascalCase'
-          },
+          message: 'Component name "fooBar" is not PascalCase.',
           line: 4,
           column: 13,
           endLine: 4,
@@ -184,11 +176,7 @@ tester.run('component-options-name-casing', rule, {
       `,
       errors: [
         {
-          messageId: 'caseNotMatched',
-          data: {
-            component: 'baz-qux',
-            caseType: 'PascalCase'
-          },
+          message: 'Component name "baz-qux" is not PascalCase.',
           line: 4,
           column: 14,
           endLine: 4,
@@ -215,11 +203,7 @@ tester.run('component-options-name-casing', rule, {
       options: ['PascalCase'],
       errors: [
         {
-          messageId: 'caseNotMatched',
-          data: {
-            component: 'fooBar',
-            caseType: 'PascalCase'
-          },
+          message: 'Component name "fooBar" is not PascalCase.',
           line: 4,
           column: 13,
           endLine: 4,
@@ -246,11 +230,7 @@ tester.run('component-options-name-casing', rule, {
       options: ['PascalCase'],
       errors: [
         {
-          messageId: 'caseNotMatched',
-          data: {
-            component: 'fooBar',
-            caseType: 'PascalCase'
-          },
+          message: 'Component name "fooBar" is not PascalCase.',
           line: 4,
           column: 13,
           endLine: 4,
@@ -277,11 +257,7 @@ tester.run('component-options-name-casing', rule, {
       options: ['PascalCase'],
       errors: [
         {
-          messageId: 'caseNotMatched',
-          data: {
-            component: 'foo-bar',
-            caseType: 'PascalCase'
-          },
+          message: 'Component name "foo-bar" is not PascalCase.',
           line: 4,
           column: 13,
           endLine: 4,
@@ -302,19 +278,14 @@ tester.run('component-options-name-casing', rule, {
       options: ['camelCase'],
       errors: [
         {
-          messageId: 'caseNotMatched',
-          data: {
-            component: 'FooBar',
-            caseType: 'camelCase'
-          },
+          message: 'Component name "FooBar" is not camelCase.',
           line: 4,
           column: 13,
           endLine: 4,
           endColumn: 19,
           suggestions: [
             {
-              messageId: 'possibleRenaming',
-              data: { caseType: 'camelCase' },
+              desc: 'Rename component name to be in camelCase.',
               output: `
         export default {
           components: {
@@ -340,19 +311,14 @@ tester.run('component-options-name-casing', rule, {
       options: ['camelCase'],
       errors: [
         {
-          messageId: 'caseNotMatched',
-          data: {
-            component: 'FooBar',
-            caseType: 'camelCase'
-          },
+          message: 'Component name "FooBar" is not camelCase.',
           line: 4,
           column: 13,
           endLine: 4,
           endColumn: 19,
           suggestions: [
             {
-              messageId: 'possibleRenaming',
-              data: { caseType: 'camelCase' },
+              desc: 'Rename component name to be in camelCase.',
               output: `
         export default {
           components: {
@@ -378,19 +344,14 @@ tester.run('component-options-name-casing', rule, {
       options: ['camelCase'],
       errors: [
         {
-          messageId: 'caseNotMatched',
-          data: {
-            component: 'foo-bar',
-            caseType: 'camelCase'
-          },
+          message: 'Component name "foo-bar" is not camelCase.',
           line: 4,
           column: 13,
           endLine: 4,
           endColumn: 22,
           suggestions: [
             {
-              messageId: 'possibleRenaming',
-              data: { caseType: 'camelCase' },
+              desc: 'Rename component name to be in camelCase.',
               output: `
         export default {
           components: {
@@ -416,19 +377,14 @@ tester.run('component-options-name-casing', rule, {
       options: ['kebab-case'],
       errors: [
         {
-          messageId: 'caseNotMatched',
-          data: {
-            component: 'FooBar',
-            caseType: 'kebab-case'
-          },
+          message: 'Component name "FooBar" is not kebab-case.',
           line: 4,
           column: 13,
           endLine: 4,
           endColumn: 19,
           suggestions: [
             {
-              messageId: 'possibleRenaming',
-              data: { caseType: 'kebab-case' },
+              desc: 'Rename component name to be in kebab-case.',
               output: `
         export default {
           components: {
@@ -454,19 +410,14 @@ tester.run('component-options-name-casing', rule, {
       options: ['kebab-case'],
       errors: [
         {
-          messageId: 'caseNotMatched',
-          data: {
-            component: 'FooBar',
-            caseType: 'kebab-case'
-          },
+          message: 'Component name "FooBar" is not kebab-case.',
           line: 4,
           column: 13,
           endLine: 4,
           endColumn: 19,
           suggestions: [
             {
-              messageId: 'possibleRenaming',
-              data: { caseType: 'kebab-case' },
+              desc: 'Rename component name to be in kebab-case.',
               output: `
         export default {
           components: {
@@ -492,19 +443,14 @@ tester.run('component-options-name-casing', rule, {
       options: ['kebab-case'],
       errors: [
         {
-          messageId: 'caseNotMatched',
-          data: {
-            component: 'fooBar',
-            caseType: 'kebab-case'
-          },
+          message: 'Component name "fooBar" is not kebab-case.',
           line: 4,
           column: 13,
           endLine: 4,
           endColumn: 19,
           suggestions: [
             {
-              messageId: 'possibleRenaming',
-              data: { caseType: 'kebab-case' },
+              desc: 'Rename component name to be in kebab-case.',
               output: `
         export default {
           components: {
@@ -530,19 +476,14 @@ tester.run('component-options-name-casing', rule, {
       options: ['kebab-case'],
       errors: [
         {
-          messageId: 'caseNotMatched',
-          data: {
-            component: 'fooBar',
-            caseType: 'kebab-case'
-          },
+          message: 'Component name "fooBar" is not kebab-case.',
           line: 4,
           column: 13,
           endLine: 4,
           endColumn: 19,
           suggestions: [
             {
-              messageId: 'possibleRenaming',
-              data: { caseType: 'kebab-case' },
+              desc: 'Rename component name to be in kebab-case.',
               output: `
         export default {
           components: {
@@ -570,19 +511,14 @@ tester.run('component-options-name-casing', rule, {
       options: ['kebab-case'],
       errors: [
         {
-          messageId: 'caseNotMatched',
-          data: {
-            component: 'FooBar',
-            caseType: 'kebab-case'
-          },
+          message: 'Component name "FooBar" is not kebab-case.',
           line: 4,
           column: 13,
           endLine: 4,
           endColumn: 19,
           suggestions: [
             {
-              messageId: 'possibleRenaming',
-              data: { caseType: 'kebab-case' },
+              desc: 'Rename component name to be in kebab-case.',
               output: `
         export default {
           components: {
@@ -596,19 +532,14 @@ tester.run('component-options-name-casing', rule, {
           ]
         },
         {
-          messageId: 'caseNotMatched',
-          data: {
-            component: 'BazQux',
-            caseType: 'kebab-case'
-          },
+          message: 'Component name "BazQux" is not kebab-case.',
           line: 5,
           column: 14,
           endLine: 5,
           endColumn: 22,
           suggestions: [
             {
-              messageId: 'possibleRenaming',
-              data: { caseType: 'kebab-case' },
+              desc: 'Rename component name to be in kebab-case.',
               output: `
         export default {
           components: {
@@ -636,19 +567,14 @@ tester.run('component-options-name-casing', rule, {
       options: ['camelCase'],
       errors: [
         {
-          messageId: 'caseNotMatched',
-          data: {
-            component: 'FooBar',
-            caseType: 'camelCase'
-          },
+          message: 'Component name "FooBar" is not camelCase.',
           line: 4,
           column: 14,
           endLine: 4,
           endColumn: 22,
           suggestions: [
             {
-              messageId: 'possibleRenaming',
-              data: { caseType: 'camelCase' },
+              desc: 'Rename component name to be in camelCase.',
               output: `
         export default {
           components: {

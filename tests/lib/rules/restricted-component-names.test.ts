@@ -40,16 +40,14 @@ tester.run('restricted-component-names', rule, {
       `,
       errors: [
         {
-          messageId: 'invalidName',
-          data: { name: 'Button' },
+          message: 'Component name "Button" is not allowed.',
           line: 3,
           column: 9,
           endLine: 3,
           endColumn: 18
         },
         {
-          messageId: 'invalidName',
-          data: { name: 'foo-button' },
+          message: 'Component name "foo-button" is not allowed.',
           line: 4,
           column: 9,
           endLine: 4,
@@ -68,16 +66,14 @@ tester.run('restricted-component-names', rule, {
       options: [{ allow: ['/^foo-/', 'bar'] }],
       errors: [
         {
-          messageId: 'invalidName',
-          data: { name: 'bar-button' },
+          message: 'Component name "bar-button" is not allowed.',
           line: 3,
           column: 9,
           endLine: 3,
           endColumn: 22
         },
         {
-          messageId: 'invalidName',
-          data: { name: 'foo' },
+          message: 'Component name "foo" is not allowed.',
           line: 4,
           column: 9,
           endLine: 4,
