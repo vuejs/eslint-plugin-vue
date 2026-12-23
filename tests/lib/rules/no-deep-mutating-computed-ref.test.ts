@@ -349,64 +349,64 @@ tester.run('no-deep-mutating-computed-ref', rule, {
       `,
       errors: [
         {
-          messageId: 'unexpected',
-          data: { name: 'user' },
+          message:
+            'Unexpected mutation of a property of the computed ref "user". Its getter returns a new object, so the change is not reactive and is lost on the next evaluation.',
           line: 10,
           column: 7,
           endLine: 10,
           endColumn: 28
         },
         {
-          messageId: 'unexpected',
-          data: { name: 'user' },
+          message:
+            'Unexpected mutation of a property of the computed ref "user". Its getter returns a new object, so the change is not reactive and is lost on the next evaluation.',
           line: 11,
           column: 7,
           endLine: 11,
           endColumn: 29
         },
         {
-          messageId: 'unexpected',
-          data: { name: 'user' },
+          message:
+            'Unexpected mutation of a property of the computed ref "user". Its getter returns a new object, so the change is not reactive and is lost on the next evaluation.',
           line: 12,
           column: 7,
           endLine: 12,
           endColumn: 29
         },
         {
-          messageId: 'unexpected',
-          data: { name: 'counter' },
+          message:
+            'Unexpected mutation of a property of the computed ref "counter". Its getter returns a new object, so the change is not reactive and is lost on the next evaluation.',
           line: 13,
           column: 7,
           endLine: 13,
           endColumn: 28
         },
         {
-          messageId: 'unexpected',
-          data: { name: 'tags' },
+          message:
+            'Unexpected mutation of a property of the computed ref "tags". Its getter returns a new object, so the change is not reactive and is lost on the next evaluation.',
           line: 14,
           column: 7,
           endLine: 14,
           endColumn: 29
         },
         {
-          messageId: 'unexpected',
-          data: { name: 'tags' },
+          message:
+            'Unexpected mutation of a property of the computed ref "tags". Its getter returns a new object, so the change is not reactive and is lost on the next evaluation.',
           line: 15,
           column: 7,
           endLine: 15,
           endColumn: 30
         },
         {
-          messageId: 'unexpected',
-          data: { name: 'tags' },
+          message:
+            'Unexpected mutation of a property of the computed ref "tags". Its getter returns a new object, so the change is not reactive and is lost on the next evaluation.',
           line: 16,
           column: 7,
           endLine: 16,
           endColumn: 24
         },
         {
-          messageId: 'unexpected',
-          data: { name: 'user' },
+          message:
+            'Unexpected mutation of a property of the computed ref "user". Its getter returns a new object, so the change is not reactive and is lost on the next evaluation.',
           line: 17,
           column: 7,
           endLine: 17,
@@ -433,16 +433,16 @@ tester.run('no-deep-mutating-computed-ref', rule, {
       `,
       errors: [
         {
-          messageId: 'unexpected',
-          data: { name: 'state' },
+          message:
+            'Unexpected mutation of a property of the computed ref "state". Its getter returns a new object, so the change is not reactive and is lost on the next evaluation.',
           line: 11,
           column: 7,
           endLine: 11,
           endColumn: 34
         },
         {
-          messageId: 'unexpected',
-          data: { name: 'state' },
+          message:
+            'Unexpected mutation of a property of the computed ref "state". Its getter returns a new object, so the change is not reactive and is lost on the next evaluation.',
           line: 12,
           column: 7,
           endLine: 12,
@@ -464,8 +464,8 @@ tester.run('no-deep-mutating-computed-ref', rule, {
       `,
       errors: [
         {
-          messageId: 'unexpected',
-          data: { name: 'filters' },
+          message:
+            'Unexpected mutation of a property of the computed ref "filters". Its getter returns a new object, so the change is not reactive and is lost on the next evaluation.',
           line: 6,
           column: 9,
           endLine: 6,
@@ -491,32 +491,32 @@ tester.run('no-deep-mutating-computed-ref', rule, {
       `,
       errors: [
         {
-          messageId: 'unexpected',
-          data: { name: 'filters' },
+          message:
+            'Unexpected mutation of a property of the computed ref "filters". Its getter returns a new object, so the change is not reactive and is lost on the next evaluation.',
           line: 8,
           column: 25,
           endLine: 8,
           endColumn: 38
         },
         {
-          messageId: 'unexpected',
-          data: { name: 'filters' },
+          message:
+            'Unexpected mutation of a property of the computed ref "filters". Its getter returns a new object, so the change is not reactive and is lost on the next evaluation.',
           line: 9,
           column: 30,
           endLine: 9,
           endColumn: 45
         },
         {
-          messageId: 'unexpected',
-          data: { name: 'filters' },
+          message:
+            'Unexpected mutation of a property of the computed ref "filters". Its getter returns a new object, so the change is not reactive and is lost on the next evaluation.',
           line: 10,
           column: 25,
           endLine: 10,
           endColumn: 39
         },
         {
-          messageId: 'unexpected',
-          data: { name: 'filters' },
+          message:
+            'Unexpected mutation of a property of the computed ref "filters". Its getter returns a new object, so the change is not reactive and is lost on the next evaluation.',
           line: 11,
           column: 25,
           endLine: 11,
@@ -542,16 +542,16 @@ tester.run('no-deep-mutating-computed-ref', rule, {
       },
       errors: [
         {
-          messageId: 'unexpected',
-          data: { name: 'filters' },
+          message:
+            'Unexpected mutation of a property of the computed ref "filters". Its getter returns a new object, so the change is not reactive and is lost on the next evaluation.',
           line: 7,
           column: 7,
           endLine: 7,
           endColumn: 32
         },
         {
-          messageId: 'unexpected',
-          data: { name: 'other' },
+          message:
+            'Unexpected mutation of a property of the computed ref "other". Its getter returns a new object, so the change is not reactive and is lost on the next evaluation.',
           line: 8,
           column: 7,
           endLine: 8,
@@ -582,48 +582,48 @@ tester.run('no-deep-mutating-computed-ref', rule, {
       `,
       errors: [
         {
-          messageId: 'unexpected',
-          data: { name: 'a' },
+          message:
+            'Unexpected mutation of a property of the computed ref "a". Its getter returns a new object, so the change is not reactive and is lost on the next evaluation.',
           line: 11,
           column: 7,
           endLine: 11,
           endColumn: 30
         },
         {
-          messageId: 'unexpected',
-          data: { name: 'b' },
+          message:
+            'Unexpected mutation of a property of the computed ref "b". Its getter returns a new object, so the change is not reactive and is lost on the next evaluation.',
           line: 12,
           column: 7,
           endLine: 12,
           endColumn: 30
         },
         {
-          messageId: 'unexpected',
-          data: { name: 'c' },
+          message:
+            'Unexpected mutation of a property of the computed ref "c". Its getter returns a new object, so the change is not reactive and is lost on the next evaluation.',
           line: 13,
           column: 7,
           endLine: 13,
           endColumn: 30
         },
         {
-          messageId: 'unexpected',
-          data: { name: 'd' },
+          message:
+            'Unexpected mutation of a property of the computed ref "d". Its getter returns a new object, so the change is not reactive and is lost on the next evaluation.',
           line: 14,
           column: 7,
           endLine: 14,
           endColumn: 30
         },
         {
-          messageId: 'unexpected',
-          data: { name: 'd' },
+          message:
+            'Unexpected mutation of a property of the computed ref "d". Its getter returns a new object, so the change is not reactive and is lost on the next evaluation.',
           line: 15,
           column: 7,
           endLine: 15,
           endColumn: 27
         },
         {
-          messageId: 'unexpected',
-          data: { name: 'e' },
+          message:
+            'Unexpected mutation of a property of the computed ref "e". Its getter returns a new object, so the change is not reactive and is lost on the next evaluation.',
           line: 16,
           column: 7,
           endLine: 16,
@@ -646,16 +646,16 @@ tester.run('no-deep-mutating-computed-ref', rule, {
       `,
       errors: [
         {
-          messageId: 'unexpected',
-          data: { name: 'a' },
+          message:
+            'Unexpected mutation of a property of the computed ref "a". Its getter returns a new object, so the change is not reactive and is lost on the next evaluation.',
           line: 7,
           column: 7,
           endLine: 7,
           endColumn: 25
         },
         {
-          messageId: 'unexpected',
-          data: { name: 'b' },
+          message:
+            'Unexpected mutation of a property of the computed ref "b". Its getter returns a new object, so the change is not reactive and is lost on the next evaluation.',
           line: 8,
           column: 7,
           endLine: 8,
