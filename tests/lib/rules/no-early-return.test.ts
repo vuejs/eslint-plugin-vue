@@ -246,8 +246,8 @@ tester.run('no-early-return', rule, {
       `,
       errors: [
         {
-          messageId: 'extraReturnStatement',
-          data: { functionType: 'setup' },
+          message:
+            'Only one (unconditional) return statement is allowed in setup function.',
           line: 6,
           column: 13,
           endLine: 6,
@@ -306,8 +306,8 @@ tester.run('no-early-return', rule, {
       `,
       errors: [
         {
-          messageId: 'extraReturnStatement',
-          data: { functionType: 'setup' },
+          message:
+            'Only one (unconditional) return statement is allowed in setup function.',
           line: 6,
           column: 13,
           endLine: 6,
@@ -331,8 +331,8 @@ tester.run('no-early-return', rule, {
       `,
       errors: [
         {
-          messageId: 'extraReturnStatement',
-          data: { functionType: 'data' },
+          message:
+            'Only one (unconditional) return statement is allowed in data function.',
           line: 6,
           column: 13,
           endLine: 6,
@@ -354,8 +354,8 @@ tester.run('no-early-return', rule, {
       `,
       errors: [
         {
-          messageId: 'extraReturnStatement',
-          data: { functionType: 'data' },
+          message:
+            'Only one (unconditional) return statement is allowed in data function.',
           line: 5,
           column: 26,
           endLine: 5,
@@ -380,8 +380,8 @@ tester.run('no-early-return', rule, {
       `,
       errors: [
         {
-          messageId: 'extraReturnStatement',
-          data: { functionType: 'asyncData' },
+          message:
+            'Only one (unconditional) return statement is allowed in asyncData function.',
           line: 6,
           column: 13,
           endLine: 6,
@@ -406,16 +406,16 @@ tester.run('no-early-return', rule, {
       `,
       errors: [
         {
-          messageId: 'extraReturnStatement',
-          data: { functionType: 'setup' },
+          message:
+            'Only one (unconditional) return statement is allowed in setup function.',
           line: 6,
           column: 13,
           endLine: 6,
           endColumn: 35
         },
         {
-          messageId: 'extraReturnStatement',
-          data: { functionType: 'setup' },
+          message:
+            'Only one (unconditional) return statement is allowed in setup function.',
           line: 8,
           column: 13,
           endLine: 8,
@@ -441,8 +441,8 @@ tester.run('no-early-return', rule, {
       `,
       errors: [
         {
-          messageId: 'extraReturnStatement',
-          data: { functionType: 'setup' },
+          message:
+            'Only one (unconditional) return statement is allowed in setup function.',
           line: 7,
           column: 15,
           endLine: 7,
@@ -463,8 +463,8 @@ tester.run('no-early-return', rule, {
       `,
       errors: [
         {
-          messageId: 'extraReturnStatement',
-          data: { functionType: 'setup' },
+          message:
+            'Only one (unconditional) return statement is allowed in setup function.',
           line: 5,
           column: 18,
           endLine: 5,
@@ -493,8 +493,8 @@ tester.run('no-early-return', rule, {
       `,
       errors: [
         {
-          messageId: 'extraReturnStatement',
-          data: { functionType: 'setup' },
+          message:
+            'Only one (unconditional) return statement is allowed in setup function.',
           line: 8,
           column: 17,
           endLine: 8,
@@ -516,8 +516,8 @@ tester.run('no-early-return', rule, {
       `,
       errors: [
         {
-          messageId: 'extraReturnStatement',
-          data: { functionType: 'data' },
+          message:
+            'Only one (unconditional) return statement is allowed in data function.',
           line: 5,
           column: 13,
           endLine: 5,
@@ -542,8 +542,8 @@ tester.run('no-early-return', rule, {
       languageOptions: { parserOptions: { parser: tsParser } },
       errors: [
         {
-          messageId: 'extraReturnStatement',
-          data: { functionType: 'setup' },
+          message:
+            'Only one (unconditional) return statement is allowed in setup function.',
           line: 6,
           column: 13,
           endLine: 6,
