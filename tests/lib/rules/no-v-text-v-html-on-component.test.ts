@@ -65,6 +65,7 @@ tester.run('no-v-text-v-html-on-component', rule, {
       <template>
         <svg><g v-text="content" /></svg>
         <math><mspace v-text="content" /></math>
+        <math><a href="#x" v-text="content" /></math>
       </template>
       `
     },
