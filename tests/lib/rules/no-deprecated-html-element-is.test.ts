@@ -42,7 +42,7 @@ ruleTester.run('no-deprecated-html-element-is', rule, {
       code: '<template><div is="foo" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message: 'The `is` attribute on HTML elements is deprecated.',
           line: 1,
           column: 16,
           endLine: 1,
@@ -55,7 +55,7 @@ ruleTester.run('no-deprecated-html-element-is', rule, {
       code: '<template><div :is="foo" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message: 'The `is` attribute on HTML elements is deprecated.',
           line: 1,
           column: 16,
           endLine: 1,

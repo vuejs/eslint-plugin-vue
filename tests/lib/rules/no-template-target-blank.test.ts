@@ -30,7 +30,9 @@ ruleTester.run('no-template-target-blank', rule, {
     {
       code: '<template><a :href="link" target="_blank">link</a></template>',
       options: [{ enforceDynamicLinks: 'never' }]
-    }
+    },
+    '<template><a href="https://eslint.vuejs.org" target="_BLANK" rel="noopener noreferrer">link</a></template>',
+    '<template><a href="/foo" target="_Blank">link</a></template>'
   ],
   invalid: [
     {
@@ -128,6 +130,46 @@ ruleTester.run('no-template-target-blank', rule, {
               desc: 'Change `rel` attribute value to `noopener noreferrer`.',
               output:
                 '<template><a href="https://eslint.vuejs.org" target="_blank" rel="noopener noreferrer">link</a></template>'
+            }
+          ]
+        }
+      ]
+    },
+    {
+      code: '<template><a href="https://eslint.vuejs.org" target="_BLANK">link</a></template>',
+      errors: [
+        {
+          message:
+            'Using target="_blank" without rel="noopener noreferrer" is a security risk.',
+          line: 1,
+          column: 46,
+          endLine: 1,
+          endColumn: 61,
+          suggestions: [
+            {
+              desc: 'Add `rel="noopener noreferrer"`.',
+              output:
+                '<template><a href="https://eslint.vuejs.org" target="_BLANK" rel="noopener noreferrer">link</a></template>'
+            }
+          ]
+        }
+      ]
+    },
+    {
+      code: '<template><a :href="link" target="_Blank">link</a></template>',
+      errors: [
+        {
+          message:
+            'Using target="_blank" without rel="noopener noreferrer" is a security risk.',
+          line: 1,
+          column: 27,
+          endLine: 1,
+          endColumn: 42,
+          suggestions: [
+            {
+              desc: 'Add `rel="noopener noreferrer"`.',
+              output:
+                '<template><a :href="link" target="_Blank" rel="noopener noreferrer">link</a></template>'
             }
           ]
         }

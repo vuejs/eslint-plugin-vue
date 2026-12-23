@@ -160,7 +160,7 @@ tester.run('no-negated-v-if-condition', rule, {
       `,
       errors: [
         {
-          messageId: 'negatedCondition',
+          message: 'Unexpected negated condition in v-if with v-else.',
           line: 3,
           column: 20,
           endLine: 3,
@@ -184,7 +184,7 @@ tester.run('no-negated-v-if-condition', rule, {
       `,
       errors: [
         {
-          messageId: 'negatedCondition',
+          message: 'Unexpected negated condition in v-if with v-else.',
           line: 3,
           column: 20,
           endLine: 3,
@@ -208,7 +208,7 @@ tester.run('no-negated-v-if-condition', rule, {
       `,
       errors: [
         {
-          messageId: 'negatedCondition',
+          message: 'Unexpected negated condition in v-if with v-else.',
           line: 3,
           column: 20,
           endLine: 3,
@@ -232,7 +232,7 @@ tester.run('no-negated-v-if-condition', rule, {
       `,
       errors: [
         {
-          messageId: 'negatedCondition',
+          message: 'Unexpected negated condition in v-if with v-else.',
           line: 3,
           column: 20,
           endLine: 3,
@@ -258,7 +258,7 @@ tester.run('no-negated-v-if-condition', rule, {
       `,
       errors: [
         {
-          messageId: 'negatedCondition',
+          message: 'Unexpected negated condition in v-if with v-else.',
           line: 4,
           column: 26,
           endLine: 4,
@@ -284,7 +284,7 @@ tester.run('no-negated-v-if-condition', rule, {
       `,
       errors: [
         {
-          messageId: 'negatedCondition',
+          message: 'Unexpected negated condition in v-if with v-else.',
           line: 4,
           column: 26,
           endLine: 4,
@@ -308,7 +308,7 @@ tester.run('no-negated-v-if-condition', rule, {
       `,
       errors: [
         {
-          messageId: 'negatedCondition',
+          message: 'Unexpected negated condition in v-if with v-else.',
           line: 3,
           column: 20,
           endLine: 3,
@@ -344,21 +344,21 @@ tester.run('no-negated-v-if-condition', rule, {
       `,
       errors: [
         {
-          messageId: 'negatedCondition',
+          message: 'Unexpected negated condition in v-if with v-else.',
           line: 3,
           column: 20,
           endLine: 3,
           endColumn: 26
         },
         {
-          messageId: 'negatedCondition',
+          message: 'Unexpected negated condition in v-if with v-else.',
           line: 4,
           column: 23,
           endLine: 4,
           endColumn: 29
         },
         {
-          messageId: 'negatedCondition',
+          message: 'Unexpected negated condition in v-if with v-else.',
           line: 8,
           column: 23,
           endLine: 8,
