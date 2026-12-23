@@ -36,26 +36,28 @@ const ruleFiles = fs.readdirSync(ROOT).filter((file) => {
   return ext === '.js' || ext === '.ts'
 })
 
-const rules: RuleInfo[] = await Promise.all(
-  ruleFiles.map(async (file) => {
-    const ext = path.extname(file)
-    const name = path.basename(file, ext)
+const rules: RuleInfo[] = []
+// Import the rules one by one: `eslint.config.ts` is loaded with jiti, which can
+// return partially evaluated modules for concurrent imports of the same module.
+// https://github.com/unjs/jiti/issues/484
+for (const file of ruleFiles) {
+  const ext = path.extname(file)
+  const name = path.basename(file, ext)
 
-    const { default: rule } = await import(
-      pathToFileURL(path.join(ROOT, file)).href
-    )
-    const meta: RuleMeta = { ...rule.meta }
-    if (meta.docs && !meta.docs.categories && meta.docs.category) {
-      // for vue3 migration
-      meta.docs = { ...meta.docs, categories: [meta.docs.category] }
-    }
-    return {
-      ruleId: `vue/${name}`,
-      name,
-      ext,
-      meta
-    }
+  const { default: rule } = await import(
+    pathToFileURL(path.join(ROOT, file)).href
+  )
+  const meta: RuleMeta = { ...rule.meta }
+  if (meta.docs && !meta.docs.categories && meta.docs.category) {
+    // for vue3 migration
+    meta.docs = { ...meta.docs, categories: [meta.docs.category] }
+  }
+  rules.push({
+    ruleId: `vue/${name}`,
+    name,
+    ext,
+    meta
   })
-)
+}
 
 export default rules

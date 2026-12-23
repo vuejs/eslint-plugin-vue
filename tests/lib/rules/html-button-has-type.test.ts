@@ -46,6 +46,14 @@ ruleTester.run('html-button-has-type', rule, {
     {
       filename: 'test.vue',
       code: `<template><Button>Hello World</Button></template>`
+    },
+    {
+      filename: 'test.vue',
+      code: `<template>
+                <button type="Button">Hello World</button>
+                <button type="SUBMIT">Hello World</button>
+                <button type="Reset">Hello World</button>
+             </template>`
     }
   ],
 
@@ -141,6 +149,20 @@ ruleTester.run('html-button-has-type', rule, {
           column: 24,
           endLine: 1,
           endColumn: 31
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: '<template><button type="SUBMIT">Hello World</button></template>',
+      options: [{ submit: false }],
+      errors: [
+        {
+          message: 'SUBMIT is a forbidden value for button type attribute.',
+          line: 1,
+          column: 24,
+          endLine: 1,
+          endColumn: 32
         }
       ]
     },

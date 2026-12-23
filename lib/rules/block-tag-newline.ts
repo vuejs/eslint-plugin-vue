@@ -66,10 +66,12 @@ export default {
     messages: {
       unexpectedOpeningLinebreak:
         "There should be no line break after '<{{tag}}>'.",
+      unexpectedClosingLinebreak:
+        "There should be no line break before '</{{tag}}>'.",
       expectedOpeningLinebreak:
         "Expected {{expected}} after '<{{tag}}>', but {{actual}} found.",
       expectedClosingLinebreak:
-        "Expected {{expected}}  before '</{{tag}}>', but {{actual}} found.",
+        "Expected {{expected}} before '</{{tag}}>', but {{actual}} found.",
       missingOpeningLinebreak: "A line break is required after '<{{tag}}>'.",
       missingClosingLinebreak: "A line break is required before '</{{tag}}>'."
     }
@@ -202,7 +204,7 @@ export default {
               ),
               end: endTag.loc.start
             },
-            messageId: 'unexpectedOpeningLinebreak',
+            messageId: 'unexpectedClosingLinebreak',
             data: { tag: endTag.parent.name },
             fix(fixer) {
               return fixer.removeRange([

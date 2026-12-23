@@ -464,6 +464,10 @@ export default {
     function verifyCanUseInlineHandlerForInlineFunction(
       node: ArrowFunctionExpression | FunctionExpression
     ): boolean {
+      if (node.async) {
+        // Async functions can't be converted: the inline handler would lose `async`, and `await` is invalid there.
+        return false
+      }
       if (shouldUseInlineFunctionForPayload && node.params.length > 0) {
         // With `["inline", "inline-function"]`, inline functions with parameters are allowed.
         return false
