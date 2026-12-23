@@ -131,7 +131,7 @@ export default {
     }
 
     return utils.defineTemplateBodyVisitor(context, {
-      "VAttribute[directive=true][key.name.name='bind'][key.argument!=null]":
+      "VAttribute[directive=true][key.name.name='bind'][key.argument.type='VIdentifier']":
         verify
     })
   }

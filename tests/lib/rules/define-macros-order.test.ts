@@ -1288,7 +1288,7 @@ tester.run('define-macros-order', rule, {
           endColumn: 27,
           suggestions: [
             {
-              messageId: 'putExposeAtTheLast',
+              desc: 'Put `defineExpose` as the last statement in `<script setup>`.',
               output: `
         <script setup>
           const a = defineModel('a')

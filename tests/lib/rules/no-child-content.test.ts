@@ -79,7 +79,7 @@ ruleTester.run('no-child-content', rule, {
           endColumn: 32,
           suggestions: [
             {
-              messageId: 'removeChildContent',
+              desc: 'Remove child content.',
               output: '<template><div v-html="foo"></div></template>'
             }
           ]
@@ -100,7 +100,7 @@ ruleTester.run('no-child-content', rule, {
           endColumn: 38,
           suggestions: [
             {
-              messageId: 'removeChildContent',
+              desc: 'Remove child content.',
               output: '<template><div v-html="foo"></div></template>'
             }
           ]
@@ -121,7 +121,7 @@ ruleTester.run('no-child-content', rule, {
           endColumn: 37,
           suggestions: [
             {
-              messageId: 'removeChildContent',
+              desc: 'Remove child content.',
               output: '<template><div v-html="foo"></div></template>'
             }
           ]
@@ -142,7 +142,7 @@ ruleTester.run('no-child-content', rule, {
           endColumn: 41,
           suggestions: [
             {
-              messageId: 'removeChildContent',
+              desc: 'Remove child content.',
               output: '<template><div v-html="foo"></div></template>'
             }
           ]
@@ -171,12 +171,67 @@ ruleTester.run('no-child-content', rule, {
           endColumn: 11,
           suggestions: [
             {
-              messageId: 'removeChildContent',
+              desc: 'Remove child content.',
               output: `
         <template>
           <div v-html="foo"></div>
         </template>
       `
+            }
+          ]
+        }
+      ]
+    },
+    {
+      // v-html directive and child element containing a comment
+      filename: 'test.vue',
+      code: `
+        <template>
+          <div v-html="foo">
+            <a @click="close">
+              <!-- <i class="icon-close"></i> -->
+              <span>x</span>
+            </a>
+          </div>
+        </template>
+      `,
+      errors: [
+        {
+          message:
+            'Child content is disallowed because it will be overwritten by the v-html directive.',
+          line: 3,
+          column: 29,
+          endLine: 8,
+          endColumn: 11,
+          suggestions: [
+            {
+              desc: 'Remove child content.',
+              output: `
+        <template>
+          <div v-html="foo"></div>
+        </template>
+      `
+            }
+          ]
+        }
+      ]
+    },
+    {
+      // v-text directive and child element containing a comment
+      filename: 'test.vue',
+      code: '<template><div v-text="foo"><p><!-- bar --></p></div></template>',
+      errors: [
+        {
+          message:
+            'Child content is disallowed because it will be overwritten by the v-text directive.',
+          line: 1,
+          column: 29,
+          endLine: 1,
+          endColumn: 48,
+          suggestions: [
+            {
+              desc: 'Remove child content.',
+              output: '<template><div v-text="foo"></div></template>'
             }
           ]
         }
@@ -196,7 +251,7 @@ ruleTester.run('no-child-content', rule, {
           endColumn: 32,
           suggestions: [
             {
-              messageId: 'removeChildContent',
+              desc: 'Remove child content.',
               output: '<template><div v-text="foo"></div></template>'
             }
           ]
@@ -218,7 +273,7 @@ ruleTester.run('no-child-content', rule, {
           endColumn: 29,
           suggestions: [
             {
-              messageId: 'removeChildContent',
+              desc: 'Remove child content.',
               output: '<template><div v-t="foo"></div></template>'
             }
           ]
@@ -240,7 +295,7 @@ ruleTester.run('no-child-content', rule, {
           endColumn: 32,
           suggestions: [
             {
-              messageId: 'removeChildContent',
+              desc: 'Remove child content.',
               output: '<template><div v-html="foo"></div></template>'
             }
           ]

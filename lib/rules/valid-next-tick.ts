@@ -27,7 +27,11 @@ function getVueNextTickNode(
   // Vue 3 Global API: import { nextTick as nt } from 'vue'; nt()
   const variable = findVariable(utils.getScope(context, identifier), identifier)
 
-  if (variable != null && variable.defs.length === 1) {
+  if (
+    variable != null &&
+    variable.defs.length === 1 &&
+    variable.references.some((ref) => ref.identifier === identifier)
+  ) {
     const def = variable.defs[0]
     if (
       def.type === 'ImportBinding' &&

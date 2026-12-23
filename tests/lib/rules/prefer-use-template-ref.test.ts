@@ -314,10 +314,7 @@ tester.run('prefer-use-template-ref', rule, {
       output: null,
       errors: [
         {
-          messageId: 'preferUseTemplateRef',
-          data: {
-            name: 'ref'
-          },
+          message: "Replace 'ref' with 'useTemplateRef'.",
           line: 7,
           column: 22,
           endLine: 7,
@@ -341,10 +338,7 @@ tester.run('prefer-use-template-ref', rule, {
       output: null,
       errors: [
         {
-          messageId: 'preferUseTemplateRef',
-          data: {
-            name: 'ref'
-          },
+          message: "Replace 'ref' with 'useTemplateRef'.",
           line: 9,
           column: 22,
           endLine: 9,
@@ -368,20 +362,14 @@ tester.run('prefer-use-template-ref', rule, {
       output: null,
       errors: [
         {
-          messageId: 'preferUseTemplateRef',
-          data: {
-            name: 'ref'
-          },
+          message: "Replace 'ref' with 'useTemplateRef'.",
           line: 8,
           column: 25,
           endLine: 8,
           endColumn: 30
         },
         {
-          messageId: 'preferUseTemplateRef',
-          data: {
-            name: 'ref'
-          },
+          message: "Replace 'ref' with 'useTemplateRef'.",
           line: 9,
           column: 22,
           endLine: 9,
@@ -410,10 +398,7 @@ tester.run('prefer-use-template-ref', rule, {
       output: null,
       errors: [
         {
-          messageId: 'preferUseTemplateRef',
-          data: {
-            name: 'ref'
-          },
+          message: "Replace 'ref' with 'useTemplateRef'.",
           line: 12,
           column: 28,
           endLine: 12,
@@ -435,10 +420,7 @@ tester.run('prefer-use-template-ref', rule, {
       output: null,
       errors: [
         {
-          messageId: 'preferUseTemplateRef',
-          data: {
-            name: 'shallowRef'
-          },
+          message: "Replace 'shallowRef' with 'useTemplateRef'.",
           line: 7,
           column: 22,
           endLine: 7,
@@ -464,10 +446,7 @@ tester.run('prefer-use-template-ref', rule, {
       output: null,
       errors: [
         {
-          messageId: 'preferUseTemplateRef',
-          data: {
-            name: 'ref'
-          },
+          message: "Replace 'ref' with 'useTemplateRef'.",
           line: 9,
           column: 28,
           endLine: 9,
@@ -494,10 +473,7 @@ tester.run('prefer-use-template-ref', rule, {
       output: null,
       errors: [
         {
-          messageId: 'preferUseTemplateRef',
-          data: {
-            name: 'ref'
-          },
+          message: "Replace 'ref' with 'useTemplateRef'.",
           line: 8,
           column: 20,
           endLine: 8,
@@ -524,10 +500,7 @@ tester.run('prefer-use-template-ref', rule, {
       output: null,
       errors: [
         {
-          messageId: 'preferUseTemplateRef',
-          data: {
-            name: 'ref'
-          },
+          message: "Replace 'ref' with 'useTemplateRef'.",
           line: 12,
           column: 20,
           endLine: 12,

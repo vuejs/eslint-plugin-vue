@@ -61,13 +61,13 @@ function getElementType(node: VElement): keyof Options {
 
 /**
  * Check whether the given element is empty or not.
- * This ignores whitespaces, doesn't ignore comments.
+ * Ignore only HTML whitespace. Vue preserves non-breaking spaces as text.
  */
 function isEmpty(node: VElement, sourceCode: SourceCode): boolean {
   const start = node.startTag.range[1]
   const end = node.endTag == null ? node.range[1] : node.endTag.range[0]
 
-  return sourceCode.text.slice(start, end).trim() === ''
+  return !/[^\t\n\f\r ]/u.test(sourceCode.text.slice(start, end))
 }
 
 export default {
