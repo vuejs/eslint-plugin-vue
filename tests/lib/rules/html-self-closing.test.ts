@@ -64,6 +64,14 @@ tester.run('html-self-closing', rule as RuleModule, {
     '<template><svg><path/></svg></template>',
     '<template><math><mspace/></math></template>',
 
+    // Vue preserves whitespace in <pre>, <textarea> and <title>.
+    '<template><pre> </pre></template>',
+    '<template><pre>\n\n</pre></template>',
+    '<template><pre><code><span>\n</span></code></pre></template>',
+    '<template><pre><MyComponent> </MyComponent></pre></template>',
+    '<template><textarea>\n  </textarea></template>',
+    '<template><title> </title></template>',
+
     // Vue preserves non-breaking spaces as text, including in slot content.
     '<template><span>\u{A0}</span></template>',
     '<template><MyComponent> \u{202F} </MyComponent></template>',
@@ -158,6 +166,62 @@ tester.run('html-self-closing', rule as RuleModule, {
           column: 2,
           endLine: 2,
           endColumn: 8
+        }
+      ]
+    },
+    // Elements with no content at all are still reported.
+    {
+      code: '<template><pre></pre><textarea></textarea></template>',
+      output: '<template><pre /><textarea /></template>',
+      errors: [
+        {
+          message: 'Require self-closing on HTML elements (<pre>).',
+          line: 1,
+          column: 16,
+          endLine: 1,
+          endColumn: 22
+        },
+        {
+          message: 'Require self-closing on HTML elements (<textarea>).',
+          line: 1,
+          column: 32,
+          endLine: 1,
+          endColumn: 43
+        }
+      ]
+    },
+    // Vue drops a newline right after <pre> and <textarea>.
+    {
+      code: '<template><pre>\n</pre><textarea>\r\n</textarea></template>',
+      output: '<template><pre /><textarea /></template>',
+      errors: [
+        {
+          message: 'Require self-closing on HTML elements (<pre>).',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 7
+        },
+        {
+          message: 'Require self-closing on HTML elements (<textarea>).',
+          line: 3,
+          column: 1,
+          endLine: 3,
+          endColumn: 12
+        }
+      ]
+    },
+    // Vue condenses whitespace in SVG <title>.
+    {
+      code: '<template><svg><title> </title></svg></template>',
+      output: '<template><svg><title /></svg></template>',
+      errors: [
+        {
+          message: 'Require self-closing on SVG elements (<title>).',
+          line: 1,
+          column: 24,
+          endLine: 1,
+          endColumn: 32
         }
       ]
     },
