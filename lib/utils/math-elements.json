@@ -1,8 +1,9 @@
 [
-  "math",
-  "maction",
+  "a",
   "annotation",
   "annotation-xml",
+  "maction",
+  "math",
   "menclose",
   "merror",
   "mfenced",
@@ -18,17 +19,17 @@
   "mroot",
   "mrow",
   "ms",
-  "semantics",
   "mspace",
   "msqrt",
   "mstyle",
   "msub",
-  "msup",
   "msubsup",
+  "msup",
   "mtable",
   "mtd",
   "mtext",
   "mtr",
   "munder",
-  "munderover"
+  "munderover",
+  "semantics"
 ]

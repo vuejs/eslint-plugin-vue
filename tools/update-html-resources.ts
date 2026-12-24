@@ -18,11 +18,13 @@ async function main() {
   const bcd: {
     html: { elements: Record<string, CompatData> }
     svg: { elements: Record<string, CompatData> }
+    mathml: { elements: Record<string, CompatData> }
   } = JSON.parse(bcdJson)
 
   updateDeprecatedHTMLElements()
   updateHTMLElements()
   updateSVGElements()
+  updateMathMLElements()
 
   // ------------------------------------------------------------------------------
   // Update deprecated-html-elements.json
@@ -133,6 +135,33 @@ async function main() {
       SVG_ELEMENTS_PATH,
       `${JSON.stringify(
         [...elements].sort((a, b) => a.localeCompare(b)),
+        null,
+        2
+      )}\n`,
+      'utf8'
+    )
+  }
+
+  // ------------------------------------------------------------------------------
+  // Update math-elements.json
+  // ------------------------------------------------------------------------------
+  function updateMathMLElements() {
+    const MATH_ELEMENTS_PATH = path.resolve(
+      import.meta.dirname,
+      '../lib/utils/math-elements.json'
+    )
+    // Unlike for HTML and SVG, keep the deprecated elements (e.g. `<mfenced>`):
+    // Vue still treats them as native elements, not as components.
+    const elements = Object.keys(bcd.mathml.elements)
+
+    if (elements.length === 0) {
+      throw new Error('No MathML elements found')
+    }
+
+    fs.writeFileSync(
+      MATH_ELEMENTS_PATH,
+      `${JSON.stringify(
+        elements.sort((a, b) => a.localeCompare(b)),
         null,
         2
       )}\n`,
