@@ -35,6 +35,19 @@ tester.run('component-name-in-template-casing', rule, {
       `
     },
 
+    {
+      code: '<template><expand-icon v-pre></expand-icon></template>',
+      options: ['PascalCase', { registeredComponentsOnly: false }]
+    },
+    {
+      filename: 'test.vue',
+      code: '<script setup>import MyBtn from "./MyBtn.vue"</script><template><div v-pre><my-btn /></div></template>'
+    },
+    {
+      code: '<template><div v-pre><MyBtn /></div><my-btn /></template>',
+      options: ['kebab-case', { registeredComponentsOnly: false }]
+    },
+
     // element types test
     {
       code: '<template><div/></template>',
@@ -297,6 +310,144 @@ tester.run('component-name-in-template-casing', rule, {
     }
   ],
   invalid: [
+    {
+      filename: 'test.vue',
+      code: '<script setup>defineProps({ motion: Object })</script>\n<template><motion.div /></template>',
+      output: null,
+      options: ['PascalCase', { registeredComponentsOnly: false }],
+      errors: [
+        {
+          message: 'Component name "motion.div" is not PascalCase.',
+          line: 2,
+          column: 11,
+          endLine: 2,
+          endColumn: 22
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: '<script setup>defineModel("motion")</script>\n<template><motion.div /></template>',
+      output: null,
+      options: ['PascalCase', { registeredComponentsOnly: false }],
+      errors: [
+        {
+          message: 'Component name "motion.div" is not PascalCase.',
+          line: 2,
+          column: 11,
+          endLine: 2,
+          endColumn: 22
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: '<script setup>defineProps(["motion.div"])</script>\n<template><motion.div /></template>',
+      output: null,
+      options: ['PascalCase', { registeredComponentsOnly: false }],
+      errors: [
+        {
+          message: 'Component name "motion.div" is not PascalCase.',
+          line: 2,
+          column: 11,
+          endLine: 2,
+          endColumn: 22
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: "<script setup>import Mesh from './Mesh.vue'</script>\n<template><Mesh /></template>",
+      output: null,
+      options: ['kebab-case', { registeredComponentsOnly: false }],
+      errors: [
+        {
+          message: 'Component name "Mesh" is not kebab-case.',
+          line: 2,
+          column: 11,
+          endLine: 2,
+          endColumn: 16
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: "<script setup>import { motion } from 'motion-v'</script>\n<template><motion.div /></template>",
+      output: null,
+      options: [
+        'PascalCase',
+        { registeredComponentsOnly: false, globals: ['Motion.div'] }
+      ],
+      errors: [
+        {
+          message: 'Component name "motion.div" is not PascalCase.',
+          line: 2,
+          column: 11,
+          endLine: 2,
+          endColumn: 22
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: '<script setup>const props = defineProps(["icon"])</script>\n<template><props.icon /></template>',
+      output: null,
+      options: ['PascalCase', { globals: ['/^props/'] }],
+      errors: [
+        {
+          message: 'Component name "props.icon" is not PascalCase.',
+          line: 2,
+          column: 11,
+          endLine: 2,
+          endColumn: 22
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: "<script setup>import { Panel, panel } from './components'</script>\n<template><Panel.Link /></template>",
+      output: null,
+      options: ['kebab-case'],
+      errors: [
+        {
+          message: 'Component name "Panel.Link" is not kebab-case.',
+          line: 2,
+          column: 11,
+          endLine: 2,
+          endColumn: 22
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: '<script setup>import Button from "./Button.vue"</script><template><Button /></template>',
+      output: null,
+      options: ['kebab-case'],
+      errors: [
+        {
+          message: 'Component name "Button" is not kebab-case.',
+          line: 1,
+          column: 67,
+          endLine: 1,
+          endColumn: 74
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: '<template><Input></Input></template>',
+      output: null,
+      options: ['kebab-case', { registeredComponentsOnly: false }],
+      errors: [
+        {
+          message: 'Component name "Input" is not kebab-case.',
+          line: 1,
+          column: 11,
+          endLine: 1,
+          endColumn: 17
+        }
+      ]
+    },
     {
       filename: 'test.vue',
       code: `
