@@ -273,7 +273,25 @@ ruleTester.run('this-in-template', rule, {
           options
         }
       ]
-    })
+    }),
+    // A local variable with the same name hides the component's property.
+    ...[
+      'foo => this.foo = foo',
+      '(bar, { foo }) => this.foo = foo',
+      '({ bar: [foo = 1] }) => this.foo = foo',
+      '(...foo) => this.foo = foo',
+      'foo => bar(() => this.foo = foo)',
+      'function (foo) { this.foo = foo }',
+      'function foo() { this.foo = 1 }',
+      '() => { const { foo } = bar; this.foo = foo }',
+      'const foo = bar(); this.foo = foo',
+      'bar(); function foo() {} this.foo = foo',
+      'class foo {} this.foo = foo',
+      'for (const foo of bar) this.foo = foo',
+      'for (const foo in bar) this.foo = foo',
+      'for (let foo = 0; foo < 3; foo++) this.foo = foo',
+      'try { bar() } catch (foo) { this.foo = foo }'
+    ].map((handler) => `<template><div @click="${handler}"></div></template>`)
   ],
   invalid: [
     ...createInvalidTests('this.', [], "Unexpected usage of 'this'."),
@@ -324,6 +342,48 @@ ruleTester.run('this-in-template', rule, {
           column: 31,
           endLine: 1,
           endColumn: 35
+        }
+      ]
+    },
+    {
+      code: '<template><div @click="foo => this.bar = foo"></div></template>',
+      output: '<template><div @click="foo => bar = foo"></div></template>',
+      errors: [
+        {
+          message: "Unexpected usage of 'this'.",
+          line: 1,
+          column: 31,
+          endLine: 1,
+          endColumn: 35
+        }
+      ]
+    },
+    {
+      // The variable is not visible outside of the function that declares it.
+      code: '<template><div :a="b(foo => foo, this.foo)"></div></template>',
+      output: '<template><div :a="b(foo => foo, foo)"></div></template>',
+      errors: [
+        {
+          message: "Unexpected usage of 'this'.",
+          line: 1,
+          column: 34,
+          endLine: 1,
+          endColumn: 38
+        }
+      ]
+    },
+    {
+      // `foo` is only the key that the parameter is read from.
+      code: '<template><div @click="({ foo: bar }) => this.foo = bar"></div></template>',
+      output:
+        '<template><div @click="({ foo: bar }) => foo = bar"></div></template>',
+      errors: [
+        {
+          message: "Unexpected usage of 'this'.",
+          line: 1,
+          column: 42,
+          endLine: 1,
+          endColumn: 46
         }
       ]
     }
