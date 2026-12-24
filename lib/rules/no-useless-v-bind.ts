@@ -7,6 +7,37 @@ import utils from '../utils/index.ts'
 const DOUBLE_QUOTES_RE = /"/gu
 const SINGLE_QUOTES_RE = /'/gu
 
+/**
+ * Get the name of the given attribute as written, since Vue compares static
+ * names case-sensitively.
+ */
+function getRawName(attribute: VAttribute | VDirective): string | null {
+  if (!attribute.directive) {
+    return attribute.key.rawName
+  }
+  const { name, argument } = attribute.key
+  return name.name === 'bind' && argument?.type === 'VIdentifier'
+    ? argument.rawName
+    : null
+}
+
+/**
+ * Check whether the element has another attribute with the same name that is
+ * static, or a string literal binding that may become static in the same fix
+ * pass. Vue fails to compile a template with such duplicates.
+ */
+function hasSameStaticName(node: VDirective): boolean {
+  const rawName = getRawName(node)
+  return node.parent.attributes.some(
+    (attribute) =>
+      attribute !== node &&
+      getRawName(attribute) === rawName &&
+      (!attribute.directive ||
+        (attribute.value?.expression != null &&
+          utils.isStringLiteral(attribute.value.expression)))
+  )
+}
+
 export default {
   meta: {
     type: 'suggestion',
@@ -98,7 +129,7 @@ export default {
         node,
         messageId: 'unexpected',
         *fix(fixer) {
-          if (hasComment || hasEscape) {
+          if (hasComment || hasEscape || hasSameStaticName(node)) {
             // cannot fix
             return
           }

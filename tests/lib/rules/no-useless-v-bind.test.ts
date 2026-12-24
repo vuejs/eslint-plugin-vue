@@ -53,6 +53,91 @@ tester.run('no-useless-v-bind', rule, {
   ],
   invalid: [
     {
+      code: '<template><svg viewBox="0 0 1 1" :viewBox="\'0 0 2 2\'" /></template>',
+      output: null,
+      errors: [
+        {
+          message: 'Unexpected `v-bind` with a string literal value.',
+          line: 1,
+          column: 34,
+          endLine: 1,
+          endColumn: 54
+        }
+      ]
+    },
+    {
+      code: '<template><div :class="foo" v-bind:class="\'bar\'" /></template>',
+      output: '<template><div :class="foo" class="bar" /></template>',
+      errors: [
+        {
+          message: 'Unexpected `v-bind` with a string literal value.',
+          line: 1,
+          column: 29,
+          endLine: 1,
+          endColumn: 49
+        }
+      ]
+    },
+    {
+      code: '<template><div class="a" :id="\'b\'" v-bind="$attrs" /></template>',
+      output: '<template><div class="a" id="b" v-bind="$attrs" /></template>',
+      errors: [
+        {
+          message: 'Unexpected `v-bind` with a string literal value.',
+          line: 1,
+          column: 26,
+          endLine: 1,
+          endColumn: 35
+        }
+      ]
+    },
+    {
+      code: '<template><div class="red" :class="\'bold\'" /></template>',
+      output: null,
+      errors: [
+        {
+          message: 'Unexpected `v-bind` with a string literal value.',
+          line: 1,
+          column: 28,
+          endLine: 1,
+          endColumn: 43
+        }
+      ]
+    },
+    {
+      code: '<template><div v-bind:style="\'color:red\'" style="display:block" /></template>',
+      output: null,
+      errors: [
+        {
+          message: 'Unexpected `v-bind` with a string literal value.',
+          line: 1,
+          column: 16,
+          endLine: 1,
+          endColumn: 42
+        }
+      ]
+    },
+    {
+      code: '<template><div :class="\'a\'" v-bind:class="\'b\'" /></template>',
+      output: null,
+      errors: [
+        {
+          message: 'Unexpected `v-bind` with a string literal value.',
+          line: 1,
+          column: 16,
+          endLine: 1,
+          endColumn: 28
+        },
+        {
+          message: 'Unexpected `v-bind` with a string literal value.',
+          line: 1,
+          column: 29,
+          endLine: 1,
+          endColumn: 47
+        }
+      ]
+    },
+    {
       code: `
       <template>
         <div :id="'foo'" />
