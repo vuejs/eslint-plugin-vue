@@ -224,7 +224,9 @@ function create(context: RuleContext) {
    */
   function moveNodeToLast(fixer: RuleFixer, node: ASTNode, target: ASTNode) {
     // get comments under tokens(if any)
-    const beforeNodeToken = sourceCode.getTokenBefore(node)
+    const beforeNodeToken = skipTrailingComments(
+      sourceCode.getTokenBefore(node)
+    )
     const nodeComment = sourceCode.getTokenAfter(beforeNodeToken, {
       includeComments: true
     })
@@ -253,7 +255,9 @@ function create(context: RuleContext) {
    */
   function moveNodeBefore(fixer: RuleFixer, node: ASTNode, target: ASTNode) {
     // get comments under tokens(if any)
-    const beforeNodeToken = sourceCode.getTokenBefore(node)
+    const beforeNodeToken = skipTrailingComments(
+      sourceCode.getTokenBefore(node)
+    )
     const nodeComment = sourceCode.getTokenAfter(beforeNodeToken, {
       includeComments: true
     })
@@ -264,7 +268,9 @@ function create(context: RuleContext) {
     const cutStart = getLineStartIndex(nodeComment, beforeNodeToken)
     const cutEnd = getLineStartIndex(nextNodeComment, node)
     // get space before target
-    const beforeTargetToken = sourceCode.getTokenBefore(target)
+    const beforeTargetToken = skipTrailingComments(
+      sourceCode.getTokenBefore(target)
+    )
     const targetComment = sourceCode.getTokenAfter(beforeTargetToken, {
       includeComments: true
     })
@@ -282,14 +288,33 @@ function create(context: RuleContext) {
   }
 
   /**
+   * Get the last comment that follows "token" at the end of its line, or
+   * "token" itself. Such a comment belongs to "token", not to the next node.
+   */
+  function skipTrailingComments(token: ASTNode | Token) {
+    const { line } = token.loc.end
+    if (sourceCode.getTokenAfter(token)?.loc.start.line === line) {
+      return token
+    }
+
+    let last: ASTNode | Token | Comment = token
+    for (const comment of sourceCode.getCommentsAfter(token)) {
+      if (comment.loc.start.line !== line) break
+      last = comment
+    }
+    return last
+  }
+
+  /**
    * Get result text to insert
    */
   function getInsertText(textNode: string, target: ASTNode) {
-    const afterTargetComment = sourceCode.getTokenAfter(target, {
+    const targetEnd = skipTrailingComments(target)
+    const afterTargetComment = sourceCode.getTokenAfter(targetEnd, {
       includeComments: true
     })
     const afterText = sourceCode.text.slice(
-      target.range[1],
+      targetEnd.range[1],
       afterTargetComment.range[0]
     )
     // handle case when a();b() -> b()a();
