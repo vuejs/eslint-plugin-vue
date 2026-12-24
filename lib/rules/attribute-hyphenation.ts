@@ -29,6 +29,21 @@ function getAttributeName(node: VDirective | VAttribute): string | null {
     : null
 }
 
+/**
+ * Checks whether the given element or one of its ancestors has `v-pre`.
+ * Vue does not compile such elements and renders their attributes as written.
+ */
+function isInVPre(element: VElement): boolean {
+  let node: VElement | VDocumentFragment = element
+  while (node.type === 'VElement') {
+    if (utils.hasDirective(node, 'pre')) {
+      return true
+    }
+    node = node.parent
+  }
+  return false
+}
+
 export default {
   meta: {
     type: 'suggestion',
@@ -126,7 +141,8 @@ export default {
         const element = node.parent.parent
         if (
           (!utils.isCustomComponent(element) && element.name !== 'slot') ||
-          isIgnoredTagName(element.rawName)
+          isIgnoredTagName(element.rawName) ||
+          isInVPre(element)
         )
           return
 

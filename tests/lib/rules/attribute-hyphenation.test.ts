@@ -113,6 +113,30 @@ ruleTester.run('attribute-hyphenation', rule, {
       </template>
       `,
       options: ['always', { ignoreTags: ['VueComponent', '/^custom-/'] }]
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <template>
+        <div v-pre>
+          <custom :myProp="prop" myAttr="foo" @myEvent="bar"></custom>
+        </div>
+        <custom myProp="prop" v-pre></custom>
+      </template>
+      `,
+      options: ['always']
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <template>
+        <div v-pre>
+          <custom :my-prop="prop" my-attr="foo"></custom>
+        </div>
+        <custom my-prop="prop" v-pre></custom>
+      </template>
+      `,
+      options: ['never']
     }
   ],
 
@@ -592,6 +616,31 @@ ruleTester.run('attribute-hyphenation', rule, {
           column: 17,
           endLine: 3,
           endColumn: 23
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <template>
+        <div v-pre><custom myProp="prop"></custom></div>
+        <custom myProp="prop"></custom>
+      </template>
+      `,
+      output: `
+      <template>
+        <div v-pre><custom myProp="prop"></custom></div>
+        <custom my-prop="prop"></custom>
+      </template>
+      `,
+      options: ['always'],
+      errors: [
+        {
+          message: "Attribute 'myProp' must be hyphenated.",
+          line: 4,
+          column: 17,
+          endLine: 4,
+          endColumn: 30
         }
       ]
     }
