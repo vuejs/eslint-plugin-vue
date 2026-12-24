@@ -52,6 +52,24 @@ const unreferencedOptions = {
 
 tester.run('no-unused-properties', rule, {
   valid: [
+    {
+      filename: 'test.vue',
+      code: `
+        <script setup lang="ts">
+        const props = withDefaults(
+          defineProps<{ height?: string; barWidth?: number }>(),
+          { height: '300px', barWidth: 20 }
+        )
+        </script>
+        <style scoped lang="scss">
+        .chart { height: v-bind('props.height'); }
+        .bar { border-radius: v-bind('props.barWidth / 2 + "px"'); }
+        </style>
+      `,
+      languageOptions: {
+        parserOptions: { parser: '@typescript-eslint/parser' }
+      }
+    },
     // vuex getters
     {
       filename: 'test.vue',
@@ -2712,6 +2730,48 @@ tester.run('no-unused-properties', rule, {
     }
   ],
   invalid: [
+    {
+      filename: 'test.vue',
+      code: `
+        <template><div /></template>
+        <script setup>
+        const input = defineProps({ tone: String, unused: String })
+        </script>
+        <style>
+        .label { color: v-bind(input.tone); }
+        </style>
+      `,
+      errors: [
+        {
+          message: "'unused' of property found, but never used.",
+          line: 4,
+          column: 51,
+          endLine: 4,
+          endColumn: 57
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: `
+        <script setup>
+        defineProps({ tone: String })
+        const props = { tone: 'red' }
+        </script>
+        <style>
+        .label { color: v-bind('props.tone'); }
+        </style>
+      `,
+      errors: [
+        {
+          message: "'tone' of property found, but never used.",
+          line: 3,
+          column: 23,
+          endLine: 3,
+          endColumn: 27
+        }
+      ]
+    },
     // vuex unused mutations
     {
       filename: 'test.vue',
