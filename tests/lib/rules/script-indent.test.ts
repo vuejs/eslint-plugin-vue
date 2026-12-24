@@ -227,6 +227,47 @@ tester.run(
 
     // Invalid
     [
+      {
+        filename: 'test.vue',
+        code: unIndent`
+        <script>
+        const object = {
+        ignored: [],
+        first: 1,
+        nested: {},
+        last: 2
+        }
+        </script>
+      `,
+        output: unIndent`
+        <script>
+        const object = {
+        ignored: [],
+          first: 1,
+        nested: {},
+          last: 2
+        }
+        </script>
+      `,
+        options: [
+          2,
+          {
+            ignores: [
+              "Property[value.type='ArrayExpression'], Property[value.type='ObjectExpression']"
+            ]
+          }
+        ],
+        errors: [
+          {
+            message: 'Expected indentation of 2 spaces but found 0 spaces.',
+            line: 4
+          },
+          {
+            message: 'Expected indentation of 2 spaces but found 0 spaces.',
+            line: 6
+          }
+        ]
+      },
       // TemplateLiteral
       {
         filename: 'test.vue',
