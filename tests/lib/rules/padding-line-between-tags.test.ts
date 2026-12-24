@@ -1513,6 +1513,47 @@ tester.run('padding-line-between-tags', rule, {
       code: `
       <template>
         <div>
+          <b>Name:</b> <span>{{ name }}</span>
+        </div>
+      </template>
+      `,
+      output: null,
+      errors: [
+        {
+          message: 'Expected blank line before this tag.',
+          line: 4,
+          column: 24,
+          endLine: 4,
+          endColumn: 47
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <template>
+        <div>
+          <b>Note</b>: see the
+          <a href="/docs">docs</a>
+        </div>
+      </template>
+      `,
+      output: null,
+      errors: [
+        {
+          message: 'Expected blank line before this tag.',
+          line: 5,
+          column: 11,
+          endLine: 5,
+          endColumn: 35
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <template>
+        <div>
           </div>A
 
           C<div />
