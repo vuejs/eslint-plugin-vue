@@ -420,6 +420,36 @@ tester.run('prefer-separate-static-class', rule, {
           endColumn: 32
         }
       ]
+    },
+    {
+      filename: 'test.vue',
+      code: `<template><div :class="[('foo'), active]" /></template>`,
+      output: `<template><div class="foo" :class="[active]" /></template>`,
+      errors: [
+        {
+          message:
+            'Static class "foo" should be in a static `class` attribute.',
+          line: 1,
+          column: 26,
+          endLine: 1,
+          endColumn: 31
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: `<template><div :class="[active, (({ foo: true }))]" /></template>`,
+      output: `<template><div class="foo" :class="[active]" /></template>`,
+      errors: [
+        {
+          message:
+            'Static class "foo" should be in a static `class` attribute.',
+          line: 1,
+          column: 37,
+          endLine: 1,
+          endColumn: 40
+        }
+      ]
     }
   ]
 })

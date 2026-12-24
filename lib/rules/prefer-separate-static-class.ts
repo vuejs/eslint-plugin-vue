@@ -89,26 +89,38 @@ function* removeNodeWithComma(
   tokenStore: ParserServices.TokenStore,
   node: ASTNode
 ) {
-  const prevToken = tokenStore.getTokenBefore(node)
+  // Grouping parentheses are outside the expression's range.
+  const range: Range = [...node.range]
+  let prevToken = tokenStore.getTokenBefore(node)
+  let nextToken = tokenStore.getTokenAfter(node)
+  while (
+    prevToken.type === 'Punctuator' &&
+    prevToken.value === '(' &&
+    nextToken.type === 'Punctuator' &&
+    nextToken.value === ')'
+  ) {
+    range[0] = prevToken.range[0]
+    range[1] = nextToken.range[1]
+    prevToken = tokenStore.getTokenBefore(prevToken)
+    nextToken = tokenStore.getTokenAfter(nextToken)
+  }
   if (prevToken.type === 'Punctuator' && prevToken.value === ',') {
-    yield fixer.removeRange([prevToken.range[0], node.range[1]])
+    yield fixer.removeRange([prevToken.range[0], range[1]])
     return
   }
 
-  const [nextToken, nextNextToken] = tokenStore.getTokensAfter(node, {
-    count: 2
-  })
+  const nextNextToken = tokenStore.getTokenAfter(nextToken)
   if (
     nextToken.type === 'Punctuator' &&
     nextToken.value === ',' &&
     (nextNextToken.type !== 'Punctuator' ||
       (nextNextToken.value !== ']' && nextNextToken.value !== '}'))
   ) {
-    yield fixer.removeRange([node.range[0], nextNextToken.range[0]])
+    yield fixer.removeRange([range[0], nextNextToken.range[0]])
     return
   }
 
-  yield fixer.remove(node)
+  yield fixer.removeRange(range)
 }
 
 export default {
