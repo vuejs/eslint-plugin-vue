@@ -1302,6 +1302,107 @@ tester.run('define-macros-order', rule, {
           ]
         }
       ]
+    },
+    {
+      // comments at the end of a line stay with their statement
+      filename: 'test.vue',
+      code: `
+        <script setup>
+          import { useStore } from './store' // store
+          const store = useStore()
+
+          const LIMIT = 10 * 1024 // 10KB
+
+          // props
+          const props = defineProps(['path'])
+
+          const url = props.path
+        </script>
+      `,
+      output: `
+        <script setup>
+          import { useStore } from './store' // store
+          // props
+          const props = defineProps(['path'])
+
+          const store = useStore()
+
+          const LIMIT = 10 * 1024 // 10KB
+
+          const url = props.path
+        </script>
+      `,
+      errors: [
+        {
+          message: notAtTopMessage('defineProps'),
+          line: 9,
+          column: 11,
+          endLine: 9,
+          endColumn: 46
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: `
+        <script setup>
+          const LIMIT = 10 * 1024 /* 10KB */ // limit
+
+          const props = defineProps(['path'])
+          const url = props.path
+        </script>
+      `,
+      output: `
+        <script setup>
+          const props = defineProps(['path'])
+
+          const LIMIT = 10 * 1024 /* 10KB */ // limit
+
+          const url = props.path
+        </script>
+      `,
+      errors: [
+        {
+          message: notAtTopMessage('defineProps'),
+          line: 5,
+          column: 11,
+          endLine: 5,
+          endColumn: 46
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: `
+        <script setup>
+          const count = ref(0) // count
+          defineExpose({ count })
+          load()
+        </script>
+      `,
+      output: null,
+      options: optionsExposeLast,
+      errors: [
+        {
+          message: defineExposeNotTheLast,
+          line: 4,
+          column: 11,
+          endLine: 4,
+          endColumn: 34,
+          suggestions: [
+            {
+              desc: putExposeAtBottom,
+              output: `
+        <script setup>
+          const count = ref(0) // count
+          load()
+          defineExpose({ count })
+        </script>
+      `
+            }
+          ]
+        }
+      ]
     }
   ]
 })
