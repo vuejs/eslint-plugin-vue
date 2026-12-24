@@ -41,6 +41,30 @@ function isFragmentTemplateAttribute(attr: VAttribute | VDirective) {
   return keyName === 'slot'
 }
 
+function isUsedCacheDirective(attr: VDirective) {
+  const name = attr.key.name.name
+  if (name !== 'memo' && name !== 'once') {
+    return false
+  }
+
+  const element = attr.parent.parent
+  if (
+    utils.hasDirective(element, 'slot') ||
+    utils.hasDirective(element, 'slot-scope') ||
+    utils.hasDirective(element, 'scope')
+  ) {
+    return false
+  }
+
+  const hasFor = utils.hasDirective(element, 'for')
+  // Only the first branch of a v-if chain can cache it with v-once.
+  return name === 'memo'
+    ? hasFor
+    : (hasFor || utils.hasDirective(element, 'if')) &&
+        !utils.hasDirective(element, 'else-if') &&
+        !utils.hasDirective(element, 'else')
+}
+
 export default {
   meta: {
     type: 'problem',
@@ -67,6 +91,9 @@ export default {
 
         for (const attr of node.attributes) {
           if (isFragmentTemplateAttribute(attr)) {
+            continue
+          }
+          if (attr.directive && isUsedCacheDirective(attr)) {
             continue
           }
           const keyName = getKeyName(attr)
