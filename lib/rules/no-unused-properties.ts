@@ -433,6 +433,18 @@ export default {
           const propertyReferences =
             propertyReferenceExtractor.extractFromPattern(propsReferencePattern)
           container.propertyReferencesForProps.push(propertyReferences)
+
+          const styleVars = getStyleVariablesContext(context)
+          if (!styleVars || propsReferencePattern.type !== 'Identifier') {
+            return
+          }
+          const styleReferences =
+            propertyReferenceExtractor.extractFromStyleVariablesContext(
+              styleVars
+            )
+          container.propertyReferencesForProps.push(
+            styleReferences.getNest(propsReferencePattern.name)
+          )
         },
         onDefineModelEnter(node, model) {
           if (!groups.has('props')) {
