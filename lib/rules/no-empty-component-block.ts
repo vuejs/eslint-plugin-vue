@@ -83,7 +83,14 @@ export default {
                 blockName: componentBlock.name
               },
               fix(fixer) {
-                return fixer.remove(componentBlock)
+                // HTML comments don't appear in the block's children.
+                return documentFragment.comments.some(
+                  (comment) =>
+                    comment.range[0] >= componentBlock.range[0] &&
+                    comment.range[1] <= componentBlock.range[1]
+                )
+                  ? null
+                  : fixer.remove(componentBlock)
               }
             })
           }

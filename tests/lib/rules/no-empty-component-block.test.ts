@@ -332,6 +332,45 @@ tester.run('no-empty-component-block', rule, {
           endColumn: 64
         }
       ]
+    },
+    {
+      code: '<!-- outside --><template></template>',
+      output: '<!-- outside -->',
+      errors: [
+        {
+          message: '`<template>` is empty. Empty block is not allowed.',
+          line: 1,
+          column: 17,
+          endLine: 1,
+          endColumn: 38
+        }
+      ]
+    },
+    {
+      code: '<template> <!-- keep --></template>',
+      output: null,
+      errors: [
+        {
+          message: '`<template>` is empty. Empty block is not allowed.',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 36
+        }
+      ]
+    },
+    {
+      code: '<template><!-- keep --></template>',
+      output: null,
+      errors: [
+        {
+          message: '`<template>` is empty. Empty block is not allowed.',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 35
+        }
+      ]
     }
   ]
 })
