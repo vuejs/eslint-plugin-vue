@@ -5,6 +5,7 @@
 import type { ComponentModel, GroupName } from '../utils/index.ts'
 import { findVariable } from '@eslint-community/eslint-utils'
 import utils from '../utils/index.ts'
+import { isTypeOnlyVariable } from '../utils/scope.ts'
 
 const GROUP_NAMES: GroupName[] = [
   'props',
@@ -232,6 +233,7 @@ export default {
             if (
               !variable ||
               variable.defs.length === 0 ||
+              isTypeOnlyVariable(variable) ||
               variable.defs.some(
                 (def) =>
                   // Reading the props object does not make the declaration an alias
@@ -275,7 +277,12 @@ export default {
             usedNames.add(name)
 
             const variable = findVariable(utils.getScope(context, node), name)
-            if (!variable || variable.defs.length === 0) continue
+            if (
+              !variable ||
+              variable.defs.length === 0 ||
+              isTypeOnlyVariable(variable)
+            )
+              continue
 
             const modelPattern = getPropsPattern(node)
             const modelReferences = [
