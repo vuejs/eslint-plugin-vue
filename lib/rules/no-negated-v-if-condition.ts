@@ -67,30 +67,51 @@ export default {
 
     const processedPairs = new Set()
 
-    function getConvertedCondition(expression: Expression): string {
+    /**
+     * Get the text of the directive value with the negation removed.
+     * Only the negating token is changed, so the quotes, parentheses and
+     * comments of the original value are kept as is.
+     */
+    function getConvertedValueText(
+      value: VExpressionContainer,
+      expression: Expression
+    ): string | null {
+      const valueText = sourceCode.text.slice(value.range[0], value.range[1])
+      let start: number
+      let replacement: string
+
       if (
         expression.type === 'UnaryExpression' &&
         expression.operator === '!'
       ) {
-        return sourceCode.text.slice(
-          expression.range[0] + 1,
-          expression.range[1]
+        // Remove `!`
+        start = expression.range[0]
+        replacement = ''
+      } else if (
+        expression.type === 'BinaryExpression' &&
+        (expression.operator === '!=' || expression.operator === '!==')
+      ) {
+        // `!=` -> `==`, `!==` -> `===`
+        const tokenStore = sourceCode.parserServices.getTemplateBodyTokenStore()
+        const operatorToken = tokenStore.getFirstTokenBetween(
+          expression.left,
+          expression.right,
+          (token) => token.value === expression.operator
         )
+        if (!operatorToken) {
+          return null
+        }
+        start = operatorToken.range[0]
+        replacement = '='
+      } else {
+        return null
       }
 
-      if (expression.type === 'BinaryExpression') {
-        const left = sourceCode.getText(expression.left)
-        const right = sourceCode.getText(expression.right)
-
-        if (expression.operator === '!=') {
-          return `${left} == ${right}`
-        }
-        if (expression.operator === '!==') {
-          return `${left} === ${right}`
-        }
-      }
-
-      return sourceCode.getText(expression)
+      return (
+        valueText.slice(0, start - value.range[0]) +
+        replacement +
+        valueText.slice(start - value.range[0] + 1)
+      )
     }
 
     function checkNegatedCondition(node: VIfDirective) {
@@ -132,12 +153,10 @@ export default {
       elseElement: VElement,
       expression: Expression
     ) {
-      const convertedCondition = getConvertedCondition(expression)
-
       const ifDir = getDirective(ifElement)
       const elseDir = getDirective(elseElement)
 
-      if (!ifDir || !elseDir) {
+      if (!elseDir || !ifDir?.value) {
         return
       }
 
@@ -152,7 +171,16 @@ export default {
         elseElement.range[1]
       )
 
-      const newIfDirective = `v-${ifDirectiveName}="${convertedCondition}"`
+      const newIfValueText = getConvertedValueText(ifDir.value, expression)
+      if (newIfValueText === null) {
+        return
+      }
+
+      // Keep the original `=` and the quotes of the value.
+      const newIfDirective = `v-${ifDirectiveName}${sourceCode.text.slice(
+        ifDir.key.range[1],
+        ifDir.value.range[0]
+      )}${newIfValueText}`
       const newIfText =
         elseText.slice(0, elseDir.range[0] - elseElement.range[0]) +
         newIfDirective +
