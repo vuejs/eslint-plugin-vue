@@ -56,7 +56,7 @@ Attributes bound with the `.prop` or `.attr` modifier (e.g. `:myProp.prop`) are 
 
 - `"always"` (default) ... Use hyphenated attribute name.
 - `"never"` ... Don't use hyphenated attribute name.
-- `"ignore"` ... Array of attribute names that don't need to follow the specified casing.
+- `"ignore"` ... Array of attribute names or regular expression patterns (e.g. `/ID$/`) that don't need to follow the specified casing.
 - `"ignoreTags"` ... Array of tag names whose attributes don't need to follow the specified casing.
 
 ### `"always"`
@@ -115,6 +115,25 @@ Don't use hyphenated name but allow custom attributes
 
   <!-- ✗ BAD -->
   <MyComponent my-prop="prop" />
+</template>
+```
+
+</eslint-code-block>
+
+### `"always", { "ignore": ["/ID$/"] }`
+
+Use hyphenated attribute name but allow attributes that match the pattern
+
+<eslint-code-block fix :rules="{'vue/attribute-hyphenation': ['error', 'always', { ignore: ['/ID$/'] }]}">
+
+```vue
+<template>
+  <!-- ✓ GOOD -->
+  <MyComponent my-prop="prop" />
+  <MyComponent companyID="prop" />
+
+  <!-- ✗ BAD -->
+  <MyComponent myProp="prop" />
 </template>
 ```
 

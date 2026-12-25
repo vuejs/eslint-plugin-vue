@@ -45,6 +45,17 @@ ruleTester.run('attribute-hyphenation', rule, {
       options: ['never', { ignore: ['custom-hyphen', 'second-custom'] }]
     },
     {
+      // https://github.com/vuejs/eslint-plugin-vue/issues/2249
+      filename: 'test.vue',
+      code: '<template><div><custom userID="1" :companyID="id" v-model:ownerID="owner"></custom></div></template>',
+      options: ['always', { ignore: ['/ID$/'] }]
+    },
+    {
+      filename: 'test.vue',
+      code: '<template><div><custom custom-prop="foo" my-prop="bar"></custom></div></template>',
+      options: ['never', { ignore: ['/^custom-/', 'my-prop'] }]
+    },
+    {
       filename: 'test.vue',
       code: '<template><my-component :[fooBar]></my-component></template>',
       options: ['always']
@@ -269,6 +280,22 @@ ruleTester.run('attribute-hyphenation', rule, {
           column: 24,
           endLine: 1,
           endColumn: 44
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: '<template><div><custom :companyID="id" :companyIDs="ids"></custom></div></template>',
+      output:
+        '<template><div><custom :companyID="id" :company-i-ds="ids"></custom></div></template>',
+      options: ['always', { ignore: ['/ID$/'] }],
+      errors: [
+        {
+          message: "Attribute ':companyIDs' must be hyphenated.",
+          line: 1,
+          column: 40,
+          endLine: 1,
+          endColumn: 57
         }
       ]
     },
