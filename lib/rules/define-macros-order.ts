@@ -150,6 +150,11 @@ function create(context: RuleContext) {
             return nodes.map((node) => ({ name, node }))
           })
           .filter((data): data is OrderedData => utils.isDef(data.node))
+          // One statement can declare several macros, but it can only be moved once.
+          .filter(
+            ({ node }, index, list) =>
+              list.findIndex((data) => data.node === node) === index
+          )
 
         // check last node
         if (shouldDefineExposeBeLast) {
