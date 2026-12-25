@@ -4,7 +4,7 @@
  */
 import utils from '../utils/index.ts'
 import { getExactConverter } from '../utils/casing.ts'
-import { toRegExpGroupMatcher } from '../utils/regexp.ts'
+import { isRegExp, toRegExpGroupMatcher } from '../utils/regexp.ts'
 import svgAttributes from '../utils/svg-attributes-weird-case.json' with { type: 'json' }
 
 function getAttributeName(node: VDirective | VAttribute): string | null {
@@ -77,11 +77,17 @@ export default {
     const optionsPayload = context.options[1]
     const shouldUseHyphenated = option !== 'never'
     const isIgnoredTagName = toRegExpGroupMatcher(optionsPayload?.ignoreTags)
-    const ignoredAttributes = ['data-', 'aria-', 'slot-scope', ...svgAttributes]
-
-    if (optionsPayload && optionsPayload.ignore) {
-      ignoredAttributes.push(...optionsPayload.ignore)
-    }
+    const ignore: string[] = optionsPayload?.ignore ?? []
+    const ignoredAttributes = [
+      'data-',
+      'aria-',
+      'slot-scope',
+      ...svgAttributes,
+      ...ignore.filter((name) => !isRegExp(name))
+    ]
+    const matchesIgnorePattern = toRegExpGroupMatcher(
+      ignore.filter((name) => isRegExp(name))
+    )
 
     const caseConverter = getExactConverter(
       shouldUseHyphenated ? 'kebab-case' : 'camelCase'
@@ -110,7 +116,9 @@ export default {
     }
 
     function isIgnoredAttribute(value: string) {
-      const isIgnored = ignoredAttributes.some((attr) => value.includes(attr))
+      const isIgnored =
+        ignoredAttributes.some((attr) => value.includes(attr)) ||
+        matchesIgnorePattern(value)
 
       if (isIgnored) {
         return true
