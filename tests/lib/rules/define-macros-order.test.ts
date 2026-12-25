@@ -48,6 +48,37 @@ const putExposeAtBottom =
 
 tester.run('define-macros-order', rule, {
   valid: [
+    // one statement declares several macros
+    {
+      filename: 'test.vue',
+      code: `
+        <script setup>
+          const props = defineProps(['a']),
+            emit = defineEmits(['b'])
+          console.log(props, emit)
+        </script>
+      `,
+      options: optionsPropsFirst
+    },
+    {
+      filename: 'test.vue',
+      code: `
+        <script setup>
+          const props = defineProps(['a']), emit = defineEmits(['b'])
+        </script>
+      `,
+      options: optionsEmitsFirst
+    },
+    {
+      filename: 'test.vue',
+      code: `
+        <script setup>
+          const a = defineModel('a'), b = defineModel('b')
+          console.log(a, b)
+        </script>
+      `,
+      options: [{ order: ['defineModel'] }]
+    },
     {
       filename: 'test.vue',
       code: `
@@ -339,6 +370,58 @@ tester.run('define-macros-order', rule, {
     }
   ],
   invalid: [
+    {
+      filename: 'test.vue',
+      code: `
+        <script setup>
+          const foo = 'foo'
+          const props = defineProps(['a']),
+            emit = defineEmits(['b'])
+        </script>
+      `,
+      output: `
+        <script setup>
+          const props = defineProps(['a']),
+            emit = defineEmits(['b'])
+          const foo = 'foo'
+        </script>
+      `,
+      options: optionsEmitsFirst,
+      errors: [
+        {
+          message: notAtTopMessage('defineEmits'),
+          line: 4,
+          column: 11,
+          endLine: 5,
+          endColumn: 38
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: `
+        <script setup>
+          const props = defineProps(['a']), emit = defineEmits(['b'])
+          defineOptions({ name: 'Foo' })
+        </script>
+      `,
+      output: `
+        <script setup>
+          defineOptions({ name: 'Foo' })
+          const props = defineProps(['a']), emit = defineEmits(['b'])
+        </script>
+      `,
+      options: [{ order: ['defineOptions', 'defineProps', 'defineEmits'] }],
+      errors: [
+        {
+          message: unorderedMessage('defineOptions', 'defineProps'),
+          line: 4,
+          column: 11,
+          endLine: 4,
+          endColumn: 41
+        }
+      ]
+    },
     {
       filename: 'test.vue',
       code: `
