@@ -18,6 +18,34 @@ ruleTester.run('no-dupe-keys', rule, {
     {
       filename: 'test.vue',
       code: `
+      <script setup lang="ts">
+      type shape = 'round' | 'square'
+      import type { Theme } from './types'
+      import { type Size } from './types'
+      defineProps<{ shape: shape; Theme: Theme; Size: Size }>()
+      </script>
+      `,
+      languageOptions: {
+        parser: vueEslintParser,
+        parserOptions: { parser: require.resolve('@typescript-eslint/parser') }
+      }
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <script setup lang="ts">
+      interface value { label: string }
+      const model = defineModel<value>('value')
+      </script>
+      `,
+      languageOptions: {
+        parser: vueEslintParser,
+        parserOptions: { parser: require.resolve('@typescript-eslint/parser') }
+      }
+    },
+    {
+      filename: 'test.vue',
+      code: `
         export default {
           props: ['foo'],
           computed: {
@@ -620,6 +648,76 @@ ruleTester.run('no-dupe-keys', rule, {
   ],
 
   invalid: [
+    {
+      filename: 'test.vue',
+      code: `
+      <script setup lang="ts">
+      interface foo {}
+      const foo = 1
+      defineProps<{ foo: number }>()
+      </script>
+      `,
+      languageOptions: {
+        parser: vueEslintParser,
+        parserOptions: { parser: require.resolve('@typescript-eslint/parser') }
+      },
+      errors: [
+        {
+          message:
+            "Duplicate key 'foo'. May cause name collision in script or template tag.",
+          line: 3,
+          column: 7,
+          endLine: 3,
+          endColumn: 23
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <script setup lang="ts">
+      class foo {}
+      defineProps<{ foo: foo }>()
+      </script>
+      `,
+      languageOptions: {
+        parser: vueEslintParser,
+        parserOptions: { parser: require.resolve('@typescript-eslint/parser') }
+      },
+      errors: [
+        {
+          message:
+            "Duplicate key 'foo'. May cause name collision in script or template tag.",
+          line: 3,
+          column: 7,
+          endLine: 3,
+          endColumn: 19
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <script setup lang="ts">
+      enum foo {}
+      defineModel<foo>('foo')
+      </script>
+      `,
+      languageOptions: {
+        parser: vueEslintParser,
+        parserOptions: { parser: require.resolve('@typescript-eslint/parser') }
+      },
+      errors: [
+        {
+          message:
+            "Duplicate key 'foo'. May cause name collision in script or template tag.",
+          line: 3,
+          column: 7,
+          endLine: 3,
+          endColumn: 18
+        }
+      ]
+    },
     {
       filename: 'test.vue',
       code: `
