@@ -307,6 +307,47 @@ tester.run('define-emits-declaration', rule, {
           endColumn: 67
         }
       ]
+    },
+    {
+      filename: 'test.vue',
+      code: `
+        <script setup lang="tsx">
+        const emit = defineEmits(['change', 'update'])
+        </script>
+        `,
+      errors: [
+        {
+          message: 'Use type based declaration instead of runtime declaration.',
+          line: 3,
+          column: 22,
+          endLine: 3,
+          endColumn: 55
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: `
+        <script setup lang="tsx">
+        const emit = defineEmits<(e: 'change', id: number) => void>()
+        </script>
+        `,
+      options: ['type-literal'],
+      languageOptions: {
+        parserOptions: {
+          parser: require.resolve('@typescript-eslint/parser')
+        }
+      },
+      errors: [
+        {
+          message:
+            'Use new type literal declaration instead of the old call signature declaration.',
+          line: 3,
+          column: 34,
+          endLine: 3,
+          endColumn: 67
+        }
+      ]
     }
   ]
 })

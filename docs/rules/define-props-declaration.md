@@ -14,7 +14,7 @@ since: v9.5.0
 
 This rule enforces which `defineProps` and `defineModel` declaration style you should use: `type-based` or `runtime`.
 
-This rule only works in `<script setup>` and `<script lang="ts">`.
+This rule only works in `<script setup lang="ts">` and `<script setup lang="tsx">`.
 
 <eslint-code-block :rules="{'vue/define-props-declaration': ['error']}">
 

@@ -285,6 +285,54 @@ tester.run('define-props-declaration', rule, {
           endColumn: 70
         }
       ]
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <script setup lang="tsx">
+      const props = defineProps({ kind: String })
+      const model = defineModel({ type: String })
+      </script>
+      `,
+      errors: [
+        {
+          message: 'Use type-based declaration instead of runtime declaration.',
+          line: 3,
+          column: 21,
+          endLine: 3,
+          endColumn: 50
+        },
+        {
+          message: 'Use type-based declaration instead of runtime declaration.',
+          line: 4,
+          column: 21,
+          endLine: 4,
+          endColumn: 50
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <script setup lang="tsx">
+      const props = defineProps<{ kind: string }>()
+      </script>
+      `,
+      options: ['runtime'],
+      languageOptions: {
+        parserOptions: {
+          parser: require.resolve('@typescript-eslint/parser')
+        }
+      },
+      errors: [
+        {
+          message: 'Use runtime declaration instead of type-based declaration.',
+          line: 3,
+          column: 21,
+          endLine: 3,
+          endColumn: 52
+        }
+      ]
     }
   ]
 })
