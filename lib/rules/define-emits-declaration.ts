@@ -28,7 +28,11 @@ export default {
   },
   create(context: RuleContext) {
     const scriptSetup = utils.getScriptSetupElement(context)
-    if (!scriptSetup || !utils.hasAttribute(scriptSetup, 'lang', 'ts')) {
+    if (
+      !scriptSetup ||
+      (!utils.hasAttribute(scriptSetup, 'lang', 'ts') &&
+        !utils.hasAttribute(scriptSetup, 'lang', 'tsx'))
+    ) {
       return {}
     }
 
