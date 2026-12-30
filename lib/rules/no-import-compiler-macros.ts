@@ -2,6 +2,7 @@
  * @author Wayne Zhang
  * See LICENSE file in root directory for full license.
  */
+import { isClosingBraceToken } from '@eslint-community/eslint-utils'
 import utils from '../utils/index.ts'
 
 const COMPILER_MACROS = new Set([
@@ -73,9 +74,15 @@ export default {
                   specifier,
                   isComma
                 )
+                // `import Vue, { defineProps } from 'vue'`: remove the braces too
+                const isOnlyNamedSpecifier =
+                  node.specifiers.at(-2)?.type === 'ImportDefaultSpecifier'
+                const lastToken = isOnlyNamedSpecifier
+                  ? sourceCode.getTokenAfter(specifier, isClosingBraceToken)
+                  : null
                 return fixer.removeRange([
                   (precedingComma || specifier).range[0],
-                  specifier.range[1]
+                  (lastToken || specifier).range[1]
                 ])
               }
               const subsequentComma = sourceCode.getTokenAfter(
