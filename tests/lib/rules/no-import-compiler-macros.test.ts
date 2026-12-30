@@ -239,6 +239,52 @@ tester.run('no-import-compiler-macros', rule, {
           endColumn: 27
         }
       ]
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <script setup>
+      import Vue, { defineProps } from 'vue'
+      </script>
+      `,
+      output: `
+      <script setup>
+      import Vue from 'vue'
+      </script>
+      `,
+      errors: [
+        {
+          message:
+            "'defineProps' is a compiler macro and doesn't need to be imported.",
+          line: 3,
+          column: 21,
+          endLine: 3,
+          endColumn: 32
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <script setup>
+      import Vue, { defineProps, } from 'vue'
+      </script>
+      `,
+      output: `
+      <script setup>
+      import Vue from 'vue'
+      </script>
+      `,
+      errors: [
+        {
+          message:
+            "'defineProps' is a compiler macro and doesn't need to be imported.",
+          line: 3,
+          column: 21,
+          endLine: 3,
+          endColumn: 32
+        }
+      ]
     }
   ]
 })
