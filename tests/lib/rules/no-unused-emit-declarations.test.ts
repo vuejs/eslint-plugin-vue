@@ -378,6 +378,92 @@ tester.run('no-unused-emit-declarations', rule, {
         }
       </script>
       `
+    },
+    // Event names that are only known at runtime
+    {
+      filename: 'test.vue',
+      code: `
+      <script>
+      export default {
+        emits: ['open', 'close'],
+        methods: {
+          toggle (active) {
+            this.$emit(active ? 'close' : 'open')
+          }
+        }
+      }
+      </script>
+      `
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <script setup lang="ts">
+      const emit = defineEmits(['save', 'cancel'])
+      function choose(choice: 'save' | 'cancel') {
+        emit(choice)
+      }
+      </script>
+      `,
+      languageOptions: {
+        parserOptions: { parser: require.resolve('@typescript-eslint/parser') }
+      }
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <template>
+        <button @click="$emit(isCounting ? 'cancel' : 'count')" />
+      </template>
+      <script setup>
+      defineEmits(['count', 'cancel'])
+      </script>
+      `
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <script>
+      export default {
+        emits: ['foo', 'bar'],
+        setup(_, { emit }) {
+          return { change: (name) => emit(name) }
+        }
+      }
+      </script>
+      `
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <script>
+      export default {
+        emits: ['foo', 'bar'],
+        setup(_, ctx) {
+          return { change: (...args) => ctx.emit(...args) }
+        }
+      }
+      </script>
+      `
+    },
+    // Calls above `defineEmits()`
+    {
+      filename: 'test.vue',
+      code: `
+      <script setup>
+      const change = () => emit('foo')
+      const emit = defineEmits(['foo'])
+      </script>
+      `
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <script setup>
+      const change = (name) => emit(name)
+      const emit = defineEmits(['foo', 'bar'])
+      </script>
+      `
     }
   ],
   invalid: [
@@ -797,6 +883,49 @@ tester.run('no-unused-emit-declarations', rule, {
           column: 19,
           endLine: 4,
           endColumn: 24
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <script setup>
+      const change = () => emit('foo')
+      const emit = defineEmits(['foo', 'bar'])
+      </script>
+      `,
+      errors: [
+        {
+          message: '`bar` is defined as emit but never used.',
+          line: 4,
+          column: 40,
+          endLine: 4,
+          endColumn: 45
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <script>
+      export default {
+        emits: ['foo'],
+        methods: {
+          change (name) {
+            this.$parent.$emit(name)
+            this.$emit()
+          }
+        }
+      }
+      </script>
+      `,
+      errors: [
+        {
+          message: '`foo` is defined as emit but never used.',
+          line: 4,
+          column: 17,
+          endLine: 4,
+          endColumn: 22
         }
       ]
     }
