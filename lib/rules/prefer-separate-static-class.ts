@@ -84,31 +84,39 @@ function isStaticClassAttribute(
 /**
  * Removes the node together with the comma before or after the node.
  */
-function* removeNodeWithComma(
+function removeNodeWithComma(
   fixer: RuleFixer,
   tokenStore: ParserServices.TokenStore,
   node: ASTNode
 ) {
-  const prevToken = tokenStore.getTokenBefore(node)
+  // Grouping parentheses are outside the expression's range.
+  const range: Range = [...node.range]
+  let prevToken = tokenStore.getTokenBefore(node)
+  let nextToken = tokenStore.getTokenAfter(node)
+  while (
+    prevToken.type === 'Punctuator' &&
+    prevToken.value === '(' &&
+    nextToken.type === 'Punctuator' &&
+    nextToken.value === ')'
+  ) {
+    range[0] = prevToken.range[0]
+    range[1] = nextToken.range[1]
+    prevToken = tokenStore.getTokenBefore(prevToken)
+    nextToken = tokenStore.getTokenAfter(nextToken)
+  }
   if (prevToken.type === 'Punctuator' && prevToken.value === ',') {
-    yield fixer.removeRange([prevToken.range[0], node.range[1]])
-    return
+    return fixer.removeRange([prevToken.range[0], range[1]])
   }
 
-  const [nextToken, nextNextToken] = tokenStore.getTokensAfter(node, {
-    count: 2
-  })
-  if (
+  const nextNextToken = tokenStore.getTokenAfter(nextToken)
+  const shouldRemoveFollowingComma =
     nextToken.type === 'Punctuator' &&
     nextToken.value === ',' &&
     (nextNextToken.type !== 'Punctuator' ||
       (nextNextToken.value !== ']' && nextNextToken.value !== '}'))
-  ) {
-    yield fixer.removeRange([node.range[0], nextNextToken.range[0]])
-    return
-  }
-
-  yield fixer.remove(node)
+  return fixer.removeRange(
+    shouldRemoveFollowingComma ? [range[0], nextNextToken.range[0]] : range
+  )
 }
 
 export default {
@@ -168,17 +176,28 @@ export default {
 
               let isDynamicClassDirectiveRemoved = false
 
-              yield* removeFromClassDirective()
+              const removal = removeFromClassDirective()
+              if (
+                !removal ||
+                context.sourceCode.ast.templateBody?.comments.some(
+                  (comment) =>
+                    removal.range[0] <= comment.range[0] &&
+                    comment.range[1] <= removal.range[1]
+                )
+              ) {
+                return
+              }
+
+              yield removal
               yield* addToClassAttribute()
 
               /**
                * Remove class from dynamic `:class` directive.
                */
-              function* removeFromClassDirective() {
+              function removeFromClassDirective() {
                 if (utils.isStringLiteral(expressionNode)) {
-                  yield fixer.remove(attributeNode)
                   isDynamicClassDirectiveRemoved = true
-                  return
+                  return fixer.remove(attributeNode)
                 }
 
                 const listElement =
@@ -200,21 +219,19 @@ export default {
                     : listNode.elements
 
                 if (listNode === expressionNode && elements.length === 1) {
-                  yield fixer.remove(attributeNode)
                   isDynamicClassDirectiveRemoved = true
-                  return
+                  return fixer.remove(attributeNode)
                 }
 
                 const sourceCode = context.sourceCode
                 const tokenStore =
                   sourceCode.parserServices.getTemplateBodyTokenStore()
 
-                if (elements.length === 1) {
-                  yield* removeNodeWithComma(fixer, tokenStore, listNode)
-                  return
-                }
-
-                yield* removeNodeWithComma(fixer, tokenStore, listElement)
+                return removeNodeWithComma(
+                  fixer,
+                  tokenStore,
+                  elements.length === 1 ? listNode : listElement
+                )
               }
 
               /**
