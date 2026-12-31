@@ -25,7 +25,10 @@ export default {
         if (!value) {
           return
         }
-        const classList = value.value
+        // Sort the source text: `value.value` has HTML entities decoded.
+        const text = context.sourceCode.getText(value)
+        const quote = /^["']/.test(text) ? text[0] : ''
+        const classList = text.slice(quote.length, text.length - quote.length)
         const classListWithWhitespace = classList.split(/(\s+)/)
 
         // Detect and reuse any type of whitespace.
@@ -44,7 +47,8 @@ export default {
             node,
             loc: node.loc,
             messageId: 'shouldBeOrdered',
-            fix: (fixer) => fixer.replaceText(value, `"${classListSorted}"`)
+            fix: (fixer) =>
+              fixer.replaceText(value, `${quote}${classListSorted}${quote}`)
           })
         }
       }
