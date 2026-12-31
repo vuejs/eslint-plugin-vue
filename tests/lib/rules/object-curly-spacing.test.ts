@@ -38,6 +38,13 @@ tester.run('object-curly-spacing', rule, {
           objectsInObjects: true
         }
       ]
+    },
+    // `}}` would close the mustache interpolation
+    "<template>{{ t('msg', {values: {name} }) }}</template>",
+    '<template>{{ {a: () => {} }.a }}</template>',
+    {
+      code: "<template>{{ t('msg', { values: { name } }) }}</template>",
+      options: ['always', { objectsInObjects: false }]
     }
   ],
   invalid: [
@@ -291,6 +298,33 @@ tester.run('object-curly-spacing', rule, {
           column: 41,
           endLine: 3,
           endColumn: 42
+        }
+      ]
+    },
+    {
+      code: "<template>{{ t('msg', { values: { name } }) }}</template>",
+      output: "<template>{{ t('msg', {values: {name} }) }}</template>",
+      errors: [
+        {
+          message: "There should be no space after '{'.",
+          line: 1,
+          column: 24,
+          endLine: 1,
+          endColumn: 25
+        },
+        {
+          message: "There should be no space after '{'.",
+          line: 1,
+          column: 34,
+          endLine: 1,
+          endColumn: 35
+        },
+        {
+          message: "There should be no space before '}'.",
+          line: 1,
+          column: 39,
+          endLine: 1,
+          endColumn: 40
         }
       ]
     }
