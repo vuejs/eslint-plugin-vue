@@ -12,7 +12,7 @@ since: v5.2.0
 
 ## :book: Rule Details
 
-This rule requires the component object to be exported directly.
+This rule requires the default export to be written directly in the `export default` declaration. Object literals and call expressions are accepted, including component factories whose arguments are not inline object literals. Exporting an identifier is reported.
 
 <eslint-code-block :rules="{'vue/require-direct-export': ['error']}">
 
