@@ -450,6 +450,21 @@ tester.run('prefer-separate-static-class', rule, {
           endColumn: 40
         }
       ]
+    },
+    {
+      filename: 'test.vue',
+      code: `<template><div :class="[(/* Keep this class for print */ 'print-only'), active]" /></template>`,
+      output: null,
+      errors: [
+        {
+          message:
+            'Static class "print-only" should be in a static `class` attribute.',
+          line: 1,
+          column: 58,
+          endLine: 1,
+          endColumn: 70
+        }
+      ]
     }
   ]
 })
