@@ -50,6 +50,9 @@ export default {
       const nameParamNode = utils.getNameParamNode(node)
       if (nameParamNode) {
         emitCalls.set(nameParamNode.name, node)
+      } else if (node.arguments.length > 0) {
+        // The event name is only known at runtime, so it can be any of them.
+        clearEmits()
       }
     }
     function clearEmits() {
@@ -260,8 +263,16 @@ export default {
             return
           }
           const emitReferenceIds = new Set<Identifier>()
-          for (const reference of variable.references) {
-            emitReferenceIds.add(reference.identifier)
+          for (const { identifier } of variable.references) {
+            emitReferenceIds.add(identifier)
+            // Calls above `defineEmits()` were visited before `emit` was known.
+            const { parent } = identifier
+            if (
+              parent.type === 'CallExpression' &&
+              parent.callee === identifier
+            ) {
+              addEmitCall(parent)
+            }
           }
           setupContexts.set(programNode, {
             contextReferenceIds: new Set(),
