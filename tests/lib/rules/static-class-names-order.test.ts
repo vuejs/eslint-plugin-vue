@@ -67,6 +67,34 @@ tester.run('static-class-names-order', rule, {
           endColumn: 29
         }
       ]
+    },
+    {
+      filename: 'single-quotes.vue',
+      code: `<template><div class='c "b" a'></div></template>`,
+      output: `<template><div class='"b" a c'></div></template>`,
+      errors: [
+        {
+          message: 'Classes should be ordered alphabetically.',
+          line: 1,
+          column: 16,
+          endLine: 1,
+          endColumn: 31
+        }
+      ]
+    },
+    {
+      filename: 'html-entities.vue',
+      code: '<template><div class="c b-[&quot;x&quot;] a"></div></template>',
+      output: '<template><div class="a b-[&quot;x&quot;] c"></div></template>',
+      errors: [
+        {
+          message: 'Classes should be ordered alphabetically.',
+          line: 1,
+          column: 16,
+          endLine: 1,
+          endColumn: 45
+        }
+      ]
     }
   ]
 })
