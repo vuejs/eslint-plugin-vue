@@ -42,6 +42,10 @@ function getBooleanPropType(
   )
 }
 
+function isUndefinedIdentifier(node: Expression) {
+  return node.type === 'Identifier' && node.name === 'undefined'
+}
+
 function getDefaultNode(propDefValue: ObjectExpression) {
   return utils.findProperty(propDefValue, 'default')
 }
@@ -58,6 +62,15 @@ export default {
     schema: [
       {
         enum: ['default-false', 'no-default']
+      },
+      {
+        type: 'object',
+        properties: {
+          allowUndefined: {
+            type: 'boolean'
+          }
+        },
+        additionalProperties: false
       }
     ],
     messages: {
@@ -68,6 +81,7 @@ export default {
   },
   create(context: RuleContext) {
     const booleanType = context.options[0] || 'no-default'
+    const shouldAllowUndefined = context.options[1]?.allowUndefined === true
     function processProp(
       prop: ComponentProp,
       otherDefaultProvider: (propName: string) => Expression[]
@@ -112,6 +126,9 @@ export default {
       defaultNode: Expression,
       isMultipleTypes: boolean
     ) {
+      if (shouldAllowUndefined && isUndefinedIdentifier(defaultNode)) {
+        return
+      }
       if (
         isMultipleTypes &&
         (defaultNode.type !== 'Literal' ||
