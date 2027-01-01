@@ -739,7 +739,8 @@ tester.run('require-explicit-emits', rule, {
       },
       errors: [
         {
-          messageId: 'missing',
+          message:
+            'The "foo" event has been triggered but not declared on `defineEmits`.',
           line: 3,
           column: 28,
           endLine: 3,
@@ -763,7 +764,8 @@ tester.run('require-explicit-emits', rule, {
       `,
       errors: [
         {
-          messageId: 'missing',
+          message:
+            'The "foo" event has been triggered but not declared on `emits` option.',
           line: 3,
           column: 28,
           endLine: 3,
@@ -803,7 +805,8 @@ tester.run('require-explicit-emits', rule, {
       options: [{ ignoreMixins: true }],
       errors: [
         {
-          messageId: 'missing',
+          message:
+            'The "foo" event has been triggered but not declared on `emits` option.',
           line: 3,
           column: 28,
           endLine: 3,
@@ -839,7 +842,8 @@ tester.run('require-explicit-emits', rule, {
       `,
       errors: [
         {
-          messageId: 'missing',
+          message:
+            'The "foo" event has been triggered but not declared on `emits` option.',
           line: 3,
           column: 28,
           endLine: 3,
@@ -889,7 +893,8 @@ emits: {'foo': null}
       `,
       errors: [
         {
-          messageId: 'missing',
+          message:
+            'The "foo" event has been triggered but not declared on `emits` option.',
           line: 3,
           column: 28,
           endLine: 3,
@@ -926,7 +931,8 @@ emits: {'foo': null}
       `,
       errors: [
         {
-          messageId: 'missing',
+          message:
+            'The "foo" event has been triggered but not declared on `emits` option.',
           line: 3,
           column: 28,
           endLine: 3,
@@ -963,7 +969,8 @@ emits: {'foo': null}
       `,
       errors: [
         {
-          messageId: 'missing',
+          message:
+            'The "foo" event has been triggered but not declared on `emits` option.',
           line: 3,
           column: 28,
           endLine: 3,
@@ -1002,7 +1009,8 @@ emits: {'foo': null}
       `,
       errors: [
         {
-          messageId: 'missing',
+          message:
+            'The "foo" event has been triggered but not declared on `emits` option.',
           line: 7,
           column: 24,
           endLine: 7,
@@ -1044,7 +1052,8 @@ emits: {'foo': null}
       `,
       errors: [
         {
-          messageId: 'missing',
+          message:
+            'The "foo" event has been triggered but not declared on `emits` option.',
           line: 8,
           column: 22,
           endLine: 8,
@@ -1084,7 +1093,8 @@ emits: {'foo': null}
       `,
       errors: [
         {
-          messageId: 'missing',
+          message:
+            'The "foo" event has been triggered but not declared on `emits` option.',
           line: 6,
           column: 24,
           endLine: 6,
@@ -1121,7 +1131,8 @@ emits: {'foo': null}
       `,
       errors: [
         {
-          messageId: 'missing',
+          message:
+            'The "foo" event has been triggered but not declared on `emits` option.',
           line: 6,
           column: 16,
           endLine: 6,
@@ -1159,7 +1170,8 @@ emits: {'foo': null}
       `,
       errors: [
         {
-          messageId: 'missing',
+          message:
+            'The "foo" event has been triggered but not declared on `emits` option.',
           line: 6,
           column: 16,
           endLine: 6,
@@ -1182,7 +1194,8 @@ emits: {'foo': null}
           ]
         },
         {
-          messageId: 'missing',
+          message:
+            'The "bar" event has been triggered but not declared on `emits` option.',
           line: 7,
           column: 16,
           endLine: 7,
@@ -1319,7 +1332,8 @@ emits: {'foo': null}
       `,
       errors: [
         {
-          messageId: 'missing',
+          message:
+            'The "foo" event has been triggered but not declared on `emits` option.',
           line: 3,
           column: 28,
           endLine: 3,
@@ -2152,7 +2166,8 @@ emits: {'bar': null},
       options: [{ allowProps: true }],
       errors: [
         {
-          messageId: 'missing',
+          message:
+            'The "foo" event has been triggered but not declared on `emits` option.',
           line: 3,
           column: 31,
           endLine: 3,
@@ -2201,7 +2216,8 @@ emits: {'foo': null},
           ]
         },
         {
-          messageId: 'missing',
+          message:
+            'The "foo" event has been triggered but not declared on `emits` option.',
           line: 9,
           column: 29,
           endLine: 9,
@@ -2250,7 +2266,8 @@ emits: {'foo': null},
           ]
         },
         {
-          messageId: 'missing',
+          message:
+            'The "foo" event has been triggered but not declared on `emits` option.',
           line: 12,
           column: 20,
           endLine: 12,

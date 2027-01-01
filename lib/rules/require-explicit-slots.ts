@@ -59,7 +59,13 @@ export default {
       (element): element is VElement =>
         utils.isVElement(element) && element.name === 'script'
     )
-    if (scripts.every((script) => !utils.hasAttribute(script, 'lang', 'ts'))) {
+    if (
+      scripts.every(
+        (script) =>
+          !utils.hasAttribute(script, 'lang', 'ts') &&
+          !utils.hasAttribute(script, 'lang', 'tsx')
+      )
+    ) {
       return {}
     }
     const slotsDefined = new Set()

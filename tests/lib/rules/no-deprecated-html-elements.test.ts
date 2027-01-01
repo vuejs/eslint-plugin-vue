@@ -117,8 +117,7 @@ tester.run('no-deprecated-html-elements', rule, {
       `,
       errors: [
         {
-          messageId: 'unexpected',
-          data: { name: 'strike' },
+          message: 'The `<strike>` element is deprecated.',
           line: 3,
           column: 9,
           endLine: 3,
@@ -139,24 +138,21 @@ tester.run('no-deprecated-html-elements', rule, {
       `,
       errors: [
         {
-          messageId: 'unexpected',
-          data: { name: 'center' },
+          message: 'The `<center>` element is deprecated.',
           line: 3,
           column: 9,
           endLine: 3,
           endColumn: 17
         },
         {
-          messageId: 'unexpected',
-          data: { name: 'font' },
+          message: 'The `<font>` element is deprecated.',
           line: 4,
           column: 11,
           endLine: 4,
           endColumn: 29
         },
         {
-          messageId: 'unexpected',
-          data: { name: 'strike' },
+          message: 'The `<strike>` element is deprecated.',
           line: 5,
           column: 13,
           endLine: 5,
@@ -175,32 +171,28 @@ tester.run('no-deprecated-html-elements', rule, {
       `,
       errors: [
         {
-          messageId: 'unexpected',
-          data: { name: 'marquee' },
+          message: 'The `<marquee>` element is deprecated.',
           line: 3,
           column: 9,
           endLine: 3,
           endColumn: 57
         },
         {
-          messageId: 'unexpected',
-          data: { name: 'tt' },
+          message: 'The `<tt>` element is deprecated.',
           line: 4,
           column: 12,
           endLine: 4,
           endColumn: 16
         },
         {
-          messageId: 'unexpected',
-          data: { name: 'big' },
+          message: 'The `<big>` element is deprecated.',
           line: 4,
           column: 30,
           endLine: 4,
           endColumn: 35
         },
         {
-          messageId: 'unexpected',
-          data: { name: 'param' },
+          message: 'The `<param>` element is deprecated.',
           line: 5,
           column: 34,
           endLine: 5,
@@ -223,16 +215,14 @@ tester.run('no-deprecated-html-elements', rule, {
       `,
       errors: [
         {
-          messageId: 'unexpected',
-          data: { name: 'blink' },
+          message: 'The `<blink>` element is deprecated.',
           line: 4,
           column: 28,
           endLine: 4,
           endColumn: 35
         },
         {
-          messageId: 'unexpected',
-          data: { name: 'center' },
+          message: 'The `<center>` element is deprecated.',
           line: 7,
           column: 26,
           endLine: 7,
@@ -254,16 +244,14 @@ tester.run('no-deprecated-html-elements', rule, {
       options: [{ ignores: ['center', '/^marq/'] }],
       errors: [
         {
-          messageId: 'unexpected',
-          data: { name: 'font' },
+          message: 'The `<font>` element is deprecated.',
           line: 4,
           column: 11,
           endLine: 4,
           endColumn: 17
         },
         {
-          messageId: 'unexpected',
-          data: { name: 'strike' },
+          message: 'The `<strike>` element is deprecated.',
           line: 5,
           column: 11,
           endLine: 5,

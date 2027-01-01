@@ -49,10 +49,8 @@ tester.run('no-import-compiler-macros', rule, {
       `,
       errors: [
         {
-          messageId: 'noImportCompilerMacros',
-          data: {
-            name: 'defineProps'
-          },
+          message:
+            "'defineProps' is a compiler macro and doesn't need to be imported.",
           line: 3,
           column: 16,
           endLine: 3,
@@ -79,10 +77,8 @@ tester.run('no-import-compiler-macros', rule, {
       `,
       errors: [
         {
-          messageId: 'noImportCompilerMacros',
-          data: {
-            name: 'defineProps'
-          },
+          message:
+            "'defineProps' is a compiler macro and doesn't need to be imported.",
           line: 5,
           column: 9,
           endLine: 5,
@@ -108,40 +104,32 @@ tester.run('no-import-compiler-macros', rule, {
       `,
       errors: [
         {
-          messageId: 'noImportCompilerMacros',
-          data: {
-            name: 'defineProps'
-          },
+          message:
+            "'defineProps' is a compiler macro and doesn't need to be imported.",
           line: 3,
           column: 21,
           endLine: 3,
           endColumn: 32
         },
         {
-          messageId: 'noImportCompilerMacros',
-          data: {
-            name: 'defineEmits'
-          },
+          message:
+            "'defineEmits' is a compiler macro and doesn't need to be imported.",
           line: 4,
           column: 16,
           endLine: 4,
           endColumn: 27
         },
         {
-          messageId: 'noImportCompilerMacros',
-          data: {
-            name: 'defineExpose'
-          },
+          message:
+            "'defineExpose' is a compiler macro and doesn't need to be imported.",
           line: 5,
           column: 16,
           endLine: 5,
           endColumn: 28
         },
         {
-          messageId: 'noImportCompilerMacros',
-          data: {
-            name: 'withDefaults'
-          },
+          message:
+            "'withDefaults' is a compiler macro and doesn't need to be imported.",
           line: 5,
           column: 37,
           endLine: 5,
@@ -163,20 +151,16 @@ tester.run('no-import-compiler-macros', rule, {
       `,
       errors: [
         {
-          messageId: 'noImportCompilerMacros',
-          data: {
-            name: 'defineModel'
-          },
+          message:
+            "'defineModel' is a compiler macro and doesn't need to be imported.",
           line: 3,
           column: 16,
           endLine: 3,
           endColumn: 27
         },
         {
-          messageId: 'noImportCompilerMacros',
-          data: {
-            name: 'defineOptions'
-          },
+          message:
+            "'defineOptions' is a compiler macro and doesn't need to be imported.",
           line: 3,
           column: 29,
           endLine: 3,
@@ -203,10 +187,8 @@ tester.run('no-import-compiler-macros', rule, {
       },
       errors: [
         {
-          messageId: 'noImportCompilerMacros',
-          data: {
-            name: 'defineSlots'
-          },
+          message:
+            "'defineSlots' is a compiler macro and doesn't need to be imported.",
           line: 3,
           column: 31,
           endLine: 3,
@@ -230,10 +212,8 @@ tester.run('no-import-compiler-macros', rule, {
       `,
       errors: [
         {
-          messageId: 'onlyValidInScriptSetup',
-          data: {
-            name: 'defineProps'
-          },
+          message:
+            "'defineProps' is a compiler macro and can only be used inside <script setup>.",
           line: 4,
           column: 16,
           endLine: 4,
@@ -251,10 +231,8 @@ tester.run('no-import-compiler-macros', rule, {
       `,
       errors: [
         {
-          messageId: 'onlyValidInScriptSetup',
-          data: {
-            name: 'defineProps'
-          },
+          message:
+            "'defineProps' is a compiler macro and can only be used inside <script setup>.",
           line: 2,
           column: 16,
           endLine: 2,

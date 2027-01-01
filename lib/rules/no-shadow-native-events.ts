@@ -4,6 +4,7 @@
  */
 import domEvents from '../utils/dom-events.json' with { type: 'json' }
 import { findVariable } from '@eslint-community/eslint-utils'
+import { camelCase } from '../utils/casing.ts'
 import utils, {
   type ComponentEmit,
   type NameWithLoc,
@@ -71,8 +72,7 @@ export default {
      * Verify if an emit call violates the rule of not using a native dom event name.
      */
     function verifyEmit(nameWithLoc: NameWithLoc) {
-      const name = nameWithLoc.name.toLowerCase()
-      if (!domEvents.includes(name)) {
+      if (!domEvents.includes(camelCase(nameWithLoc.name))) {
         return
       }
       context.report({
@@ -89,7 +89,7 @@ export default {
      */
     const verifyEmitDeclaration = (emits: ComponentEmit[]) => {
       for (const { node, emitName } of emits) {
-        if (!node || !emitName || !domEvents.includes(emitName.toLowerCase())) {
+        if (!node || !emitName || !domEvents.includes(camelCase(emitName))) {
           continue
         }
 

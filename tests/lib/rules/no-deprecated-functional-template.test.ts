@@ -32,7 +32,7 @@ ruleTester.run('no-deprecated-functional-template', rule, {
       code: '<template functional></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message: 'The `functional` template is deprecated.',
           line: 1,
           column: 11,
           endLine: 1,
@@ -45,7 +45,7 @@ ruleTester.run('no-deprecated-functional-template', rule, {
       code: '<template functional><div /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message: 'The `functional` template is deprecated.',
           line: 1,
           column: 11,
           endLine: 1,

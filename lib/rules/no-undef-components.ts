@@ -5,6 +5,7 @@
 import path from 'node:path'
 import utils from '../utils/index.ts'
 import { isPascalCase, kebabCase, pascalCase } from '../utils/casing.ts'
+import { isTypeOnlyVariable } from '../utils/scope.ts'
 
 class DefinedInSetupComponents {
   /**
@@ -161,19 +162,7 @@ export default {
         )
         const moduleVariables = (moduleScope && moduleScope.variables) || []
         for (const variable of moduleVariables) {
-          if (
-            // Check for type definitions. e.g. type Foo = {}
-            (variable.isTypeVariable && !variable.isValueVariable) ||
-            // type-only import seems to have isValueVariable set to true. So we need to check the actual Node.
-            (variable.defs.length > 0 &&
-              variable.defs.every(
-                (def) =>
-                  def.type === 'ImportBinding' &&
-                  (def.parent.importKind === 'type' || // check for `import type Foo from './xxx'`
-                    (def.node.type === 'ImportSpecifier' &&
-                      def.node.importKind === 'type')) // check for `import { type Foo } from './xxx'`
-              ))
-          ) {
+          if (isTypeOnlyVariable(variable)) {
             scriptTypeOnlyNames.add(variable.name)
           } else {
             definedInSetupComponents.addName(variable.name)

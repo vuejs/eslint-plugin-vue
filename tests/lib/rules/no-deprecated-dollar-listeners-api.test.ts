@@ -130,14 +130,14 @@ ruleTester.run('no-deprecated-dollar-listeners-api', rule, {
       `,
       errors: [
         {
-          messageId: 'deprecated',
+          message: '`$listeners` is deprecated.',
           line: 3,
           column: 22,
           endLine: 3,
           endColumn: 32
         },
         {
-          messageId: 'deprecated',
+          message: '`$listeners` is deprecated.',
           line: 9,
           column: 27,
           endLine: 9,
@@ -165,21 +165,21 @@ ruleTester.run('no-deprecated-dollar-listeners-api', rule, {
       `,
       errors: [
         {
-          messageId: 'deprecated',
+          message: '`$listeners` is deprecated.',
           line: 3,
           column: 35,
           endLine: 3,
           endColumn: 45
         },
         {
-          messageId: 'deprecated',
+          message: '`$listeners` is deprecated.',
           line: 4,
           column: 22,
           endLine: 4,
           endColumn: 32
         },
         {
-          messageId: 'deprecated',
+          message: '`$listeners` is deprecated.',
           line: 10,
           column: 23,
           endLine: 10,
@@ -203,7 +203,7 @@ ruleTester.run('no-deprecated-dollar-listeners-api', rule, {
       `,
       errors: [
         {
-          messageId: 'deprecated',
+          message: '`$listeners` is deprecated.',
           line: 7,
           column: 25,
           endLine: 7,
@@ -230,7 +230,7 @@ ruleTester.run('no-deprecated-dollar-listeners-api', rule, {
       `,
       errors: [
         {
-          messageId: 'deprecated',
+          message: '`$listeners` is deprecated.',
           line: 8,
           column: 27,
           endLine: 8,
@@ -255,14 +255,14 @@ ruleTester.run('no-deprecated-dollar-listeners-api', rule, {
       `,
       errors: [
         {
-          messageId: 'deprecated',
+          message: '`$listeners` is deprecated.',
           line: 7,
           column: 29,
           endLine: 7,
           endColumn: 39
         },
         {
-          messageId: 'deprecated',
+          message: '`$listeners` is deprecated.',
           line: 8,
           column: 31,
           endLine: 8,

@@ -6,11 +6,11 @@ import type { Linter as ESLintLinter } from 'eslint'
 import { Linter } from '../eslint-compat'
 import parser from 'vue-eslint-parser'
 import assert from 'node:assert'
-import { rules } from '../..'
+import plugin from '../..'
 
 const baseConfig: ESLintLinter.Config = {
   files: ['*.vue'],
-  plugins: { vue: { rules } },
+  plugins: { vue: plugin },
   languageOptions: {
     parser,
     ecmaVersion: 2018,

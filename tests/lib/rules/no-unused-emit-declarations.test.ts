@@ -397,7 +397,7 @@ tester.run('no-unused-emit-declarations', rule, {
       `,
       errors: [
         {
-          messageId: 'unused',
+          message: '`count` is defined as emit but never used.',
           line: 4,
           column: 26,
           endLine: 4,
@@ -422,7 +422,7 @@ tester.run('no-unused-emit-declarations', rule, {
       `,
       errors: [
         {
-          messageId: 'unused',
+          message: '`bar` is defined as emit but never used.',
           line: 4,
           column: 24,
           endLine: 4,
@@ -444,7 +444,7 @@ tester.run('no-unused-emit-declarations', rule, {
       `,
       errors: [
         {
-          messageId: 'unused',
+          message: '`foo` is defined as emit but never used.',
           line: 7,
           column: 19,
           endLine: 7,
@@ -463,7 +463,7 @@ tester.run('no-unused-emit-declarations', rule, {
       `,
       errors: [
         {
-          messageId: 'unused',
+          message: '`foo` is defined as emit but never used.',
           line: 4,
           column: 20,
           endLine: 4,
@@ -482,7 +482,7 @@ tester.run('no-unused-emit-declarations', rule, {
       `,
       errors: [
         {
-          messageId: 'unused',
+          message: '`foo` is defined as emit but never used.',
           line: 6,
           column: 35,
           endLine: 6,
@@ -502,7 +502,7 @@ tester.run('no-unused-emit-declarations', rule, {
       `,
       errors: [
         {
-          messageId: 'unused',
+          message: '`foo` is defined as emit but never used.',
           line: 6,
           column: 35,
           endLine: 6,
@@ -526,7 +526,7 @@ tester.run('no-unused-emit-declarations', rule, {
       `,
       errors: [
         {
-          messageId: 'unused',
+          message: '`foo` is defined as emit but never used.',
           line: 4,
           column: 19,
           endLine: 4,
@@ -550,7 +550,7 @@ tester.run('no-unused-emit-declarations', rule, {
       `,
       errors: [
         {
-          messageId: 'unused',
+          message: '`bar` is defined as emit but never used.',
           line: 4,
           column: 26,
           endLine: 4,
@@ -574,7 +574,7 @@ tester.run('no-unused-emit-declarations', rule, {
       `,
       errors: [
         {
-          messageId: 'unused',
+          message: '`foo` is defined as emit but never used.',
           line: 8,
           column: 19,
           endLine: 8,
@@ -596,7 +596,7 @@ tester.run('no-unused-emit-declarations', rule, {
       `,
       errors: [
         {
-          messageId: 'unused',
+          message: '`bar` is defined as emit but never used.',
           line: 4,
           column: 26,
           endLine: 4,
@@ -618,7 +618,7 @@ tester.run('no-unused-emit-declarations', rule, {
       `,
       errors: [
         {
-          messageId: 'unused',
+          message: '`foo` is defined as emit but never used.',
           line: 4,
           column: 19,
           endLine: 4,
@@ -642,7 +642,7 @@ tester.run('no-unused-emit-declarations', rule, {
       `,
       errors: [
         {
-          messageId: 'unused',
+          message: '`bar` is defined as emit but never used.',
           line: 4,
           column: 26,
           endLine: 4,
@@ -671,7 +671,7 @@ tester.run('no-unused-emit-declarations', rule, {
       `,
       errors: [
         {
-          messageId: 'unused',
+          message: '`baz` is defined as emit but never used.',
           line: 4,
           column: 33,
           endLine: 4,
@@ -693,7 +693,7 @@ tester.run('no-unused-emit-declarations', rule, {
       },
       errors: [
         {
-          messageId: 'unused',
+          message: '`bar` is defined as emit but never used.',
           line: 4,
           column: 11,
           endLine: 4,
@@ -711,7 +711,7 @@ tester.run('no-unused-emit-declarations', rule, {
       `,
       errors: [
         {
-          messageId: 'unused',
+          message: '`foo` is defined as emit but never used.',
           line: 3,
           column: 24,
           endLine: 3,
@@ -731,7 +731,7 @@ tester.run('no-unused-emit-declarations', rule, {
       },
       errors: [
         {
-          messageId: 'unused',
+          message: '`foo` is defined as emit but never used.',
           line: 3,
           column: 22,
           endLine: 3,
@@ -750,7 +750,7 @@ tester.run('no-unused-emit-declarations', rule, {
       `,
       errors: [
         {
-          messageId: 'unused',
+          message: '`bar` is defined as emit but never used.',
           line: 5,
           column: 9,
           endLine: 5,
@@ -792,7 +792,7 @@ tester.run('no-unused-emit-declarations', rule, {
       `,
       errors: [
         {
-          messageId: 'unused',
+          message: '`foo` is defined as emit but never used.',
           line: 4,
           column: 19,
           endLine: 4,

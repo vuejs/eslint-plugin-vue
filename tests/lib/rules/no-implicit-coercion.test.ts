@@ -147,8 +147,7 @@ tester.run('no-implicit-coercion', rule, {
           suggestions: semver.gte(ESLint.version, '9.0.0')
             ? [
                 {
-                  messageId: 'useRecommendation',
-                  data: { recommendation: 'Number(foo)' },
+                  desc: 'Use `Number(foo)` instead.',
                   output: '<template><div :data-foo="Number(foo)" /></template>'
                 }
               ]
@@ -172,8 +171,7 @@ tester.run('no-implicit-coercion', rule, {
           suggestions: semver.gte(ESLint.version, '9.0.0')
             ? [
                 {
-                  messageId: 'useRecommendation',
-                  data: { recommendation: 'Number(foo)' },
+                  desc: 'Use `Number(foo)` instead.',
                   output: '<template><div :data-foo="Number(foo)" /></template>'
                 }
               ]
@@ -197,8 +195,7 @@ tester.run('no-implicit-coercion', rule, {
           suggestions: semver.gte(ESLint.version, '9.0.0')
             ? [
                 {
-                  messageId: 'useRecommendation',
-                  data: { recommendation: 'String(foo)' },
+                  desc: 'Use `String(foo)` instead.',
                   output: '<template><div :data-foo="String(foo)" /></template>'
                 }
               ]
@@ -222,8 +219,7 @@ tester.run('no-implicit-coercion', rule, {
           suggestions: semver.gte(ESLint.version, '9.0.0')
             ? [
                 {
-                  messageId: 'useRecommendation',
-                  data: { recommendation: 'String(foo)' },
+                  desc: 'Use `String(foo)` instead.',
                   output: '<template><div :data-foo="String(foo)" /></template>'
                 }
               ]
@@ -252,8 +248,7 @@ tester.run('no-implicit-coercion', rule, {
           suggestions: semver.gte(ESLint.version, '9.0.0')
             ? [
                 {
-                  messageId: 'useRecommendation',
-                  data: { recommendation: 'String(foo)' },
+                  desc: 'Use `String(foo)` instead.',
                   output: '<template><div :data-foo="String(foo)" /></template>'
                 }
               ]

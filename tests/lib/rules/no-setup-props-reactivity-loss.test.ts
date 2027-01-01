@@ -276,7 +276,8 @@ tester.run('no-setup-props-reactivity-loss', rule, {
       `,
       errors: [
         {
-          messageId: 'destructuring',
+          message:
+            'Destructuring the `props` will cause the value to lose reactivity.',
           line: 4,
           column: 15,
           endLine: 4,
@@ -297,7 +298,8 @@ tester.run('no-setup-props-reactivity-loss', rule, {
       `,
       errors: [
         {
-          messageId: 'getProperty',
+          message:
+            'Getting a value from the `props` in root scope of `setup()` will cause the value to lose reactivity.',
           line: 5,
           column: 17,
           endLine: 5,
@@ -318,7 +320,8 @@ tester.run('no-setup-props-reactivity-loss', rule, {
       `,
       errors: [
         {
-          messageId: 'getProperty',
+          message:
+            'Getting a value from the `props` in root scope of `setup()` will cause the value to lose reactivity.',
           line: 5,
           column: 17,
           endLine: 5,
@@ -339,7 +342,8 @@ tester.run('no-setup-props-reactivity-loss', rule, {
       `,
       errors: [
         {
-          messageId: 'getProperty',
+          message:
+            'Getting a value from the `props` in root scope of `setup()` will cause the value to lose reactivity.',
           line: 5,
           column: 12,
           endLine: 5,
@@ -366,14 +370,16 @@ tester.run('no-setup-props-reactivity-loss', rule, {
       `,
       errors: [
         {
-          messageId: 'getProperty',
+          message:
+            'Getting a value from the `props` in root scope of `setup()` will cause the value to lose reactivity.',
           line: 5,
           column: 17,
           endLine: 5,
           endColumn: 26
         },
         {
-          messageId: 'getProperty',
+          message:
+            'Getting a value from the `props` in root scope of `setup()` will cause the value to lose reactivity.',
           line: 11,
           column: 17,
           endLine: 11,
@@ -397,7 +403,8 @@ tester.run('no-setup-props-reactivity-loss', rule, {
       `,
       errors: [
         {
-          messageId: 'getProperty',
+          message:
+            'Getting a value from the `props` in root scope of `setup()` will cause the value to lose reactivity.',
           line: 5,
           column: 17,
           endLine: 5,
@@ -419,14 +426,16 @@ tester.run('no-setup-props-reactivity-loss', rule, {
       `,
       errors: [
         {
-          messageId: 'getProperty',
+          message:
+            'Getting a value from the `props` in root scope of `setup()` will cause the value to lose reactivity.',
           line: 5,
           column: 17,
           endLine: 5,
           endColumn: 22
         },
         {
-          messageId: 'getProperty',
+          message:
+            'Getting a value from the `props` in root scope of `setup()` will cause the value to lose reactivity.',
           line: 6,
           column: 17,
           endLine: 6,
@@ -447,7 +456,8 @@ tester.run('no-setup-props-reactivity-loss', rule, {
       `,
       errors: [
         {
-          messageId: 'getProperty',
+          message:
+            'Getting a value from the `props` in root scope of `setup()` will cause the value to lose reactivity.',
           line: 5,
           column: 23,
           endLine: 5,
@@ -474,42 +484,48 @@ tester.run('no-setup-props-reactivity-loss', rule, {
       `,
       errors: [
         {
-          messageId: 'getProperty',
+          message:
+            'Getting a value from the `props` in root scope of `setup()` will cause the value to lose reactivity.',
           line: 5,
           column: 21,
           endLine: 5,
           endColumn: 22
         },
         {
-          messageId: 'getProperty',
+          message:
+            'Getting a value from the `props` in root scope of `setup()` will cause the value to lose reactivity.',
           line: 6,
           column: 21,
           endLine: 6,
           endColumn: 22
         },
         {
-          messageId: 'getProperty',
+          message:
+            'Getting a value from the `props` in root scope of `setup()` will cause the value to lose reactivity.',
           line: 7,
           column: 22,
           endLine: 7,
           endColumn: 23
         },
         {
-          messageId: 'getProperty',
+          message:
+            'Getting a value from the `props` in root scope of `setup()` will cause the value to lose reactivity.',
           line: 9,
           column: 22,
           endLine: 9,
           endColumn: 32
         },
         {
-          messageId: 'getProperty',
+          message:
+            'Getting a value from the `props` in root scope of `setup()` will cause the value to lose reactivity.',
           line: 10,
           column: 22,
           endLine: 10,
           endColumn: 34
         },
         {
-          messageId: 'getProperty',
+          message:
+            'Getting a value from the `props` in root scope of `setup()` will cause the value to lose reactivity.',
           line: 11,
           column: 22,
           endLine: 11,
@@ -531,7 +547,8 @@ tester.run('no-setup-props-reactivity-loss', rule, {
       `,
       errors: [
         {
-          messageId: 'getProperty',
+          message:
+            'Getting a value from the `props` in root scope of `setup()` will cause the value to lose reactivity.',
           line: 6,
           column: 17,
           endLine: 6,
@@ -552,7 +569,8 @@ tester.run('no-setup-props-reactivity-loss', rule, {
       `,
       errors: [
         {
-          messageId: 'getProperty',
+          message:
+            'Getting a value from the `props` in root scope of `setup()` will cause the value to lose reactivity.',
           line: 5,
           column: 17,
           endLine: 5,
@@ -573,7 +591,8 @@ tester.run('no-setup-props-reactivity-loss', rule, {
       `,
       errors: [
         {
-          messageId: 'getProperty',
+          message:
+            'Getting a value from the `props` in root scope of `setup()` will cause the value to lose reactivity.',
           line: 5,
           column: 21,
           endLine: 5,
@@ -639,14 +658,16 @@ tester.run('no-setup-props-reactivity-loss', rule, {
       `,
       errors: [
         {
-          messageId: 'getProperty',
+          message:
+            'Getting a value from the `props` in root scope of `<script setup>` will cause the value to lose reactivity.',
           line: 4,
           column: 21,
           endLine: 4,
           endColumn: 26
         },
         {
-          messageId: 'getProperty',
+          message:
+            'Getting a value from the `props` in root scope of `<script setup>` will cause the value to lose reactivity.',
           line: 5,
           column: 15,
           endLine: 5,
@@ -668,14 +689,16 @@ tester.run('no-setup-props-reactivity-loss', rule, {
       `,
       errors: [
         {
-          messageId: 'getProperty',
+          message:
+            'Getting a value from the `props` in root scope of `setup()` will cause the value to lose reactivity.',
           line: 5,
           column: 25,
           endLine: 5,
           endColumn: 41
         },
         {
-          messageId: 'getProperty',
+          message:
+            'Getting a value from the `props` in root scope of `setup()` will cause the value to lose reactivity.',
           line: 6,
           column: 19,
           endLine: 6,
@@ -694,14 +717,16 @@ tester.run('no-setup-props-reactivity-loss', rule, {
       `,
       errors: [
         {
-          messageId: 'getProperty',
+          message:
+            'Getting a value from the `props` in root scope of `<script setup>` will cause the value to lose reactivity.',
           line: 4,
           column: 21,
           endLine: 4,
           endColumn: 37
         },
         {
-          messageId: 'getProperty',
+          message:
+            'Getting a value from the `props` in root scope of `<script setup>` will cause the value to lose reactivity.',
           line: 5,
           column: 15,
           endLine: 5,
@@ -719,7 +744,8 @@ tester.run('no-setup-props-reactivity-loss', rule, {
       `,
       errors: [
         {
-          messageId: 'getProperty',
+          message:
+            'Getting a value from the `props` in root scope of `<script setup>` will cause the value to lose reactivity.',
           line: 4,
           column: 24,
           endLine: 4,
@@ -737,7 +763,8 @@ tester.run('no-setup-props-reactivity-loss', rule, {
       `,
       errors: [
         {
-          messageId: 'getProperty',
+          message:
+            'Getting a value from the `props` in root scope of `<script setup>` will cause the value to lose reactivity.',
           line: 4,
           column: 22,
           endLine: 4,
@@ -755,7 +782,8 @@ tester.run('no-setup-props-reactivity-loss', rule, {
       `,
       errors: [
         {
-          messageId: 'getProperty',
+          message:
+            'Getting a value from the `props` in root scope of `<script setup>` will cause the value to lose reactivity.',
           line: 4,
           column: 23,
           endLine: 4,
@@ -773,7 +801,8 @@ tester.run('no-setup-props-reactivity-loss', rule, {
       `,
       errors: [
         {
-          messageId: 'getProperty',
+          message:
+            'Getting a value from the `props` in root scope of `<script setup>` will cause the value to lose reactivity.',
           line: 4,
           column: 24,
           endLine: 4,
@@ -793,7 +822,8 @@ tester.run('no-setup-props-reactivity-loss', rule, {
       `,
       errors: [
         {
-          messageId: 'getProperty',
+          message:
+            'Getting a value from the `props` in root scope of `<script setup>` will cause the value to lose reactivity.',
           line: 6,
           column: 7,
           endLine: 6,
@@ -811,7 +841,8 @@ tester.run('no-setup-props-reactivity-loss', rule, {
       `,
       errors: [
         {
-          messageId: 'getProperty',
+          message:
+            'Getting a value from the `props` in root scope of `<script setup>` will cause the value to lose reactivity.',
           line: 4,
           column: 28,
           endLine: 4,
@@ -833,7 +864,8 @@ tester.run('no-setup-props-reactivity-loss', rule, {
       `,
       errors: [
         {
-          messageId: 'getProperty',
+          message:
+            'Getting a value from the `props` in root scope of `setup()` will cause the value to lose reactivity.',
           line: 5,
           column: 26,
           endLine: 5,
@@ -854,7 +886,8 @@ tester.run('no-setup-props-reactivity-loss', rule, {
       `,
       errors: [
         {
-          messageId: 'getProperty',
+          message:
+            'Getting a value from the `props` in root scope of `setup()` will cause the value to lose reactivity.',
           line: 5,
           column: 29,
           endLine: 5,

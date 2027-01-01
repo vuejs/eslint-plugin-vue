@@ -36,7 +36,7 @@ ruleTester.run('no-deprecated-inline-template', rule, {
       code: '<template><my-component inline-template><div /></my-component></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message: '`inline-template` is deprecated.',
           line: 1,
           column: 25,
           endLine: 1,
@@ -49,7 +49,7 @@ ruleTester.run('no-deprecated-inline-template', rule, {
       code: '<template><my-component inline-template=""><div /></my-component></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message: '`inline-template` is deprecated.',
           line: 1,
           column: 25,
           endLine: 1,
@@ -62,7 +62,7 @@ ruleTester.run('no-deprecated-inline-template', rule, {
       code: '<template><my-component inline-template="foo"><div /></my-component></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message: '`inline-template` is deprecated.',
           line: 1,
           column: 25,
           endLine: 1,

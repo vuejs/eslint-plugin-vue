@@ -93,20 +93,17 @@ export default {
       'VAttribute[directive=true]'(directiveNode: VDirective) {
         const directiveName = directiveNode.key.name.name
         const elementNode = directiveNode.parent.parent
+        const { startTag, endTag } = elementNode
 
-        if (elementNode.endTag === null || !directives.has(directiveName)) {
+        if (endTag === null || !directives.has(directiveName)) {
           return
         }
         const sourceCode = context.sourceCode
         const tokenStore = sourceCode.parserServices.getTemplateBodyTokenStore()
-        const elementComments = tokenStore.getTokensBetween(
-          elementNode.startTag,
-          elementNode.endTag,
-          {
-            includeComments: true,
-            filter: (token) => token.type === 'HTMLComment'
-          }
-        )
+        const elementComments = tokenStore.getTokensBetween(startTag, endTag, {
+          includeComments: true,
+          filter: (token) => token.type === 'HTMLComment'
+        })
 
         const childNodes = [...elementNode.children, ...elementComments]
 
@@ -119,11 +116,8 @@ export default {
             suggest: [
               {
                 messageId: 'removeChildContent',
-                *fix(fixer) {
-                  for (const childNode of childNodes) {
-                    yield fixer.remove(childNode)
-                  }
-                }
+                fix: (fixer) =>
+                  fixer.removeRange([startTag.range[1], endTag.range[0]])
               }
             ]
           })

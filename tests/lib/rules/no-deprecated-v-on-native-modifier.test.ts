@@ -40,7 +40,7 @@ ruleTester.run('no-deprecated-v-on-native-modifier', rule, {
       code: "<template><input v-on:keyup.native='fore'></template>",
       errors: [
         {
-          messageId: 'deprecated',
+          message: "'.native' modifier on 'v-on' directive is deprecated.",
           line: 1,
           column: 29,
           endLine: 1,
@@ -53,7 +53,7 @@ ruleTester.run('no-deprecated-v-on-native-modifier', rule, {
       code: "<template><input v-on:keyup.foo.native.bar='fore'></template>",
       errors: [
         {
-          messageId: 'deprecated',
+          message: "'.native' modifier on 'v-on' directive is deprecated.",
           line: 1,
           column: 33,
           endLine: 1,

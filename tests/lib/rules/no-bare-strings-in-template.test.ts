@@ -263,14 +263,14 @@ tester.run('no-bare-strings-in-template', rule, {
       options: [{ allowlist: ['Lorem'] }],
       errors: [
         {
-          messageId: 'unexpected',
+          message: 'Unexpected non-translated string used.',
           line: 4,
           column: 13,
           endLine: 4,
           endColumn: 24
         },
         {
-          messageId: 'unexpected',
+          message: 'Unexpected non-translated string used.',
           line: 5,
           column: 13,
           endLine: 5,
@@ -288,7 +288,7 @@ tester.run('no-bare-strings-in-template', rule, {
       options: [{ allowlist: ['foo'] }],
       errors: [
         {
-          messageId: 'unexpected',
+          message: 'Unexpected non-translated string used.',
           line: 4,
           column: 13,
           endLine: 4,
@@ -359,7 +359,7 @@ tester.run('no-bare-strings-in-template', rule, {
       options: [{ allowlist: [String.raw`/^\d+$/g`] }],
       errors: [
         {
-          messageId: 'unexpected',
+          message: 'Unexpected non-translated string used.',
           line: 3,
           column: 13,
           endLine: 3,
@@ -376,7 +376,7 @@ tester.run('no-bare-strings-in-template', rule, {
       options: [{ allowlist: [String.raw`/\d+/`, 'foo'] }],
       errors: [
         {
-          messageId: 'unexpected',
+          message: 'Unexpected non-translated string used.',
           line: 3,
           column: 13,
           endLine: 3,

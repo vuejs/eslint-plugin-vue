@@ -5,12 +5,12 @@
 import type { Linter as ESLintLinter } from 'eslint'
 import { Linter } from '../eslint-compat'
 import parser from 'vue-eslint-parser'
-import { rules } from '../..'
+import plugin from '../..'
 
 describe("Don't crash even if without vue SFC.", () => {
   const code = 'var a = 1'
 
-  for (const key of Object.keys(rules)) {
+  for (const [key, rule] of Object.entries(plugin.rules)) {
     const ruleId = `vue/${key}`
 
     it(ruleId, () => {
@@ -23,7 +23,7 @@ describe("Don't crash even if without vue SFC.", () => {
         plugins: {
           vue: {
             rules: {
-              [key]: rules[key]
+              [key]: rule
             }
           }
         },

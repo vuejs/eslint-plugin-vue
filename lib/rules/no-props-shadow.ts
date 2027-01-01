@@ -3,31 +3,7 @@
  * See LICENSE file in root directory for full license.
  */
 import utils from '../utils/index.ts'
-
-/**
- * Checks whether the given variable only exists in the type space.
- * e.g. `type Foo = {}`, `interface Foo {}`, `import type { Foo } from './foo'`
- * Such a declaration cannot be referenced from the template,
- * so it never shadows a prop.
- */
-function isTypeOnlyVariable(variable: Variable): boolean {
-  return (
-    variable.defs.length === 0 ||
-    // e.g. `type Foo = {}`, `interface Foo {}`
-    (variable.isTypeVariable && !variable.isValueVariable) ||
-    // Type-only imports have `isValueVariable` set to true,
-    // so the actual nodes need to be checked.
-    variable.defs.every(
-      (def) =>
-        def.type === 'ImportBinding' &&
-        // e.g. `import type Foo from './foo'`
-        (def.parent.importKind === 'type' ||
-          // e.g. `import { type Foo } from './foo'`
-          (def.node.type === 'ImportSpecifier' &&
-            def.node.importKind === 'type'))
-    )
-  )
-}
+import { isTypeOnlyVariable } from '../utils/scope.ts'
 
 export default {
   meta: {
@@ -78,6 +54,7 @@ export default {
         for (const variable of moduleScope.variables) {
           if (
             !propNames.has(variable.name) ||
+            variable.defs.length === 0 ||
             isTypeOnlyVariable(variable) ||
             variable.defs.some(
               (def) => def.type === 'Variable' && propsDeclarators.has(def.node)

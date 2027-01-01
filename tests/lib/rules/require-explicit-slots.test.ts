@@ -23,6 +23,22 @@ tester.run('require-explicit-slots', rule, {
     {
       filename: 'test.vue',
       code: `
+      <template><slot /></template>
+      <script setup lang="tsx">
+      defineSlots<{ default(): any }>()
+      </script>`
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <template><slot /></template>
+      <script setup lang="jsx">
+      const label = 'foo'
+      </script>`
+    },
+    {
+      filename: 'test.vue',
+      code: `
       <template>
         <div>
           <slot />
@@ -422,6 +438,40 @@ tester.run('require-explicit-slots', rule, {
     }
   ],
   invalid: [
+    {
+      filename: 'test.vue',
+      code: `
+      <template><slot name="foo" /></template>
+      <script setup lang="tsx">
+      defineSlots<{ default(): any }>()
+      </script>`,
+      errors: [
+        {
+          message: 'Slots must be explicitly defined.',
+          line: 2,
+          column: 17,
+          endLine: 2,
+          endColumn: 36
+        }
+      ]
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <template><slot name="foo" /></template>
+      <script lang="tsx">
+      export default {}
+      </script>`,
+      errors: [
+        {
+          message: 'Slots must be explicitly defined.',
+          line: 2,
+          column: 17,
+          endLine: 2,
+          endColumn: 36
+        }
+      ]
+    },
     {
       filename: 'test.vue',
       code: `

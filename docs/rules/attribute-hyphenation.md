@@ -52,6 +52,7 @@ This rule enforces using hyphenated attribute names on custom components in Vue 
 
 Default casing is set to `always`. By default the following attributes are ignored: `data-`, `aria-`, `slot-scope`,
 and all the [SVG attributes](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute) with either an upper case letter or an hyphen.
+Attributes bound with the `.prop` or `.attr` modifier (e.g. `:myProp.prop`) are ignored too, because Vue 3 uses their names as is.
 
 - `"always"` (default) ... Use hyphenated attribute name.
 - `"never"` ... Don't use hyphenated attribute name.

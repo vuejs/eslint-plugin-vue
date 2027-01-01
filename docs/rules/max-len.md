@@ -78,7 +78,7 @@ var foo = { "bar": "This is a bar.", "baz": { "qux": "This is a qux" }, "difficu
 - `code` ... enforces a maximum line length. default `80`
 - `template` ... enforces a maximum line length for `<template>`. defaults to value of `code`
 - `tabWidth` ... specifies the character width for tab characters. default `2`
-- `comments` ... enforces a maximum line length for comments. defaults to value of `code`
+- `comments` ... enforces a maximum line length for comments on their own line. defaults to the usual line limit (`code` or `template`)
 - `ignorePattern` ... ignores lines matching a regular expression. can only match a single line and need to be double escaped when written in YAML or JSON
 - `ignoreComments` ... if `true`, ignores all trailing comments and comments on their own line. default `false`
 - `ignoreTrailingComments` ... if `true`, ignores only trailing comments. default `false`

@@ -291,7 +291,8 @@ expose: ["foo", "bar"],
       `,
       errors: [
         {
-          messageId: 'requireExpose',
+          message:
+            'The public properties of the component must be explicitly declared using `expose`. If the component does not have public properties, declare it empty.',
           line: 3,
           column: 24,
           endLine: 9,
@@ -341,7 +342,8 @@ expose: ["x", "foo", "bar"],
       `,
       errors: [
         {
-          messageId: 'requireExpose',
+          message:
+            'The public properties of the component must be explicitly declared using `expose`. If the component does not have public properties, declare it empty.',
           line: 3,
           column: 24,
           endLine: 4,
@@ -370,7 +372,8 @@ expose: []
       `,
       errors: [
         {
-          messageId: 'requireExpose',
+          message:
+            'The public properties of the component must be explicitly declared using `expose`. If the component does not have public properties, declare it empty.',
           line: 3,
           column: 24,
           endLine: 3,

@@ -27,6 +27,11 @@ tester.run('no-useless-v-bind', rule, {
       <div :id="{" />
       <div :id="null" />
     </template>`,
+    `
+    <template>
+      <div :[name]="'foo'" />
+      <div v-bind:[attrs.id]="'foo'" />
+    </template>`,
     {
       code: `
       <template>

@@ -133,7 +133,7 @@ tester.run('block-tag-newline', rule, {
           endColumn: 1
         },
         {
-          message: "There should be no line break after '<template>'.",
+          message: "There should be no line break before '</template>'.",
           line: 3,
           column: 7,
           endLine: 4,
@@ -147,7 +147,7 @@ tester.run('block-tag-newline', rule, {
           endColumn: 1
         },
         {
-          message: "There should be no line break after '<script>'.",
+          message: "There should be no line break before '</script>'.",
           line: 6,
           column: 6,
           endLine: 7,
@@ -207,7 +207,7 @@ tester.run('block-tag-newline', rule, {
         },
         {
           message:
-            "Expected 1 line break  before '</template>', but 2 line breaks found.",
+            "Expected 1 line break before '</template>', but 2 line breaks found.",
           line: 3,
           column: 8,
           endLine: 5,
@@ -223,7 +223,7 @@ tester.run('block-tag-newline', rule, {
         },
         {
           message:
-            "Expected 1 line break  before '</script>', but 2 line breaks found.",
+            "Expected 1 line break before '</script>', but 2 line breaks found.",
           line: 9,
           column: 6,
           endLine: 11,
@@ -249,7 +249,7 @@ tester.run('block-tag-newline', rule, {
         },
         {
           message:
-            "Expected 2 line breaks  before '</script>', but 3 line breaks found.",
+            "Expected 2 line breaks before '</script>', but 3 line breaks found.",
           line: 10,
           column: 6,
           endLine: 13,
@@ -275,7 +275,7 @@ tester.run('block-tag-newline', rule, {
       ],
       errors: [
         {
-          message: "There should be no line break after '<script>'.",
+          message: "There should be no line break before '</script>'.",
           line: 5,
           column: 6,
           endLine: 8,

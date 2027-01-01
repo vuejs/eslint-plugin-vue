@@ -21,7 +21,7 @@ tester.run('no-constant-condition', rule, {
       code: '<template><CustomButton v-if="-2" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message: 'Unexpected constant condition.',
           line: 1,
           column: 31,
           endLine: 1,
@@ -33,7 +33,7 @@ tester.run('no-constant-condition', rule, {
       code: '<template><CustomButton v-else-if="true" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message: 'Unexpected constant condition.',
           line: 1,
           column: 36,
           endLine: 1,
@@ -45,7 +45,7 @@ tester.run('no-constant-condition', rule, {
       code: '<template><CustomButton v-if="1" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message: 'Unexpected constant condition.',
           line: 1,
           column: 31,
           endLine: 1,
@@ -57,7 +57,7 @@ tester.run('no-constant-condition', rule, {
       code: '<template><CustomButton v-show="{}" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message: 'Unexpected constant condition.',
           line: 1,
           column: 33,
           endLine: 1,
@@ -69,7 +69,7 @@ tester.run('no-constant-condition', rule, {
       code: '<template><CustomButton v-if="0 < 1" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message: 'Unexpected constant condition.',
           line: 1,
           column: 31,
           endLine: 1,
@@ -81,7 +81,7 @@ tester.run('no-constant-condition', rule, {
       code: '<template><CustomButton v-if="0 || 1" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message: 'Unexpected constant condition.',
           line: 1,
           column: 31,
           endLine: 1,
@@ -94,7 +94,7 @@ tester.run('no-constant-condition', rule, {
       code: '<template><CustomButton v-if="`foo`" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message: 'Unexpected constant condition.',
           line: 1,
           column: 31,
           endLine: 1,
@@ -106,7 +106,7 @@ tester.run('no-constant-condition', rule, {
       code: '<template><CustomButton v-if="``" /></template>',
       errors: [
         {
-          messageId: 'unexpected',
+          message: 'Unexpected constant condition.',
           line: 1,
           column: 31,
           endLine: 1,

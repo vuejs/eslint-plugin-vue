@@ -1001,7 +1001,7 @@ tester.run('no-required-prop-with-default', rule, {
           endColumn: 14,
           suggestions: [
             {
-              messageId: 'fixRequiredProp',
+              desc: 'Change this prop to be optional.',
               output: `
         <script>
         import { defineComponent } from 'vue'
